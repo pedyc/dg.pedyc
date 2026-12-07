@@ -24,7 +24,7 @@
     "/CLAUDE/"
   ],
   "newFileFolderPath": "00-INBOX",
-  "openBehavior": "",
+  "openBehavior": "daily",
   "readableLineLength": true,
   "strictLineBreaks": false
 }

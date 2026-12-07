@@ -8074,7 +8074,7 @@ isSvg$2.exports.default = isSvg;
 var isSvgExports = isSvg$2.exports;
 var isSvg$1 = /*@__PURE__*/getDefaultExportFromCjs(isSvgExports);
 
-const APP_TITLE = "Local Images Plus  0.19.8";
+const APP_TITLE = "Local Images Plus  0.20.6";
 //Option to enable debugging
 let VERBOSE = false;
 function setDebug(value = false) {
@@ -8107,10 +8107,15 @@ const FM_BARE_URL_SEARCH_PATTERN = new RegExp("^(?<keypart>[ \\t]*" + SOURCE_KEY
     "(?<anchor>)(?<q1>['\"]?)" +
     "(?<link>https?:\\/\\/[^\\s'\"]+\\.(?:png|jpe?g|gif|webp|svg|avif|bmp|tiff?|ico|pdf|epub|mp3|mp4|m4a|ogg|wav|webm|mov|docx?|xlsx?|pptx?|zip)(?:[?#][^\\s'\"]*)?)" +
     "(?<q2>['\"]?)", "gm");
+//frontmatter list item that is a bare url: "  - https://host/img.jpg"
+const FM_LIST_URL_SEARCH_PATTERN = new RegExp("^(?<keypart>[ \\t]*-[ \\t]+)" +
+    "(?<anchor>)(?<q1>['\"]?)" +
+    "(?<link>https?:\\/\\/[^\\s'\"]+\\.(?:png|jpe?g|gif|webp|svg|avif|bmp|tiff?|ico|pdf|epub|mp3|mp4|m4a|ogg|wav|webm|mov|docx?|xlsx?|pptx?|zip)(?:[?#][^\\s'\"]*)?)" +
+    "(?<q2>['\"]?)", "gm");
 const CANVAS_BARE_URL_PATTERN = /"(?<link>https?:\/\/[^\s"'{}\[\]]+\.(?:png|jpe?g|gif|webp|svg|avif|bmp|tiff?|ico|pdf|epub|mp3|mp4|m4a|ogg|wav|webm|mov|docx?|xlsx?|pptx?|zip)(?:[?#][^\s"'{}\[\]]*)?)"/gm;
 const MD_SEARCH_PATTERN = [...MD_CORE_SEARCH_PATTERN, WIKILINK_SEARCH_PATTERN, WIKILINK_LOCAL_SEARCH_PATTERN];
 //patterns for the frontmatter part of a note (local links stay untouched)
-const FRONTMATTER_DOWNLOAD_PATTERN = [FM_EMBED_SEARCH_PATTERN, FM_BARE_URL_SEARCH_PATTERN, ...MD_CORE_SEARCH_PATTERN];
+const FRONTMATTER_DOWNLOAD_PATTERN = [FM_EMBED_SEARCH_PATTERN, FM_BARE_URL_SEARCH_PATTERN, FM_LIST_URL_SEARCH_PATTERN, ...MD_CORE_SEARCH_PATTERN];
 const FRONTMATTER_SEARCH_PATTERN = [
     /\[{2}(?<urllink>((http(s){0,1}).+?(\) |\..{3,4}\]{2}|\]{2}|\]{2}$|\]{2}\n)))/g,
     /\[{2}(?<loclink>(.+?(\) |\..{3,4}\]{2}|\]{2}|\]{2}$|\]{2}\n)))/g,
@@ -9263,25 +9268,13 @@ var md5 = /*@__PURE__*/getDefaultExportFromCjs(md5Exports);
  */
 const SAMPLE_CHUNK$1 = 15000;
 //extract head / middle / tail samples from an in-memory buffer
-function extractSamples(data, chunk = SAMPLE_CHUNK$1) {
+function extractSamples$1(data, chunk = SAMPLE_CHUNK$1) {
     const mid = Math.round(data.byteLength / 2);
     return [
         data.slice(0, chunk),
         data.slice(mid, mid + chunk),
         data.slice(Math.max(0, data.byteLength - chunk)),
     ];
-}
-//pure comparison of two ArrayBuffers (works on any platform)
-function compareArrayBuffers(a, b) {
-    if (a.byteLength !== b.byteLength)
-        return false;
-    const ua = new Uint8Array(a);
-    const ub = new Uint8Array(b);
-    for (let i = 0; i < ua.length; i++) {
-        if (ua[i] !== ub[i])
-            return false;
-    }
-    return true;
 }
 //decode a data-url or bare base64 string to ArrayBuffer (no Node Buffer)
 function base64ToBuff(data) {
@@ -9546,12 +9539,28 @@ function safeGetConfig(vault, key, defaultValue) {
     }
 }
 const HTML_TAG_PATTERN = /<[a-z][\s\S]*>/i;
-//convert only lines containing HTML tags; pure markdown lines are untouched
+const SVG_BLOCK_PATTERN = /<svg[\s\S]*?<\/svg>/gi;
+//convert only lines containing HTML tags; SVG blocks and pure markdown are untouched
 function convertHtmlLines(text) {
     return text
         .split("\n")
-        .map((line) => (HTML_TAG_PATTERN.test(line) ? obsidian.htmlToMarkdown(line) : line))
+        .map((line) => {
+        if (HTML_TAG_PATTERN.test(line) && !line.includes("<svg") && !line.includes("</svg>")) {
+            return obsidian.htmlToMarkdown(line);
+        }
+        return line;
+    })
         .join("\n");
+}
+//extract inline SVG blocks from text, replace each with a placeholder
+function extractSvgBlocks(text) {
+    const svgs = [];
+    const result = text.replace(SVG_BLOCK_PATTERN, (match) => {
+        const index = svgs.length;
+        svgs.push(match);
+        return `\x00SVG_PLACEHOLDER_${index}\x00`;
+    });
+    return { text: result, svgs };
 }
 function readFromDiskB(file, count, offset = 0) {
     return __awaiter(this, void 0, void 0, function* () {
@@ -19605,7 +19614,7 @@ class SettingTab extends obsidian.PluginSettingTab {
                 }
             }));
             text.inputEl.rows = 4;
-            text.inputEl.style.width = "100%";
+            text.inputEl.addClass("full-width-input");
         });
         new obsidian.Setting(elProcessing)
             .setName(translate("Image Quality"))
@@ -20211,7 +20220,7 @@ function imageTagProcessor(app, noteFile, settings, defaultdir, source = "") {
                 }
                 try {
                     const mediaDir = yield getMDir(app.app, noteFile, settings, defaultdir, unique);
-                    const { fileName, needWrite } = yield lock.acquire(link, function () {
+                    const { fileName } = yield lock.acquire(link, function () {
                         return __awaiter(this, void 0, void 0, function* () {
                             const parsedUrl = new URL(link);
                             let fileExt = yield getFileExt(fileData, parsedUrl.pathname);
@@ -20332,7 +20341,6 @@ function getRDir(noteFile, settings, fileName, link = undefined) {
 }
 function getMDir(app, noteFile, settings, defaultdir = false, unique = "") {
     return __awaiter(this, void 0, void 0, function* () {
-        noteFile.parent.path;
         const current_date = obsidian.moment().format(settings.DateFormat);
         const obsmediadir = safeGetConfig(app.vault, "attachmentFolderPath", "./");
         const mediadir = settings.mediaRootDir;
@@ -20389,7 +20397,7 @@ function chooseFileName(adapter, dir, link, contentData, settings, ctx = {}) {
             // use undecoded pathname if URI is malformed
         }
         const originalname = rawName.endsWith("/") ? "" : path$1.parse(rawName).name;
-        const nameCtx = Object.assign(Object.assign({}, ctx), { md5: md5Sig(extractSamples(contentData)), originalname: originalname, unique: Math.random().toString(16).slice(2) });
+        const nameCtx = Object.assign(Object.assign({}, ctx), { md5: md5Sig(extractSamples$1(contentData)), originalname: originalname, unique: Math.random().toString(16).slice(2) });
         const baseName = renderNameTemplate(settings.FileNameTemplate, nameCtx, "file");
         const { fileName, needWrite } = yield resolveUniqueName(adapter, dir, baseName, fileExt, nameCtx.md5, { kind: "data", data: contentData });
         logError("File name: " + fileName, false);
@@ -20532,7 +20540,6 @@ class ModalW1 extends obsidian.Modal {
 }
 
 const path = nodePath$1;
-nodeFs === null || nodeFs === void 0 ? void 0 : nodeFs.promises;
 //import { count, log } from "console"
 class LocalImagesPlugin extends obsidian.Plugin {
     constructor() {
@@ -20549,6 +20556,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
         this.ctxMenuImageFile = null;
         this.origMenuShow = null;
         this.ribbonIconEl = null;
+        this.isLoaded = false;
         // using arrow syntax for callbacks to correctly pass this context
         this.processActivePage = (defaultdir = false) => () => __awaiter(this, void 0, void 0, function* () {
             logError("processActivePage");
@@ -20591,7 +20599,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
         });
         this.removeOrphans = (type = undefined, filesToRemove = undefined, noteFile = undefined) => () => __awaiter(this, void 0, void 0, function* () {
             var _a, _b, _c, _d, _e, _f, _g, _h;
-            const obsmediadir = safeGetConfig(app.vault, "attachmentFolderPath", "./");
+            const obsmediadir = safeGetConfig(this.app.vault, "attachmentFolderPath", "./");
             const allFiles = this.app.vault.getFiles();
             let oldRootdir = this.settings.mediaRootDir;
             if (type == "plugin") {
@@ -20891,7 +20899,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                         "Confirm remove " +
                             orphanedAttachments.length +
                             " orphan(s) from '" +
-                            obsmediadir +
+                            String(obsmediadir) +
                             "  '\r\n \
           NOTE: Be careful when running this command on Obsidian attachments folder, since some html-linked files may also be moved.\r\n      ";
                     mod.plugin = this;
@@ -20910,7 +20918,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                     filesToRemove.forEach((el) => {
                         if (remcompl) {
                             msg = "were deleted completely.";
-                            this.app.vault.delete(el, true);
+                            void this.app.vault.delete(el, true);
                         }
                         else {
                             if (useSysTrash) {
@@ -20919,7 +20927,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                             else {
                                 msg = "were moved to the Obsidian garbage can.";
                             }
-                            this.app.vault.trash(el, useSysTrash);
+                            void this.app.vault.trash(el, useSysTrash);
                         }
                     });
                 }
@@ -20954,7 +20962,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                     const embeds = metaCache === null || metaCache === void 0 ? void 0 : metaCache.embeds;
                     if (obsmdir != "" && !(yield this.app.vault.adapter.exists(obsmdir))) {
                         if (!this.settings.DoNotCreateObsFolder) {
-                            this.ensureFolderExists(obsmdir);
+                            void this.ensureFolderExists(obsmdir);
                             this.Notify(translate("You obsidian media folder set to {p}, and has been created by the plugin. Please, try again.", [obsmdir]));
                             this.onRet();
                         }
@@ -20996,7 +21004,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                                     logError("newBinData: ");
                                     logError(newBinData);
                                     if (newBinData != null) {
-                                        contentHash = md5Sig(extractSamples(newBinData));
+                                        contentHash = md5Sig(extractSamples$1(newBinData));
                                         targetExt = compExt;
                                     }
                                 }
@@ -21036,11 +21044,6 @@ class LocalImagesPlugin extends obsidian.Plugin {
                                         logError(error);
                                     }
                                 }
-                                const TagsParams = {
-                                    OldTag: oldtag,
-                                    pathMd: pathMd,
-                                    pathWiki: pathWiki,
-                                };
                                 // const vvv = MarkdownLinkParser(el.link);
                                 const useMdLinks = this.settings.useMarkdownLinkFormat ||
                                     safeGetConfig(this.app.vault, "useMarkdownLinks", false);
@@ -21087,7 +21090,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                                 noteFile.parent.path,
                                 newName + " (" + ind + ")" + ".md",
                             ]);
-                            let fExist = yield this.app.vault.exists(fullPath);
+                            yield this.app.vault.exists(fullPath);
                         }
                         yield this.app.vault.rename(noteFile, fullPath);
                         this.Notify(translate("The note was renamed to {p}", [fullPath]));
@@ -21111,65 +21114,74 @@ class LocalImagesPlugin extends obsidian.Plugin {
             for (const page of iteration) {
                 if (this.processingFiles.has(page.path))
                     continue;
-                this.processPage(page, false);
+                void this.processPage(page, false);
             }
         });
     }
     onload() {
+        this.isLoaded = true;
+        this.settings = Object.assign({}, DEFAULT_SETTINGS);
+        this.registerCommands();
         void this.initPlugin();
+    }
+    // Commands registered synchronously — before any async gap —
+    // so Obsidian can properly clean them up on unload.
+    registerCommands() {
+        this.addCommand({
+            id: "download-images",
+            name: "Localize attachments for the current note (plugin folder)",
+            callback: this.processActivePage(false),
+        });
+        this.addCommand({
+            id: "download-images-def",
+            name: "Localize attachments for the current note (Obsidian folder)",
+            callback: this.processActivePage(true),
+        });
+        if (!this.settings.disAddCom) {
+            this.ribbonIconEl = this.addRibbonIcon("dice", APP_TITLE + "\r\nLocalize attachments (plugin folder)", () => {
+                void this.processActivePage(false)();
+            });
+            this.addCommand({
+                id: "set-title-as-name",
+                name: "Set the first found # header as a note name.",
+                callback: this.setTitleAsName,
+            });
+            this.addCommand({
+                id: "download-images-all",
+                name: "Localize attachments for all your notes (plugin folder)",
+                callback: this.openProcessAllModal,
+            });
+            this.addCommand({
+                id: "convert-selection-to-URI",
+                name: "Convert selection to URI",
+                callback: this.convertSelToURI,
+            });
+            this.addCommand({
+                id: "convert-selection-to-md",
+                name: "Convert selection from html to markdown",
+                callback: this.convertSelToMD,
+            });
+            this.addCommand({
+                id: "remove-orphans-from-obsidian-folder",
+                name: "Remove all orphaned attachments (Obsidian folder)",
+                callback: () => {
+                    void this.removeOrphans("obsidian")();
+                },
+            });
+            this.addCommand({
+                id: "remove-orphans-from-plugin-folder",
+                name: "Remove all orphaned attachments (Plugin folder)",
+                callback: () => {
+                    void this.removeOrphans("plugin")();
+                },
+            });
+        }
     }
     initPlugin() {
         return __awaiter(this, void 0, void 0, function* () {
             yield this.loadSettings();
-            this.addCommand({
-                id: "download-images",
-                name: "Localize attachments for the current note (plugin folder)",
-                callback: this.processActivePage(false),
-            });
-            this.addCommand({
-                id: "download-images-def",
-                name: "Localize attachments for the current note (Obsidian folder)",
-                callback: this.processActivePage(true),
-            });
-            if (!this.settings.disAddCom) {
-                this.ribbonIconEl = this.addRibbonIcon("dice", APP_TITLE + "\r\nLocalize attachments (plugin folder)", () => {
-                    this.processActivePage(false)();
-                });
-                this.addCommand({
-                    id: "set-title-as-name",
-                    name: "Set the first found # header as a note name.",
-                    callback: this.setTitleAsName,
-                });
-                this.addCommand({
-                    id: "download-images-all",
-                    name: "Localize attachments for all your notes (plugin folder)",
-                    callback: this.openProcessAllModal,
-                });
-                this.addCommand({
-                    id: "convert-selection-to-URI",
-                    name: "Convert selection to URI",
-                    callback: this.convertSelToURI,
-                });
-                this.addCommand({
-                    id: "convert-selection-to-md",
-                    name: "Convert selection from html to markdown",
-                    callback: this.convertSelToMD,
-                });
-                this.addCommand({
-                    id: "remove-orphans-from-obsidian-folder",
-                    name: "Remove all orphaned attachments (Obsidian folder)",
-                    callback: () => {
-                        this.removeOrphans("obsidian")();
-                    },
-                });
-                this.addCommand({
-                    id: "remove-orphans-from-plugin-folder",
-                    name: "Remove all orphaned attachments (Plugin folder)",
-                    callback: () => {
-                        this.removeOrphans("plugin")();
-                    },
-                });
-            }
+            if (!this.isLoaded)
+                return;
             //the image widget builds its own context menu and never triggers workspace "editor-menu",
             //so remember the clicked remote image here and inject the item when the menu is about to show
             this.registerDomEvent(document, "contextmenu", (evt) => {
@@ -21210,7 +21222,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                             .setSection("image")
                             .setIcon("download")
                             .onClick(() => {
-                            plugin.downloadSingleImage(file, src);
+                            void plugin.downloadSingleImage(file, src);
                         });
                     });
                 }
@@ -21222,10 +21234,10 @@ class LocalImagesPlugin extends obsidian.Plugin {
                 logError("New file created: " + file.path);
                 if (this.ExemplaryOfMD(file.path) &&
                     !this.ThePathExcluded(String((_a = file.parent) === null || _a === void 0 ? void 0 : _a.path))) {
-                    this.onMdCreateFunc(file);
+                    void this.onMdCreateFunc(file);
                 }
                 else {
-                    this.onFCreateFunc(file);
+                    void this.onFCreateFunc(file);
                 }
             }));
             // Some file has been deleted
@@ -21248,7 +21260,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                     }
                     try {
                         if (this.app.vault.getAbstractFileByPath(rootdir) instanceof obsidian.TFolder) {
-                            this.app.vault.trash(this.app.vault.getAbstractFileByPath(rootdir), useSysTrash);
+                            void this.app.vault.trash(this.app.vault.getAbstractFileByPath(rootdir), useSysTrash);
                             this.Notify(translate("Attachment folder {p} was moved to trash can.", [rootdir]));
                         }
                     }
@@ -21295,7 +21307,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
                     content = content
                         .replaceAll("](" + encodeURI(oldRootdir), "](" + encodeURI(newRootDir))
                         .replaceAll("[" + oldRootdir, "[" + newRootDir);
-                    this.app.vault.modify(file, content);
+                    void this.app.vault.modify(file, content);
                 }
             }));
             // Some file has been modified
@@ -21322,12 +21334,12 @@ class LocalImagesPlugin extends obsidian.Plugin {
             this.app.workspace.on("editor-paste", (evt, editor, info) => {
                 if (evt.defaultPrevented)
                     return;
-                this.onPasteFunc(evt, editor, info);
+                void this.onPasteFunc(evt, editor, info);
             });
             this.app.workspace.on("editor-drop", (evt, editor, info) => {
                 if (evt.defaultPrevented)
                     return;
-                this.onPasteFunc(evt, editor, info);
+                void this.onPasteFunc(evt, editor, info);
             });
             this.setupQueueInterval();
             this.addSettingTab(new SettingTab(this.app, this));
@@ -21436,7 +21448,7 @@ class LocalImagesPlugin extends obsidian.Plugin {
             try {
                 return decodeURI(value);
             }
-            catch (e2) {
+            catch (_e2) {
                 return value;
             }
         }
@@ -21559,6 +21571,23 @@ class LocalImagesPlugin extends obsidian.Plugin {
                     this.Notify(translate("Note was converted from HTML to Markdown."));
                     bodyPart = converted;
                 }
+            }
+            //extract inline SVG blocks and save as .svg files
+            const svgResult = extractSvgBlocks(bodyPart);
+            if (svgResult.svgs.length > 0) {
+                let svgText = svgResult.text;
+                for (let i = 0; i < svgResult.svgs.length; i++) {
+                    const svgContent = svgResult.svgs[i];
+                    const svgName = `svg_${Date.now()}_${i}.svg`;
+                    const mediaDir = yield getMDir(this.app, file, this.settings, defaultdir);
+                    const svgPath = pathJoin([mediaDir, svgName]);
+                    yield this.ensureFolderExists(mediaDir);
+                    yield this.app.vault.adapter.writeBinary(svgPath, new TextEncoder().encode(svgContent).buffer);
+                    svgText = svgText.replace(`\x00SVG_PLACEHOLDER_${i}\x00`, `![[${svgPath}]]`);
+                }
+                bodyPart = svgText;
+                content = fmPart + bodyPart;
+                yield this.app.vault.modify(file, content);
             }
             const source = this.noteSource(file, fmPart);
             const processor = imageTagProcessor(this, file, this.settings, defaultdir, source);
@@ -21748,30 +21777,42 @@ class LocalImagesPlugin extends obsidian.Plugin {
     }
     // ------------  Load / Save settings -----------------
     onunload() {
-        //remove ribbon icon
-        if (this.ribbonIconEl) {
-            this.ribbonIconEl.remove();
-            this.ribbonIconEl = null;
+        this.isLoaded = false;
+        // Official Plugin.removeCommand API (Obsidian 1.7.2+)
+        const cmdIds = [
+            "download-images", "download-images-def",
+            "set-title-as-name", "download-images-all",
+            "convert-selection-to-URI", "convert-selection-to-md",
+            "remove-orphans-from-obsidian-folder",
+            "remove-orphans-from-plugin-folder",
+        ];
+        for (const id of cmdIds) {
+            try {
+                this.removeCommand(id);
+            }
+            catch (_) { }
         }
-        //restore patched Menu prototype
-        if (this.origMenuShow) {
-            obsidian.Menu.prototype.showAtMouseEvent = this.origMenuShow;
-            this.origMenuShow = null;
+        try {
+            if (this.ribbonIconEl) {
+                this.ribbonIconEl.remove();
+                this.ribbonIconEl = null;
+            }
+            if (this.origMenuShow) {
+                obsidian.Menu.prototype.showAtMouseEvent = this.origMenuShow;
+                this.origMenuShow = null;
+            }
+            if (this.intervalId) {
+                window.clearInterval(this.intervalId);
+                this.intervalId = 0;
+            }
+            if (this.newfProcInt) {
+                window.clearInterval(this.newfProcInt);
+                this.newfProcInt = 0;
+            }
         }
-        //clear all timers
-        if (this.intervalId) {
-            window.clearInterval(this.intervalId);
-            this.intervalId = 0;
+        catch (e) {
+            // cleanup must not throw
         }
-        if (this.newfProcInt) {
-            window.clearInterval(this.newfProcInt);
-            this.newfProcInt = 0;
-        }
-        //remove workspace event listeners
-        this.app.workspace.off("editor-drop", null);
-        this.app.workspace.off("editor-paste", null);
-        this.app.workspace.off("file-menu", null);
-        //clear processing state
         this.noteModified = [];
         this.newfCreated = [];
         this.newfCreatedByDownloader = [];

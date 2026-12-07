@@ -85,7 +85,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "90-DIARY/2026-11-28.md",
+                "file": "90-DIARY/2026-12-07.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -100,7 +100,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-11-28"
+              "title": "2026-12-07"
             }
           }
         ],
@@ -146,7 +146,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "90-DIARY/2026-11-28.md",
+                "file": "90-DIARY/2026-12-07.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -348,13 +348,17 @@
       "obsidian-git:Open Git source control": false,
       "daily-notes:打开/创建今天的日记": false,
       "cmdr:堆叠/取消堆叠标签页": false,
-      "obsidian-local-images-plus:Local Images Plus  0.19.8\r\nLocalize attachments (plugin folder)": false
+      "obsidian-local-images-plus:Local Images Plus  0.20.6\r\nLocalize attachments (plugin folder)": false
     }
   },
   "active": "835b2a828d604e08",
   "lastOpenFiles": [
-    "10-PROJECTS/P-Node.js 判定链学习专项/Node.js 判定链学习专项.md",
+    "30-RESOURCES/Home Repo.md",
+    "90-DIARY/2026-12-07.md",
+    "30-RESOURCES/Monorepo.md",
+    "30-RESOURCES/Harness.md",
     "90-DIARY/2026-11-28.md",
+    "10-PROJECTS/P-Node.js 判定链学习专项/Node.js 判定链学习专项.md",
     "_templates/template_learning_project.md",
     "01-META/Specification/_skills-overview.md",
     "AGENTS.md",
@@ -376,11 +380,7 @@
     "30-RESOURCES/第三方库.md",
     "30-RESOURCES/Babel.md",
     "30-RESOURCES/Babel使用指南.md",
-    "30-RESOURCES/前沿技术考察.md",
-    "90-DIARY/2026-11-24.md",
-    "index.md",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",
-    "99-ASSETS/报告/未命名.md",
     "99-ASSETS/报告",
     "40-ARCHIVE/P-斑驳光背景实现",
     "99-ASSETS/Bases/SOP.base",

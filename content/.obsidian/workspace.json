@@ -157,7 +157,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "30-RESOURCES/系统提示词示例.md",
+                "file": "40-ARCHIVE/WSL2配置代理.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -172,7 +172,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "系统提示词示例"
+              "title": "WSL2配置代理"
             }
           }
         ],
@@ -218,7 +218,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "30-RESOURCES/系统提示词示例.md",
+                "file": "40-ARCHIVE/WSL2配置代理.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -425,8 +425,9 @@
   },
   "active": "d3b4b2ae608faf5d",
   "lastOpenFiles": [
-    "30-RESOURCES/System Prompts.md",
+    "90-DIARY/2026-12-09.md",
     "30-RESOURCES/系统提示词示例.md",
+    "30-RESOURCES/System Prompts.md",
     "30-RESOURCES/提示词工程最佳实践.md",
     "90-DIARY/2026-12-08.md",
     "30-RESOURCES/GitHub Actions.md",
@@ -451,7 +452,6 @@
     "30-RESOURCES/DOM.md",
     "30-RESOURCES/ECMAScript.md",
     "30-RESOURCES/JavaScript 引擎.md",
-    "30-RESOURCES/词法分析.md",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",
     "99-ASSETS/报告",
     "40-ARCHIVE/P-斑驳光背景实现",

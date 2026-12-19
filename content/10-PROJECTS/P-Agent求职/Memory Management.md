@@ -1,7 +1,7 @@
 ---
 title: Memory Management
 date-created: 2026-10-03
-date-modified: 2026-10-03
+date-modified: 2026-12-14
 content-type: concept
 ---
 

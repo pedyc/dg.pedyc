@@ -4,7 +4,7 @@ title: Agent求职
 aliases: [P-Agent求职]
 description: 前端工程师掌握 AI 能力的系统学习路径：提示词工程、Harness 工程、LLM 集成
 date-created: 2026-05-16
-date-modified: 2026-11-10
+date-modified: 2026-12-14
 area: ["[[人工智能]]", "[[个人成长]]"]
 consequence: 5
 content-type: project

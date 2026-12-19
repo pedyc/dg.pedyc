@@ -5,7 +5,6 @@ date-modified: 2026-09-24
 content-type: record
 ---
 
-- [x] 完成状态 ✅ 2026-09-23
 - [ ] 进阶
 
 ## 目标

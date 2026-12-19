@@ -6,8 +6,6 @@ up: "[[Agent求职]]"
 content-type: record
 ---
 
-- [x] 目标完成 ✅ 2026-10-04
-
 ## 目标
 
 理解 [[Context Engineering]] 的核心概念、组成与设计方法，能够解释 Agent 为什么需要构建和管理 Context，以及 Context 如何影响 Agent 的行为。

@@ -5,8 +5,6 @@ date-modified: 2026-09-27
 content-type: record
 ---
 
-- [x] 完成状态 ✅ 2026-09-28
-
 ## 目标
 
 理解 LLM 在 Agent 中的作用，以及 [[ToolCalling]] 的基本机制，能够解释 LLM 如何通过Tool与外部环境交互。

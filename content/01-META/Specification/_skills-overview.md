@@ -27,7 +27,7 @@ up: "[[llm-wiki-schema]]"
 | | `content-evaluator-local` | v1.2.0 | 健康检查（lint），含 content-type 模板对比 | 全库只读 |
 | | `content-verifier-local` | v1.1.0 | 内容质量核查，按模板章节对比 | 指定笔记 |
 | **内容层** | `llm-wiki-local` | v1.0.0 | ingest / query / lint / graph | 内容页 |
-| | `learning-project-local` | v1.1.0 | 为陌生领域起草学习专项：画链 → 列缺口 → 对库，缺的读物留灰链；骨架固定 `template_learning_project` | 起草期只读库外；落盘委托创建层 |
+| | `learning-project-local` | v1.2.0 | 为陌生领域起草学习专项：先判有生命周期还是扁平主题（链 / 排除项二选一）→ 列缺口 → 对库，缺的读物留灰链；骨架固定 `template_learning_project` | 起草期只读库外；落盘委托创建层 |
 
 ### 调用流程
 

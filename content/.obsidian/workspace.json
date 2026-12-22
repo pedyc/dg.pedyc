@@ -181,7 +181,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "90-DIARY/2026-12-22.md",
+                "file": "30-RESOURCES/Matt Pocock.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -196,7 +196,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-12-22"
+              "title": "Matt Pocock"
             }
           }
         ],
@@ -242,7 +242,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "90-DIARY/2026-12-22.md",
+                "file": "30-RESOURCES/Matt Pocock.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -449,8 +449,9 @@
   },
   "active": "be004cd9aee8cdea",
   "lastOpenFiles": [
-    "90-DIARY/2026-12-20.md",
     "90-DIARY/2026-12-22.md",
+    "30-RESOURCES/Matt Pocock.md",
+    "90-DIARY/2026-12-20.md",
     "90-DIARY/2026-12-19.md",
     "10-PROJECTS/P-Agent求职/Memory Management.md",
     "10-PROJECTS/P-Agent求职/Agent学习专项-AgentMemory.md",
@@ -474,7 +475,6 @@
     "30-RESOURCES/Harness.md",
     "30-RESOURCES/Home Repo.md",
     "90-DIARY/2026-12-07.md",
-    "30-RESOURCES/Monorepo.md",
     "10-PROJECTS/P-Node.js 判定链学习专项",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",
     "99-ASSETS/报告",

@@ -1,9 +1,12 @@
 ---
 uid: 20260317000011
 title: reactive(Vue)
-aliases: [Vue3 reactive, T-reactive]
+aliases:
+  - Vue3 reactive
+  - T-reactive
 description: Vue3 中用于将对象转换为响应式对象的函数
-tags: [前端/Vue]
+tags:
+  - 前端/Vue
 date-created: 2026-03-17
 date-modified: 2026-03-17
 status: fleeting

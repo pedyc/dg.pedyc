@@ -1,9 +1,14 @@
 ---
 uid: "202610232320"
 title: QUIC的PacketNumber单调递增消除了重传歧义
-aliases: [QUIC Packet Number, 重传歧义]
+aliases:
+  - QUIC Packet Number
+  - 重传歧义
 description: TCP 的 Seq 一个字段背了位置与次序两个身份，重传时冲突；QUIC 解耦两者，重传不再污染 RTT 测量
-tags: [计算机网络, QUIC, 传输层]
+tags:
+  - 计算机网络
+  - QUIC
+  - 传输层
 date-created: 2026-10-23
 date-modified: 2026-10-24
 content-type: atomic

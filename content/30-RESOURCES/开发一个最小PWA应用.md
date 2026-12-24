@@ -1,7 +1,8 @@
 ---
 uid: 202605121700
 title: 开发一个最小PWA应用
-aliases: [SOP-开发一个最小PWA应用]
+aliases:
+  - SOP-开发一个最小PWA应用
 description: 从零开始开发一个最小可运行的 PWA 应用，包含必需文件和核心配置
 tags: []
 date-created: 2026-05-12

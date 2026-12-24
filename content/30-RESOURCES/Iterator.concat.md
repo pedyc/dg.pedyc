@@ -1,9 +1,13 @@
 ---
 uid: 202607121902
 title: Iterator.concat
-aliases: ["T-Iterator.concat", "T-Iterator-Sequencing"]
-description: "ES2026 新增的迭代器串联方法，将多个迭代器顺序合并为一个"
-tags: ["#JavaScript/API", "#ECMAScript/ES2026"]
+aliases:
+  - T-Iterator.concat
+  - T-Iterator-Sequencing
+description: ES2026 新增的迭代器串联方法，将多个迭代器顺序合并为一个
+tags:
+  - "#JavaScript/API"
+  - "#ECMAScript/ES2026"
 status: fleeting
 content-type: term
 up: "[[ES2026]]"

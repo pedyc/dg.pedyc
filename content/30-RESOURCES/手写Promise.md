@@ -1,9 +1,13 @@
 ---
 uid: 202603210143
 title: 手写Promise
-aliases: [SOP-手写Promise, SOP-实现符合规范的Promise]
+aliases:
+  - SOP-手写Promise
+  - SOP-实现符合规范的Promise
 description: 从零实现一个能与原生 Promise 互操作的 Promise，并用原生对照测试验证微任务语义、值穿透、thenable 采纳与静态方法
-tags: [前端开发/JavaScript, "手写经典功能"]
+tags:
+  - 前端开发/JavaScript
+  - 手写经典功能
 date-created: 2026-03-20
 date-modified: 2026-10-27
 content-type: sop

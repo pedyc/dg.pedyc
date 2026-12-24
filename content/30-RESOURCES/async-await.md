@@ -1,9 +1,13 @@
 ---
 uid: 202603221900
 title: async-await
-aliases: [C-async-await, async/await 异步编程, async/await]
+aliases:
+  - C-async-await
+  - async/await 异步编程
+  - async/await
 description: JavaScript 中基于 Promise 的异步编程语法糖，使异步代码看起来像同步代码
-tags: [前端开发/JavaScript]
+tags:
+  - 前端开发/JavaScript
 date-created: 2026-03-22
 date-modified: 2026-04-17
 status: active

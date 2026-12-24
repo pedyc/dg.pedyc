@@ -1,13 +1,15 @@
 ---
 title: Diving Into Reactive Programming in Node.js  AppSignal Blog
-author: ["[[Antonello Zanini]]"]
-description: "We'll explore how reactive programming fits into the Node.js ecosystem."
-tags: ["clippings"]
+author:
+  - "[[Antonello Zanini]]"
+description: We'll explore how reactive programming fits into the Node.js ecosystem.
+tags:
+  - clippings
 date-created: 2025-11-27
 date-modified: 2026-03-06
 created: 2025-11-27
 published: 2025-11-12
-source: "https://blog.appsignal.com/2025/11/12/diving-into-reactive-programming-in-nodejs.html?ref=dailydev"
+source: https://blog.appsignal.com/2025/11/12/diving-into-reactive-programming-in-nodejs.html?ref=dailydev
 ---
 
 Boosting the scalability of your backend applications often means rethinking how you manage asynchronous data. That's where reactive programming comes into play: a paradigm that treats data streams as first-class citizens, allowing your code to respond to data changes as they occur.

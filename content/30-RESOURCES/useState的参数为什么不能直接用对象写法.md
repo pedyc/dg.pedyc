@@ -1,9 +1,12 @@
 ---
 uid: 202604180005
 title: useState的参数为什么不能直接用对象写法
-aliases: [Q-useState的参数为什么不能直接用对象写法, Q-useState-object-mutation]
-description: "为什么修改 useState 对象的属性不会触发组件更新"
-tags: [前端开发/框架/React]
+aliases:
+  - Q-useState的参数为什么不能直接用对象写法
+  - Q-useState-object-mutation
+description: 为什么修改 useState 对象的属性不会触发组件更新
+tags:
+  - 前端开发/框架/React
 date-created: 2026-04-18
 date-modified: 2026-04-18
 status: active

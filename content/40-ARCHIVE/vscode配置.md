@@ -3,14 +3,16 @@ uid: 202409090005
 title: vscode配置
 aliases: []
 author: ped_yc
-description: 
-tags: [config]
+description:
+tags:
+  - config
 date-created: 2024-09-08
 date-modified: 2026-03-08
-status: 
-alias: [vscode配置]
-topics: 
-type: 
+status:
+alias:
+  - vscode配置
+topics:
+type:
 ---
 
 ::up::[[工具及配置]]

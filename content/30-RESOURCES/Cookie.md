@@ -1,9 +1,14 @@
 ---
 uid: 20261027224105
 title: Cookie
-aliases: [C-Cookie, HTTP Cookie, 浏览器 Cookie]
+aliases:
+  - C-Cookie
+  - HTTP Cookie
+  - 浏览器 Cookie
 description: 服务端通过 Set-Cookie 写入、浏览器按键值存储、此后每次请求自动附带的 HTTP 状态管理机制；容量约 4KB，是唯一能随请求自动发送的客户端存储
-tags: [前端开发/浏览器, 前端开发/安全]
+tags:
+  - 前端开发/浏览器
+  - 前端开发/安全
 date-created: 2026-10-27
 date-modified: 2026-10-31
 content-type: concept

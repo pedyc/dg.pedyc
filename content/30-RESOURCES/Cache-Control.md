@@ -1,9 +1,14 @@
 ---
 uid: 20261108103000
 title: Cache-Control
-aliases: [T-Cache-Control, 缓存控制标头, Cache-Control 指令集]
-description: "RFC 9111 定义的缓存控制标头，用一组指令声明响应能否存储、有效期与复用前的验证要求；请求侧与响应侧的同名指令语义不同"
-tags: [计算机网络/HTTP, 计算机网络/缓存]
+aliases:
+  - T-Cache-Control
+  - 缓存控制标头
+  - Cache-Control 指令集
+description: RFC 9111 定义的缓存控制标头，用一组指令声明响应能否存储、有效期与复用前的验证要求；请求侧与响应侧的同名指令语义不同
+tags:
+  - 计算机网络/HTTP
+  - 计算机网络/缓存
 date-created: 2026-11-08
 date-modified: 2026-11-08
 content-type: term

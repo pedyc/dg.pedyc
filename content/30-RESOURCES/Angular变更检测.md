@@ -1,9 +1,12 @@
 ---
 uid: 202606160003
 title: Angular变更检测
-aliases: ["C-Angular-变更检测", "Change Detection Angular"]
+aliases:
+  - C-Angular-变更检测
+  - Change Detection Angular
 description: Angular 的 DOM 更新机制，从 Zone.js 自动检测到 Signal 精细粒度的演进
-tags: [前端/Angular]
+tags:
+  - 前端/Angular
 date-created: 2026-06-16
 date-modified: 2026-07-14
 status: active

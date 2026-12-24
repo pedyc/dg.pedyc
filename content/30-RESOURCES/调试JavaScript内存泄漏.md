@@ -1,7 +1,8 @@
 ---
 uid: 202605121000
 title: 调试JavaScript内存泄漏
-aliases: [SOP-调试JavaScript内存泄漏]
+aliases:
+  - SOP-调试JavaScript内存泄漏
 description: 使用 Chrome DevTools 定位和解决 JavaScript 内存泄漏的标准流程
 tags: []
 date-created: 2026-05-12

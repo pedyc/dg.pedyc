@@ -1,9 +1,11 @@
 ---
 uid: 20260317000007
 title: 为什么Vue3的响应式系统要使用WeakMap
-aliases: [Q-为什么Vue3的响应式系统要使用WeakMap]
+aliases:
+  - Q-为什么Vue3的响应式系统要使用WeakMap
 description: 探讨 Vue3 响应式系统选择 WeakMap 的原因
-tags: [前端/框架]
+tags:
+  - 前端/框架
 date-created: 2026-03-17
 date-modified: 2026-03-21
 status: active

@@ -1,6 +1,7 @@
 ---
 title: AgentLoop-终止与异常处理
-aliases: [C-AgentLoop-终止与异常处理]
+aliases:
+  - C-AgentLoop-终止与异常处理
 date-created: 2026-09-24
 date-modified: 2026-09-27
 content-type: concept

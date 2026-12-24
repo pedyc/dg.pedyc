@@ -1,9 +1,13 @@
 ---
 uid: 202604160100
 title: Mesh
-aliases: [T-Mesh, 网格, 网格模型]
+aliases:
+  - T-Mesh
+  - 网格
+  - 网格模型
 description: 3D 计算机图形学中由顶点、边、面组成的多边形几何体
-tags: [计算机科学/计算机图形学]
+tags:
+  - 计算机科学/计算机图形学
 date-created: 2026-04-16
 date-modified: 2026-04-16
 status: active

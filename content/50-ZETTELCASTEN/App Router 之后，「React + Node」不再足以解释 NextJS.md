@@ -9,7 +9,6 @@ date-modified: 2026-10-27
 status: fleeting
 content-type: atomic
 up: "[[NextJS]]"
-
 noteId: 1792465707572
 ---
 

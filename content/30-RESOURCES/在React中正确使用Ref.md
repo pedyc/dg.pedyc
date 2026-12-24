@@ -1,9 +1,12 @@
 ---
 uid: "202604290004"
 title: 在React中正确使用Ref
-aliases: [SOP-在React中正确使用Ref]
+aliases:
+  - SOP-在React中正确使用Ref
 description: 在 React 中正确使用 Ref 的标准操作流程
-tags: [react, react/refs]
+tags:
+  - react
+  - react/refs
 date-created: 2026-04-29
 date-modified: 2026-04-29
 status: active

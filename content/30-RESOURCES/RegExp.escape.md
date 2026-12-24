@@ -1,9 +1,12 @@
 ---
 uid: 202607121912
 title: RegExp.escape
-aliases: ["T-RegExp.escape"]
-description: "ES2025 新增的正则转义方法，安全地将字面量字符串用于正则表达式"
-tags: ["#JavaScript/API", "#ECMAScript/ES2025"]
+aliases:
+  - T-RegExp.escape
+description: ES2025 新增的正则转义方法，安全地将字面量字符串用于正则表达式
+tags:
+  - "#JavaScript/API"
+  - "#ECMAScript/ES2025"
 status: fleeting
 content-type: term
 up: "[[ES2025]]"

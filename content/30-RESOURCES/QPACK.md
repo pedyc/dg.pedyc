@@ -1,9 +1,12 @@
 ---
 uid: 202603230009
 title: QPACK
-aliases: [T-QPACK, QPACK Header Compression]
+aliases:
+  - T-QPACK
+  - QPACK Header Compression
 description: QPACK是HTTP/3的头部压缩算法，是HPACK的改进版，支持动态表的无序解压缩
-tags: [前端开发/网络协议]
+tags:
+  - 前端开发/网络协议
 date-created: 2026-03-23
 date-modified: 2026-03-23
 status: active

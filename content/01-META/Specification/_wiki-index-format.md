@@ -2,7 +2,9 @@
 uid: 202607312150
 title: _wiki-index-format
 aliases: []
-tags: [方法论, llm-wiki]
+tags:
+  - 方法论
+  - llm-wiki
 date-created: 2026-07-31
 date-modified: 2026-07-31
 content-type: article

@@ -1,9 +1,11 @@
 ---
 uid: 20261105171900
 title: Husky
-aliases: [C-Husky]
+aliases:
+  - C-Husky
 description: 把 .git/hooks 移进版本库的钩子分发工具
-tags: [前端开发/工程化]
+tags:
+  - 前端开发/工程化
 date-created: 2026-08-29
 date-modified: 2026-11-05
 content-type: concept

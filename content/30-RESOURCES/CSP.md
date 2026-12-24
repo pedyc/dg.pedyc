@@ -1,9 +1,13 @@
 ---
 uid: 202505230002
 title: CSP
-aliases: [C-CSP, Content Security Policy, 内容安全策略]
+aliases:
+  - C-CSP
+  - Content Security Policy
+  - 内容安全策略
 description: CSP是一种通过白名单机制控制资源加载的安全策略，用于防止XSS等攻击
-tags: [前端开发/安全]
+tags:
+  - 前端开发/安全
 date-created: 2025-05-23
 date-modified: 2026-03-23
 status: active

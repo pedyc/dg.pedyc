@@ -1,6 +1,7 @@
 ---
 title: Agent与Harness
-author: ["[[GitHub]]"]
+author:
+  - "[[GitHub]]"
 description: 介绍Agent和Harness
 tags:
   - clippings

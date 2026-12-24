@@ -1,13 +1,23 @@
 ---
 uid: "202608270557"
 title: HTTP3 把队头阻塞的范围从整条连接收缩到单个流
-aliases: [QUIC消除队头阻塞, HTTP3多路复用与HOL阻塞解决]
+aliases:
+  - QUIC消除队头阻塞
+  - HTTP3多路复用与HOL阻塞解决
 description: HTTP/3 把底层换成基于 UDP 的 QUIC，每个流独立编号与独立窗口，阻塞范围从整条连接收缩到单个流
-tags: [计算机网络, HTTP3, QUIC, 传输层, 性能优化]
+tags:
+  - 计算机网络
+  - HTTP3
+  - QUIC
+  - 传输层
+  - 性能优化
 date-created: 2026-08-27
 date-modified: 2026-10-24
 content-type: atomic
-up: ["[[QUIC]]", "[[队头阻塞]]", "[[HTTP3|HTTP3]]"]
+up:
+  - "[[QUIC]]"
+  - "[[队头阻塞]]"
+  - "[[HTTP3|HTTP3]]"
 noteId: 1792475163523
 ---
 

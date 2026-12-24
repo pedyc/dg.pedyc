@@ -1,9 +1,13 @@
 ---
 uid: 202505160001
 title: HTTPS
-aliases: [C-HTTPS, HTTP Secure, 超文本传输安全协议]
+aliases:
+  - C-HTTPS
+  - HTTP Secure
+  - 超文本传输安全协议
 description: HTTPS是HTTP的安全版本，通过TLS/SSL加密传输数据
-tags: [前端开发/网络协议]
+tags:
+  - 前端开发/网络协议
 date-created: 2025-05-16
 date-modified: 2026-03-23
 status: active

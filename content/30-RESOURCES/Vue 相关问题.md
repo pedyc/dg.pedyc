@@ -1,6 +1,9 @@
 ---
 title: Vue 相关问题
-aliases: [Vue 相关问题, MOC-Vue 相关问题, Vue 面试题]
+aliases:
+  - Vue 相关问题
+  - MOC-Vue 相关问题
+  - Vue 面试题
 date-created: 2026-03-15
 date-modified: 2026-11-08
 content-type: moc

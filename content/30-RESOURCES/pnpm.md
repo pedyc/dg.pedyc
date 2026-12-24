@@ -1,8 +1,13 @@
 ---
 title: pnpm
-aliases: [C-pnpm]
+aliases:
+  - C-pnpm
 description: 基于全局内容寻址存储 + 硬链接 + 符号链接实现高效、隔离幽灵依赖的包管理器
-tags: [包管理, 前端工程化, Node, 概念]
+tags:
+  - 包管理
+  - 前端工程化
+  - Node
+  - 概念
 status: active
 content-type: concept
 up: "[[前端构建与打包]]"

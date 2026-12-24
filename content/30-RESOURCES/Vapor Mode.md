@@ -1,9 +1,12 @@
 ---
 uid: 202608021000
 title: Vapor Mode
-aliases: [C-Vapor Mode, VaporMode]
+aliases:
+  - C-Vapor Mode
+  - VaporMode
 description: Vue 新的无 Virtual DOM 编译策略，将模板直接编译为命令式 DOM 操作
-tags: [前端开发/框架/Vue]
+tags:
+  - 前端开发/框架/Vue
 date-created: 2026-08-02
 date-modified: 2026-08-02
 status: active

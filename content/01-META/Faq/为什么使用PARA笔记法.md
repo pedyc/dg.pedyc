@@ -1,9 +1,11 @@
 ---
 uid: 202608181400
 title: 为什么使用PARA笔记法
-aliases: [Q-为什么使用PARA笔记法]
+aliases:
+  - Q-为什么使用PARA笔记法
 description: 本库为什么只取 PARA 的容器位：基于行动而非主题的归属判据仍然有效，但 R（未来可能有用）在本库不落地
-tags: [知识管理/方法论]
+tags:
+  - 知识管理/方法论
 date-created: 2026-08-18
 date-modified: 2026-11-07
 content-type: question

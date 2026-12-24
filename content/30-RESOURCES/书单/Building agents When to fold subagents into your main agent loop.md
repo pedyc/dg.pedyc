@@ -4,7 +4,7 @@ title: Building agents When to fold subagents into your main agent loop
 aliases:
   - R-子代理折叠实践指南
   - R-When to fold subagents
-description: "Anthropic 主张：多数企业 agent 不该拆成专家子代理堆，把路由器、规划器、领域子代理折叠回主循环，用技能与工具检索替代"
+description: Anthropic 主张：多数企业 agent 不该拆成专家子代理堆，把路由器、规划器、领域子代理折叠回主循环，用技能与工具检索替代
 tags:
   - AI
   - Agent

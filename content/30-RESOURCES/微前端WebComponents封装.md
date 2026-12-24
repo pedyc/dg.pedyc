@@ -1,9 +1,11 @@
 ---
 uid: 202604131700
 title: 微前端WebComponents封装
-aliases: [SOP-微前端WebComponents封装]
+aliases:
+  - SOP-微前端WebComponents封装
 description: 使用 Web Components 技术封装微前端的标准流程
-tags: [前端工程/架构]
+tags:
+  - 前端工程/架构
 date-created: 2026-04-13
 date-modified: 2026-04-13
 status: active

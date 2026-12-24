@@ -2,7 +2,9 @@
 uid: 202606121400
 title: _skills-overview
 aliases: []
-tags: [方法论, llm-wiki]
+tags:
+  - 方法论
+  - llm-wiki
 date-created: 2026-06-12
 date-modified: 2026-11-27
 content-type: article

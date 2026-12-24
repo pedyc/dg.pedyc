@@ -1,6 +1,7 @@
 ---
 title: 每日一题JS题单
-tags: [算法题单]
+tags:
+  - 算法题单
 date-created: 2025-04-10
 date-modified: 2026-03-16
 content-type: concept

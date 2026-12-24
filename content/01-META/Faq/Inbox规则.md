@@ -2,7 +2,8 @@
 title: Inbox规则
 date-created: 2026-02-09
 date-modified: 2026-10-25
-tags: [META/FAQ]
+tags:
+  - META/FAQ
 content-type: article
 up: "[[本库常见问题解答汇总]]"
 ---

@@ -1,9 +1,13 @@
 ---
 uid: 202509091000
 title: React 重新渲染
-aliases: ["C-React重新渲染", "React Re-render"]
-description: "理解 React 重新渲染的触发条件、渲染机制和优化策略"
-tags: [React, 面试题]
+aliases:
+  - C-React重新渲染
+  - React Re-render
+description: 理解 React 重新渲染的触发条件、渲染机制和优化策略
+tags:
+  - React
+  - 面试题
 date-created: 2025-09-09
 date-modified: 2026-05-15
 status: active

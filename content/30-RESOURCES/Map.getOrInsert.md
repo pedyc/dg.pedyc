@@ -1,9 +1,13 @@
 ---
 uid: 202607121901
 title: Map.prototype.getOrInsert
-aliases: ["T-Map-upsert", "T-Upsert"]
-description: "ES2026 新增的 Map/WeakMap upsert 方法，合并 get 和 set 为一步"
-tags: ["#JavaScript/API", "#ECMAScript/ES2026"]
+aliases:
+  - T-Map-upsert
+  - T-Upsert
+description: ES2026 新增的 Map/WeakMap upsert 方法，合并 get 和 set 为一步
+tags:
+  - "#JavaScript/API"
+  - "#ECMAScript/ES2026"
 status: fleeting
 content-type: term
 up: "[[ES2026]]"

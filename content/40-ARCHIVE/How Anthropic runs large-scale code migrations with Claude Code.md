@@ -1,11 +1,13 @@
 ---
 title: How Anthropic runs large-scale code migrations with Claude Code
 author:
-description: "A step-by-step guide to running large code migrations with AI agents — including Bun's million-line Zig-to-Rust port."
-tags: [clippings]
+description: A step-by-step guide to running large code migrations with AI agents — including Bun's million-line Zig-to-Rust port.
+tags:
+  - clippings
 date-created: 2026-07-20
 date-modified: 2026-07-20
-content-type: [article]
+content-type:
+  - article
 created: 2026-07-20
 published: 2001-07-16
 source: https://claude.com/blog/ai-code-migration

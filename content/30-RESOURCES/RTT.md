@@ -1,9 +1,15 @@
 ---
 uid: 20261028104833
 title: RTT
-aliases: [T-RTT, Round-Trip Time, 往返时延, 往返延迟]
+aliases:
+  - T-RTT
+  - Round-Trip Time
+  - 往返时延
+  - 往返延迟
 description: 数据从发送方到接收方再返回的完整往返耗时，是网络性能的计价单位：重传超时、拥塞窗口增速、带宽时延积都以它为单位计算
-tags: [计算机网络/传输层, 计算机网络/性能]
+tags:
+  - 计算机网络/传输层
+  - 计算机网络/性能
 date-created: 2026-10-28
 date-modified: 2026-10-28
 content-type: term

@@ -1,9 +1,12 @@
 ---
 uid: 202607121900
 title: Math.sumPrecise
-aliases: ["T-Math.sumPrecise"]
-description: "ES2026 新增的精确浮点数求和函数，替代 reduce 累加"
-tags: ["#JavaScript/API", "#ECMAScript/ES2026"]
+aliases:
+  - T-Math.sumPrecise
+description: ES2026 新增的精确浮点数求和函数，替代 reduce 累加
+tags:
+  - "#JavaScript/API"
+  - "#ECMAScript/ES2026"
 status: fleeting
 content-type: term
 up: "[[ES2026]]"

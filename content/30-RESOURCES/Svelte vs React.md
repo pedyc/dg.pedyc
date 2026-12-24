@@ -1,9 +1,11 @@
 ---
 uid: 202606231600
 title: Svelte vs React
-aliases: [VS-Svelte vs React]
+aliases:
+  - VS-Svelte vs React
 description: 编译期生成节点级更新 vs 运行时虚拟 DOM 调和，从更新粒度到开发体验的对比
-tags: [前端/框架对比]
+tags:
+  - 前端/框架对比
 date-created: 2026-06-23
 date-modified: 2026-10-28
 content-type: comparison

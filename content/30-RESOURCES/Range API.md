@@ -1,14 +1,19 @@
 ---
 title: Range API
 description: Range 接口表示 HTML 文档或 XML 文档文档片段中连续的范围区域。
-tags: [前端开发, DOM]
+tags:
+  - 前端开发
+  - DOM
 date-created: 2025-06-02
 date-modified: 2025-06-12
 content-type: concept
 up: "[[DOM]]"
-keywords: [Range, DOM API]
+keywords:
+  - Range
+  - DOM API
 para: AREA
-related: ["[[DOM]]"]
+related:
+  - "[[DOM]]"
 zettel: permanent
 ---
 

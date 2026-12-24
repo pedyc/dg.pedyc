@@ -1,14 +1,20 @@
 ---
-uid: '202604180004'
+uid: "202604180004"
 title: Error.isError
-aliases: ["T-Error.isError"]
-description: "ES2026 引入的精确错误类型判断方法，解决跨 realm 错误识别问题"
-tags: ["计算机科学", "前端开发", "JavaScript", "ECMAScript"]
+aliases:
+  - T-Error.isError
+description: ES2026 引入的精确错误类型判断方法，解决跨 realm 错误识别问题
+tags:
+  - 计算机科学
+  - 前端开发
+  - JavaScript
+  - ECMAScript
 date-created: 2026-04-18
 date-modified: 2026-04-18
 status: active
 content-type: term
-related: [["ES2026"]]
+related:
+  - - ES2026
 ---
 
 ## 术语：Error.isError

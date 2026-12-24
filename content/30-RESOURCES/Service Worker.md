@@ -1,7 +1,8 @@
 ---
 uid: 202605121300
 title: Service Worker
-aliases: [T-Service-Worker]
+aliases:
+  - T-Service-Worker
 description: 页面之外的一段可编程网络代理：拦截 fetch、托管生命周期，但没有 DOM
 tags: []
 date-created: 2025-05-30

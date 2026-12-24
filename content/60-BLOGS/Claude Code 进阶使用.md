@@ -1,9 +1,12 @@
 ---
 uid: 202603260002
 title: Claude Code 进阶使用
-aliases: [ClaudeCodeAdvanced]
+aliases:
+  - ClaudeCodeAdvanced
 description: 深入探讨 Claude Code 进阶功能，包括 MCP、Hooks、Subagents 和复杂工作流构建
-tags: [AI/Claude, 前端开发]
+tags:
+  - AI/Claude
+  - 前端开发
 date-created: 2026-03-26
 date-modified: 2026-07-17
 status: active

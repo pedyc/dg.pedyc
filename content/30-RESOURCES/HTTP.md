@@ -1,9 +1,12 @@
 ---
 uid: 202505160000
 title: HTTP
-aliases: [C-HTTP, 超文本传输协议]
+aliases:
+  - C-HTTP
+  - 超文本传输协议
 description: HTTP是用于在Web服务器和客户端之间传输数据的应用层协议
-tags: [前端开发/网络协议]
+tags:
+  - 前端开发/网络协议
 date-created: 2025-05-16
 date-modified: 2026-10-27
 content-type: concept

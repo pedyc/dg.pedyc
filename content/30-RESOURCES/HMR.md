@@ -1,9 +1,12 @@
 ---
 uid: 202505290000
 title: HMR
-aliases: [T-HMR, Hot Module Replacement]
+aliases:
+  - T-HMR
+  - Hot Module Replacement
 description: 热模块替换——应用中模块/文件变更时，无需刷新页面即可实时替换
-tags: [前端/工程化/HMR]
+tags:
+  - 前端/工程化/HMR
 date-created: 2025-05-29
 date-modified: 2026-05-29
 status: active

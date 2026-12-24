@@ -2,7 +2,8 @@
 uid: 20250519000001
 title: Skills 最佳实践(Claude Code)
 description: 使用 Claude Code Skill 的规范和原则
-tags: ["AI/Claude"]
+tags:
+  - AI/Claude
 date-created: 2025-05-19
 date-modified: 2026-08-02
 status: active

@@ -1,9 +1,16 @@
 ---
 uid: "20260827052300"
 title: HTTP协商缓存
-aliases: [C-HTTP协商缓存, 协商缓存, 对比缓存, HTTP Conditional Requests, ETag与Last-Modified]
-description: "客户端拿本地副本的验证器向源站问「还能用吗」，未变更即 304：省下的是响应体，一次往返照付"
-tags: [计算机网络/HTTP, 计算机网络/缓存]
+aliases:
+  - C-HTTP协商缓存
+  - 协商缓存
+  - 对比缓存
+  - HTTP Conditional Requests
+  - ETag与Last-Modified
+description: 客户端拿本地副本的验证器向源站问「还能用吗」，未变更即 304：省下的是响应体，一次往返照付
+tags:
+  - 计算机网络/HTTP
+  - 计算机网络/缓存
 date-created: 2026-08-27
 date-modified: 2026-11-03
 content-type: concept

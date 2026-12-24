@@ -11,7 +11,9 @@ tags:
   - 概念
 status: active
 content-type: concept
-up: ["[[Agent]]", "[[LLM]]"]
+up:
+  - "[[Agent]]"
+  - "[[LLM]]"
 date-created: 2026-09-27
 date-modified: 2026-10-20
 ---

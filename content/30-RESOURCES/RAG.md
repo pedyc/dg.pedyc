@@ -1,9 +1,16 @@
 ---
 uid: 202606281403
 title: RAG
-aliases: ["C-RAG", "检索增强生成", "Retrieval-Augmented Generation"]
+aliases:
+  - C-RAG
+  - 检索增强生成
+  - Retrieval-Augmented Generation
 description: 检索增强生成，将信息检索与文本生成结合，通过外部知识库增强 LLM 响应质量的技术架构
-tags: [concept, AI, LLM, RAG]
+tags:
+  - concept
+  - AI
+  - LLM
+  - RAG
 date-created: 2026-06-28
 date-modified: 2026-06-28
 status: fleeting

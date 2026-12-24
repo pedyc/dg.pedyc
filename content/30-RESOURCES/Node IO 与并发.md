@@ -1,9 +1,14 @@
 ---
-uid: '20261116111347'
+uid: "20261116111347"
 title: Node IO 与并发
-aliases: [MOC-NodeIO与并发, "MOC-Node I/O 与并发", NodeIO与并发, Node I/O 与并发]
+aliases:
+  - MOC-NodeIO与并发
+  - MOC-Node I/O 与并发
+  - NodeIO与并发
+  - Node I/O 与并发
 description: Node I/O 专题 MOC：Buffer 与 Stream、背压，以及从线程池到多进程的四档扩展
-tags: [前端开发/Node]
+tags:
+  - 前端开发/Node
 date-created: 2026-11-16
 date-modified: 2026-11-16
 content-type: moc

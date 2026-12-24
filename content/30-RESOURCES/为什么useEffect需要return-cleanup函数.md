@@ -1,9 +1,12 @@
 ---
 uid: 202604180004
 title: 为什么useEffect需要return-cleanup函数
-aliases: [Q-为什么useEffect需要return-cleanup函数, Q-useEffect-cleanup]
-description: "useEffect 返回的 cleanup 函数的作用和必要性"
-tags: [前端开发/框架/React]
+aliases:
+  - Q-为什么useEffect需要return-cleanup函数
+  - Q-useEffect-cleanup
+description: useEffect 返回的 cleanup 函数的作用和必要性
+tags:
+  - 前端开发/框架/React
 date-created: 2026-04-18
 date-modified: 2026-04-18
 status: active

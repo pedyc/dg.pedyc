@@ -1,9 +1,11 @@
 ---
 uid: 202605261030
 title: Svelte
-aliases: [C-Svelte]
-description: "编译期生成节点级DOM更新、无虚拟DOM的前端框架；5.0起反应式改用运行时信号图"
-tags: [前端开发/框架/Svelte]
+aliases:
+  - C-Svelte
+description: 编译期生成节点级DOM更新、无虚拟DOM的前端框架；5.0起反应式改用运行时信号图
+tags:
+  - 前端开发/框架/Svelte
 date-created: 2026-05-26
 date-modified: 2026-10-28
 content-type: concept

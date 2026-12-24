@@ -1,9 +1,13 @@
 ---
-uid: '202605091600'
+uid: "202605091600"
 title: DOM
-aliases: ["T-概念-DOM", "DOM", "文档对象模型"]
-description: "DOM 是将 HTML/XML 文档解析为树状结构的数据模型"
-tags: [前端开发/概念]
+aliases:
+  - T-概念-DOM
+  - DOM
+  - 文档对象模型
+description: DOM 是将 HTML/XML 文档解析为树状结构的数据模型
+tags:
+  - 前端开发/概念
 date-created: 2025-05-22
 date-modified: 2026-11-26
 status: active

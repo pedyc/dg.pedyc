@@ -1,9 +1,11 @@
 ---
 uid: 202605290004
 title: Web安全
-aliases: [A-Web安全]
+aliases:
+  - A-Web安全
 description: 保护 Web 应用免受常见攻击的安全知识体系
-tags: [前端/安全]
+tags:
+  - 前端/安全
 date-created: 2026-05-29
 date-modified: 2026-10-28
 content-type: area

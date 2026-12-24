@@ -13,7 +13,11 @@ date-created: 2026-04-01
 date-modified: 2026-09-07
 status: active
 content-type: concept
-related: ["[[ThreeJS]]", "[[WebGL]]", "[[前端交互]]", "[[React]]"]
+related:
+  - "[[ThreeJS]]"
+  - "[[WebGL]]"
+  - "[[前端交互]]"
+  - "[[React]]"
 ---
 
 ## 概念：R3F

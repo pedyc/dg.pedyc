@@ -1,7 +1,9 @@
 ---
 uid: 202503110000
 title: 为什么使用SSR（服务端渲染）？
-aliases: [Q-为什么使用SSR（服务端渲染）？, Q-为什么使用SSR？]
+aliases:
+  - Q-为什么使用SSR（服务端渲染）？
+  - Q-为什么使用SSR？
 description: 探索服务端渲染的适用场景和核心价值
 tags:
   - question

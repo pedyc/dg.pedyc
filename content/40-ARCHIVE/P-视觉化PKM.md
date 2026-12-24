@@ -5,7 +5,9 @@ description: 2025年第二季度，将 Obsidian PKM 库进行视觉化改造的�
 date-created: 2025-05-04
 date-modified: 2026-06-01
 status: completed
-area: ["[[视觉思维]]", "[[知识管理]]"]
+area:
+  - "[[视觉思维]]"
+  - "[[知识管理]]"
 consequence: 4
 content-type: project
 expire: 2026-03-31

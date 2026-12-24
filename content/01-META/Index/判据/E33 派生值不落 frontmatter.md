@@ -2,8 +2,9 @@
 uid: 20261109114543
 title: E33 派生值不落 frontmatter
 aliases: []
-description: "E33 的登记条目：作用范围、目的与原文出处"
-tags: [META/判据]
+description: E33 的登记条目：作用范围、目的与原文出处
+tags:
+  - META/判据
 date-created: 2026-11-09
 date-modified: 2026-11-09
 up: "[[判据总览]]"
@@ -13,8 +14,8 @@ kind: 工程
 scope: 字段
 layer: 第 5 层
 carrier: 脚本
-statement: "派生值不落 frontmatter"
-purpose: "quadrant、status、category 三次都是同一个病灶：能算出来的值手工填，必然与源头不一致"
+statement: 派生值不落 frontmatter
+purpose: quadrant、status、category 三次都是同一个病灶：能算出来的值手工填，必然与源头不一致
 source: "[[元数据规范]]"
 ---
 

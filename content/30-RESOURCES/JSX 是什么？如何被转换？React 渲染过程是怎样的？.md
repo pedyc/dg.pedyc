@@ -1,9 +1,12 @@
 ---
 uid: 202605151049
 title: JSX 是什么？如何被转换？React 渲染过程是怎样的？
-aliases: ["Q-JSX是什么？"]
-description: "理解 JSX 语法糖本质、babel 编译过程和 React 虚拟 DOM 渲染机制"
-tags: [面试题, React]
+aliases:
+  - Q-JSX是什么？
+description: 理解 JSX 语法糖本质、babel 编译过程和 React 虚拟 DOM 渲染机制
+tags:
+  - 面试题
+  - React
 date-created: 2026-05-15
 date-modified: 2026-07-25
 status: active

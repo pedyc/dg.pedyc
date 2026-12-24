@@ -1,8 +1,9 @@
 ---
 uid: 20261027172820
 title: 为什么不能用WebStorage代替Cookie？
-aliases: [Q-为什么不能用WebStorage代替Cookie]
-description: "Cookie 的不可替代性来自两点：随请求自动发送，以及由服务端控制的 HttpOnly / Secure / SameSite，Web Storage 两者都不具备"
+aliases:
+  - Q-为什么不能用WebStorage代替Cookie
+description: Cookie 的不可替代性来自两点：随请求自动发送，以及由服务端控制的 HttpOnly / Secure / SameSite，Web Storage 两者都不具备
 tags: []
 content-type: question
 category: learning

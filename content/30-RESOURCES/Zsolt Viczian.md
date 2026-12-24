@@ -1,9 +1,16 @@
 ---
 uid: 202607311800
 title: Zsolt Viczian
-aliases: ["R-Zsolt Viczian", "Zsolt Viczián", "Zsolt", "VisualPKM"]
-description: "Obsidian Excalidraw 插件作者，Visual PKM YouTube 频道创始人，视觉化知识管理（Visual PKM）领域代表人物"
-tags: [人物, 视觉思维, 知识管理]
+aliases:
+  - R-Zsolt Viczian
+  - Zsolt Viczián
+  - Zsolt
+  - VisualPKM
+description: Obsidian Excalidraw 插件作者，Visual PKM YouTube 频道创始人，视觉化知识管理（Visual PKM）领域代表人物
+tags:
+  - 人物
+  - 视觉思维
+  - 知识管理
 date-created: 2026-07-31
 date-modified: 2026-07-31
 status: fleeting

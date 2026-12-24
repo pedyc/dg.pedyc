@@ -9,7 +9,9 @@ tags:
 date-created: 2026-03-24
 date-modified: 2026-09-22
 status: active
-comparison: [ref, reactive]
+comparison:
+  - ref
+  - reactive
 content-type: comparison
 up: "[[Vue3响应式原理]]"
 ---

@@ -1,9 +1,14 @@
 ---
 uid: "202605091300"
 title: Web API
-aliases: [MOC-Web API, Web API, Browser APIs, 浏览器API]
+aliases:
+  - MOC-Web API
+  - Web API
+  - Browser APIs
+  - 浏览器API
 description: Web API 是浏览器提供给 JavaScript 调用的接口，用于操纵 DOM、网络请求、存储等能力
-tags: [前端开发/浏览器API]
+tags:
+  - 前端开发/浏览器API
 date-created: 2026-05-09
 date-modified: 2026-05-12
 status: active

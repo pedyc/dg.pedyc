@@ -1,7 +1,8 @@
 ---
 uid: 202605111300
 title: SaaS
-aliases: [T-SaaS]
+aliases:
+  - T-SaaS
 description: 软件即服务，通过订阅模式提供云端软件服务
 tags: []
 date-created: 2026-05-11

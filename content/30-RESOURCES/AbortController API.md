@@ -1,11 +1,12 @@
 ---
 content-type: term
-topic: 
+topic:
 uid: 202502251203
 title: AbortController API
-aliases: ["T-AbortController API", ]
+aliases:
+  - T-AbortController API
 author: ped_yc
-description: 
+description:
 tags: []
 date-created: 2025-02-25
 date-modified: 2025-12-10

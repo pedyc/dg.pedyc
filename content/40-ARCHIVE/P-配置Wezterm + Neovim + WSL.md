@@ -4,7 +4,8 @@ date-created: 2025-12-28
 date-modified: 2026-03-07
 status: 已完成
 cycle: 2025/12/28 - 2025/12/29
-type: [project]
+type:
+  - project
 ---
 
 ## 🔗依赖项目

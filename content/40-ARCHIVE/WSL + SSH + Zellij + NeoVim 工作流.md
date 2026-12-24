@@ -4,10 +4,14 @@ title: WSL + SSH + Zellij + NeoVim 工作流
 aliases: []
 author:
 description:
-tags: [tools, blog, workflow]
+tags:
+  - tools
+  - blog
+  - workflow
 date-created: 2025-02-08
 date-modified: 2026-03-08
-content-type: [sop]
+content-type:
+  - sop
 topics:
 ---
 

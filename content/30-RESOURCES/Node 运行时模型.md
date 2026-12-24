@@ -1,9 +1,13 @@
 ---
-uid: '20261116111345'
+uid: "20261116111345"
 title: Node 运行时模型
-aliases: [MOC-Node运行时模型, Node运行时模型, Node 事件循环]
+aliases:
+  - MOC-Node运行时模型
+  - Node运行时模型
+  - Node 事件循环
 description: Node 运行时专题 MOC：事件循环的分阶段调度、libuv 线程池与阻塞判定
-tags: [前端开发/Node]
+tags:
+  - 前端开发/Node
 date-created: 2026-11-16
 date-modified: 2026-11-26
 content-type: moc

@@ -1,16 +1,22 @@
 ---
 uid: 202605161100
 title: React 函数组件 vs 类组件
-aliases: [VS-React函数组件vs类组件, 函数组件与类组件对比]
+aliases:
+  - VS-React函数组件vs类组件
+  - 函数组件与类组件对比
 description: 函数组件与类组件的核心差异与场景选择
-tags: [前端开发/框架/React]
+tags:
+  - 前端开发/框架/React
 date-created: 2026-05-16
 date-modified: 2026-07-21
 status: active
-comparison: [函数组件, 类组件]
+comparison:
+  - 函数组件
+  - 类组件
 content-type: comparison
 up: "[[React]]"
-related: ["[[React]]"]
+related:
+  - "[[React]]"
 ---
 
 ## 函数组件 vs 类组件

@@ -1,14 +1,15 @@
 ---
-topics: 
+topics:
 uid: 202409171609
 title: obsidian插件
 aliases: []
 author: ped_yc
-description: 
+description:
 tags: []
 date-created: 2024-09-16
 date-modified: 2025-02-24
-status: [YCTODO]
+status:
+  - YCTODO
 ---
 
 ⬆[[占位符]]

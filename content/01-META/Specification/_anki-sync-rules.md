@@ -1,9 +1,13 @@
 ---
 uid: 202608021100
 title: _anki-sync-rules
-aliases: [Anki集成规则]
+aliases:
+  - Anki集成规则
 description: Anki 集成子系统的作业规则：哪些笔记生成卡片、卡片格式、同步工作流
-tags: [方法论, llm-wiki, anki]
+tags:
+  - 方法论
+  - llm-wiki
+  - anki
 date-created: 2026-08-02
 date-modified: 2026-11-06
 content-type: article

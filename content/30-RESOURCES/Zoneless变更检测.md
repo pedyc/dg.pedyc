@@ -1,9 +1,15 @@
 ---
 uid: 20260713000002
 title: Zoneless变更检测
-aliases: [C-Angular-Zoneless变更检测, Zoneless变更检测]
+aliases:
+  - C-Angular-Zoneless变更检测
+  - Zoneless变更检测
 description: Angular 从 v18 实验到 v19 稳定的无 Zone.js 变更检测新范式
-tags: [angular, change-detection, zoneless, signals]
+tags:
+  - angular
+  - change-detection
+  - zoneless
+  - signals
 date-created: 2026-07-13
 date-modified: 2026-07-14
 status: active

@@ -1,10 +1,11 @@
 ---
-uid: '202603121029'
+uid: "202603121029"
 title: P-健康重启计划
 date-created: 2026-03-08
 date-modified: 2026-06-01
 status: cultivating
-area: ["[[健康管理]]"]
+area:
+  - "[[健康管理]]"
 consequence: 9
 content-type: project
 expire: 2026-03-31

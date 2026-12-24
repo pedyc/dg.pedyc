@@ -1,9 +1,11 @@
 ---
 uid: 202506160002
 title: 如何解决不同浏览器对 JavaScript API 的支持差异？
-aliases: [Q-JS兼容性]
+aliases:
+  - Q-JS兼容性
 description: 解决不同浏览器对 JavaScript API 支持差异的方法
-tags: [前端开发/浏览器]
+tags:
+  - 前端开发/浏览器
 date-created: 2025-06-16
 date-modified: 2026-03-23
 status: active

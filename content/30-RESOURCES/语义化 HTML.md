@@ -1,8 +1,10 @@
 ---
 uid: 202603140614
 title: 语义化 HTML
-aliases: [HTML语义化]
-tags: [前端/HTML]
+aliases:
+  - HTML语义化
+tags:
+  - 前端/HTML
 date-created: 2026-03-13
 date-modified: 2026-08-19
 status: fleeting

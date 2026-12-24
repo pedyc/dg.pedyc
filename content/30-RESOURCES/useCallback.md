@@ -1,9 +1,11 @@
 ---
 uid: 202509270000
 title: useCallback
-aliases: [C-useCallback]
+aliases:
+  - C-useCallback
 description: React Hooks 之一，缓存函数引用，只有依赖变化时才返回新的函数引用，用于性能优化
-tags: [前端开发/框架/React]
+tags:
+  - 前端开发/框架/React
 date-created: 2025-09-09
 date-modified: 2026-04-29
 status: active

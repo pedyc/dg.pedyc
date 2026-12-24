@@ -1,9 +1,13 @@
 ---
-uid: '20261116111346'
+uid: "20261116111346"
 title: Node 模块与包
-aliases: [MOC-Node模块与包, Node模块与包, Node 模块系统]
+aliases:
+  - MOC-Node模块与包
+  - Node模块与包
+  - Node 模块系统
 description: Node 模块专题 MOC：require 解析顺序、条件导出与 CJS 与 ESM 的互操作
-tags: [前端开发/Node]
+tags:
+  - 前端开发/Node
 date-created: 2026-11-16
 date-modified: 2026-11-26
 content-type: moc

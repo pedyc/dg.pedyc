@@ -1,9 +1,11 @@
 ---
 uid: "202605061100"
 title: Edge Runtime
-aliases: [C-Edge Runtime]
+aliases:
+  - C-Edge Runtime
 description: Edge Runtime 是在全球边缘节点运行的轻量级 JavaScript 运行时
-tags: ["CDN/Edge-Runtime"]
+tags:
+  - CDN/Edge-Runtime
 date-created: 2026-05-06
 date-modified: 2026-05-06
 status: active

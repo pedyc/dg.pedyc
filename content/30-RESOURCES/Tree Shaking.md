@@ -1,9 +1,13 @@
 ---
 uid: 202505280001
 title: Tree Shaking
-aliases: ["T-Tree Shaking", "Tree-Shaking", "死代码消除"]
+aliases:
+  - T-Tree Shaking
+  - Tree-Shaking
+  - 死代码消除
 description: 利用 ES Module 静态分析移除未使用代码的优化技术
-tags: [前端/构建工具]
+tags:
+  - 前端/构建工具
 date-created: 2025-05-28
 date-modified: 2026-05-18
 status: active

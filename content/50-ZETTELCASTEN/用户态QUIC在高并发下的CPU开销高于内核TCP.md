@@ -1,9 +1,14 @@
 ---
 uid: "202610232322"
 title: 用户态QUIC在高并发下的CPU开销高于内核TCP
-aliases: [QUIC CPU开销, 用户态协议栈开销]
+aliases:
+  - QUIC CPU开销
+  - 用户态协议栈开销
 description: QUIC 把可靠传输与加密搬到用户态换可演进性，代价是每包一次上下文切换、缺少成熟硬件卸载
-tags: [计算机网络, QUIC, 性能优化]
+tags:
+  - 计算机网络
+  - QUIC
+  - 性能优化
 date-created: 2026-10-23
 date-modified: 2026-10-24
 content-type: atomic

@@ -1,9 +1,13 @@
 ---
 uid: "202606150010"
 title: PARA笔记归档流程
-aliases: ["SOP-PARA笔记归档流程", "PARA笔记归档流程"]
-description: "项目完成后按 PARA 规范将笔记和资源移至归档的标准流程"
-tags: [知识管理, 工作流]
+aliases:
+  - SOP-PARA笔记归档流程
+  - PARA笔记归档流程
+description: 项目完成后按 PARA 规范将笔记和资源移至归档的标准流程
+tags:
+  - 知识管理
+  - 工作流
 date-created: 2026-06-15
 date-modified: 2026-06-15
 status: fleeting

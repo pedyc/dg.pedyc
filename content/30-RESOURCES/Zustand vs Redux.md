@@ -1,8 +1,9 @@
 ---
-uid: '202604200132'
+uid: "202604200132"
 title: Zustand vs Redux
-aliases: ["VS-Zustand-Redux"]
-description: "Zustand 极简直接，Redux 规范可追溯"
+aliases:
+  - VS-Zustand-Redux
+description: Zustand 极简直接，Redux 规范可追溯
 tags:
   - zustand
   - redux
@@ -14,8 +15,8 @@ status: active
 content-type: comparison
 up: "[[React]]"
 comparison:
-  - "Zustand"
-  - "Redux"
+  - Zustand
+  - Redux
 related:
   - "[[前端状态管理]]"
 ---

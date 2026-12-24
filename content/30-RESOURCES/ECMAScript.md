@@ -1,9 +1,14 @@
 ---
 uid: "20261027202418"
 title: ECMAScript
-aliases: [ECMA-262, T-ECMAScript, ES规范]
+aliases:
+  - ECMA-262
+  - T-ECMAScript
+  - ES规范
 description: Ecma International 通过 TC39 维护的编程语言规范（标准号 ECMA-262），JavaScript 是它的实现，2015 年起每年 6 月发布一版
-tags: [前端开发/JavaScript, 计算机科学]
+tags:
+  - 前端开发/JavaScript
+  - 计算机科学
 date-created: 2026-10-27
 date-modified: 2026-10-27
 content-type: term

@@ -12,7 +12,10 @@ date-created: 2026-04-01
 date-modified: 2026-09-21
 status: active
 content-type: concept
-related: ["[[Agent]]", "[[Claude Code]]", "[[前端交互]]"]
+related:
+  - "[[Agent]]"
+  - "[[Claude Code]]"
+  - "[[前端交互]]"
 ---
 
 ## 概念：Harness

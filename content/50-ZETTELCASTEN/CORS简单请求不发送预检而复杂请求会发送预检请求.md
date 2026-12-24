@@ -3,7 +3,8 @@ uid: 202603240004
 title: CORS简单请求不发送预检而复杂请求会发送预检请求
 aliases: []
 description: 浏览器按「方法 + 请求头」二分：简单请求直接发，复杂请求先发 OPTIONS 问一句
-tags: [前端开发/安全]
+tags:
+  - 前端开发/安全
 date-created: 2026-03-24
 date-modified: 2026-10-24
 content-type: atomic

@@ -1,9 +1,15 @@
 ---
 uid: 20261207111653
 title: Home Repo
-aliases: [C-Home Repo, Home Repo Pattern, C-Harness-Home Repo]
-description: "一个仓库集中放 skills、AGENTS.md 与共享文档，并用指针指向其他仓库；agent 会话都从它启动"
-tags: [AI, Agent, 工程化]
+aliases:
+  - C-Home Repo
+  - Home Repo Pattern
+  - C-Harness-Home Repo
+description: 一个仓库集中放 skills、AGENTS.md 与共享文档，并用指针指向其他仓库；agent 会话都从它启动
+tags:
+  - AI
+  - Agent
+  - 工程化
 date-created: 2026-12-07
 date-modified: 2026-12-07
 content-type: concept

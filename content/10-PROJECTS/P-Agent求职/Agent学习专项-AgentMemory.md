@@ -1,10 +1,16 @@
 ---
 uid: 20261214110822
 title: Agent学习专项-AgentMemory
-aliases: [P-Agent学习专项-AgentMemory, AgentMemory专项]
-description: "Agent 记忆的判定链：一条信息从划界、写入层、表示、召回、冲突到遗忘，六环各自判错会怎样"
-tags: [Agent, 记忆系统, 学习专项]
-area: ["[[人工智能]]"]
+aliases:
+  - P-Agent学习专项-AgentMemory
+  - AgentMemory专项
+description: Agent 记忆的判定链：一条信息从划界、写入层、表示、召回、冲突到遗忘，六环各自判错会怎样
+tags:
+  - Agent
+  - 记忆系统
+  - 学习专项
+area:
+  - "[[人工智能]]"
 consequence: 4
 urgency: 3
 expire: 2026-12-31

@@ -1,9 +1,15 @@
 ---
 uid: 202605301100
 title: AI输出质量评估
-aliases: [SOP-AI输出质量评估, SOP-AI输出质量]
+aliases:
+  - SOP-AI输出质量评估
+  - SOP-AI输出质量
 description: 评估 AI 生成结果可靠性的标准流程，适用于代码审查和结果验证
-tags: [sop, AI, 代码审查, 质量评估]
+tags:
+  - sop
+  - AI
+  - 代码审查
+  - 质量评估
 date-created: 2026-05-30
 date-modified: 2026-05-30
 status: active

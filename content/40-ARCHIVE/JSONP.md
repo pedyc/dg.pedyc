@@ -1,9 +1,12 @@
 ---
 uid: 202603240006
 title: JSONP
-aliases: [T-JSONP, JSON with Padding]
+aliases:
+  - T-JSONP
+  - JSON with Padding
 description: 一种利用script标签绕过同源策略的古老跨域技术（已过时）
-tags: [前端开发/归档]
+tags:
+  - 前端开发/归档
 date-created: 2026-03-24
 date-modified: 2026-03-23
 status: archived

@@ -1,9 +1,13 @@
 ---
 uid: 202608161200
 title: 使用 WebSocket 实现实时双向通信
-aliases: ["SOP-使用WebSocket实现实时双向通信"]
+aliases:
+  - SOP-使用WebSocket实现实时双向通信
 description: 从握手建立到心跳保活、断线重连的完整 WebSocket 前后端使用流程
-tags: [前端, 网络协议, 实时通信]
+tags:
+  - 前端
+  - 网络协议
+  - 实时通信
 date-created: 2026-08-16
 date-modified: 2026-08-16
 status: active

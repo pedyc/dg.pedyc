@@ -1,7 +1,8 @@
 ---
 uid: 202505020001
 title: BOM
-aliases: [T-BOM]
+aliases:
+  - T-BOM
 description: 浏览器对象模型，提供与浏览器窗口交互的 API
 tags: []
 date-created: 2025-06-02

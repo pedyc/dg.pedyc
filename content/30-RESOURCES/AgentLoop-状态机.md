@@ -1,6 +1,7 @@
 ---
 title: AgentLoop-状态机
-aliases: [C-AgentLoop-状态机]
+aliases:
+  - C-AgentLoop-状态机
 date-created: 2026-09-27
 date-modified: 2026-09-27
 content-type: concept

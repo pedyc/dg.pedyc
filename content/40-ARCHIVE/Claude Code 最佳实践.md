@@ -1,13 +1,15 @@
 ---
 title: Claude Code 最佳实践
-author: ["[[Claude Code Docs]]"]
-description: "从配置环境到跨并行会话扩展，充分利用 Claude Code 的提示和模式。"
-tags: ["clippings"]
+author:
+  - "[[Claude Code Docs]]"
+description: 从配置环境到跨并行会话扩展，充分利用 Claude Code 的提示和模式。
+tags:
+  - clippings
 date-created: 2026-03-29
 date-modified: 2026-03-29
 created: 2026-03-29
 published:
-source: "https://code.claude.com/docs/zh-CN/best-practices"
+source: https://code.claude.com/docs/zh-CN/best-practices
 ---
 
 Claude Code 是一个代理式编码环境。与等待回答问题的聊天机器人不同，Claude Code 可以读取你的文件、运行命令、进行更改，并在你观看、重定向或完全离开的情况下自主解决问题。 这改变了你的工作方式。与其自己编写代码并要求 Claude 审查，不如描述你想要什么，让 Claude 弄清楚如何构建它。Claude 会探索、规划和实现。 但这种自主性仍然伴随着学习曲线。Claude 在某些约束条件下工作，你需要理解这些约束。 本指南涵盖了在 Anthropic 内部团队和在各种代码库、语言和环境中使用 Claude Code 的工程师中已被证明有效的模式。有关代理循环如何在幕后工作的信息，请参阅 [Claude Code 如何工作](https://code.claude.com/docs/zh-CN/how-claude-code-works) 。

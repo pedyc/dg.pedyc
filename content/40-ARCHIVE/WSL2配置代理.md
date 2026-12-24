@@ -1,7 +1,10 @@
 ---
 title: WSL2配置代理
 description: 记录在 WSL2 中配置代理以利用宿主 Windows 代理的方法。
-tags: [记录, WSL, Linux]
+tags:
+  - 记录
+  - WSL
+  - Linux
 date-created: 2025-05-10
 date-modified: 2026-03-26
 content-type: record

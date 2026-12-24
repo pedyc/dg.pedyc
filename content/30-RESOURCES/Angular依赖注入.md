@@ -1,9 +1,12 @@
 ---
 uid: 202606170001
 title: Angular依赖注入
-aliases: ["C-Angular-依赖注入", "Angular DI"]
+aliases:
+  - C-Angular-依赖注入
+  - Angular DI
 description: Angular 内置的依赖注入系统，通过构造函数自动解析服务依赖
-tags: [前端/Angular]
+tags:
+  - 前端/Angular
 date-created: 2026-06-17
 date-modified: 2026-06-17
 status: active

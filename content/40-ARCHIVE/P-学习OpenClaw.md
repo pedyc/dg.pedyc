@@ -1,11 +1,13 @@
 ---
 uid: "202603072217"
 title: P-学习OpenClaw
-tags: [Openclaw]
+tags:
+  - Openclaw
 date-created: 2026-03-06
 date-modified: 2026-06-14
 status: archived
-area: ["[[人工智能]]"]
+area:
+  - "[[人工智能]]"
 consequence: 5
 content-type: project
 expire: 2026-03-11

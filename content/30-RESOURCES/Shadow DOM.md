@@ -1,14 +1,24 @@
 ---
-uid: '202608311142'
+uid: "202608311142"
 title: Shadow DOM
-aliases: [C-Shadow-DOM, C-ShadowDOM, Shadow DOM]
+aliases:
+  - C-Shadow-DOM
+  - C-ShadowDOM
+  - Shadow DOM
 description: Web Components 核心规范之一，提供原生的 DOM 树与 CSS 样式作用域强隔离能力
-tags: [WebComponents, 浏览器API, DOM, 前端架构, 概念]
+tags:
+  - WebComponents
+  - 浏览器API
+  - DOM
+  - 前端架构
+  - 概念
 date-created: 2026-08-31
 date-modified: 2026-08-31
 status: active
 content-type: concept
-up: ["[[Web Components]]", "[[微前端]]"]
+up:
+  - "[[Web Components]]"
+  - "[[微前端]]"
 ---
 
 ## 概念：Shadow DOM

@@ -1,6 +1,7 @@
 ---
 title: 为什么Agent需要循环？
-aliases: [Q-为什么Agent需要循环？]
+aliases:
+  - Q-为什么Agent需要循环？
 date-created: 2026-09-23
 date-modified: 2026-09-23
 content-type: question

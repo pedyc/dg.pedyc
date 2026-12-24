@@ -1,9 +1,11 @@
 ---
 uid: 202603080930
 title: OpenClaw
-aliases: [MOC-OpenClaw]
+aliases:
+  - MOC-OpenClaw
 description: OpenClaw AI 助手领域知识索引
-tags: ["AI/OpenClaw"]
+tags:
+  - AI/OpenClaw
 date-created: 2026-03-08
 date-modified: 2026-03-16
 status: active

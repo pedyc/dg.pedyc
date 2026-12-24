@@ -7,7 +7,8 @@ uid: 20261008142251
 aliases: []
 description: ""
 tags: []
-up: ["[[Web Storage]]"]
+up:
+  - "[[Web Storage]]"
 ---
 
 > 使用存储用户主题偏好

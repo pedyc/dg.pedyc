@@ -1,13 +1,20 @@
 ---
-uid: "202608281022" 
+uid: "202608281022"
 title: iframe在微前端中的应用与演进
-aliases: [C-iframe在微前端中的应用与演进, iframe微前端, iframe隔离]
-description: "深度剖析浏览器原生隔离方案 iframe 在微前端架构中的底座价值、致命痛点与演进路径" 
-tags: [微前端, 架构演进, 沙箱隔离, iframe]
-date-created: 2026-08-28 
+aliases:
+  - C-iframe在微前端中的应用与演进
+  - iframe微前端
+  - iframe隔离
+description: 深度剖析浏览器原生隔离方案 iframe 在微前端架构中的底座价值、致命痛点与演进路径
+tags:
+  - 微前端
+  - 架构演进
+  - 沙箱隔离
+  - iframe
+date-created: 2026-08-28
 date-modified: 2026-08-28
 status: active
-content-type: concept 
+content-type: concept
 up: "[[微前端]]"
 ---
 

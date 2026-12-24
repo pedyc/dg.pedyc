@@ -1,9 +1,13 @@
 ---
 uid: 202603250131
 title: 移动端 1px 问题如何解决？
-aliases: [移动端1px边框, Retina屏1px]
+aliases:
+  - 移动端1px边框
+  - Retina屏1px
 description: 移动端设备像素比导致1px边框显示过粗的解决方案
-tags: [前端/CSS, 前端/移动端]
+tags:
+  - 前端/CSS
+  - 前端/移动端
 date-created: 2026-03-24
 date-modified: 2026-03-28
 status: active

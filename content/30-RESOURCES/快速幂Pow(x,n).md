@@ -1,7 +1,8 @@
 ---
 content-type: concept
 title: 快速幂Pow(x,n)
-tags: [数组]
+tags:
+  - 数组
 date-created: 2025-04-04
 date-modified: 2026-02-25
 ---

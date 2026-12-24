@@ -1,7 +1,8 @@
 ---
 uid: 202603130109
 title: CSS相关问题
-aliases: [MOC-CSS相关问题]
+aliases:
+  - MOC-CSS相关问题
 description: CSS常见面试题汇总
 date-created: 2025-06-02
 date-modified: 2026-08-31

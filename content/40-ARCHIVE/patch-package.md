@@ -1,15 +1,17 @@
 ---
-topics: 
+topics:
 uid: 202408162330
 title: patch-package
 aliases: []
 author: ped_yc
-description: 
-tags: [npm]
+description:
+tags:
+  - npm
 date-created: 2024-08-15
 date-modified: 2025-02-24
-status: [YCTODO]
-type: 
+status:
+  - YCTODO
+type:
 ---
 
 ⬆[[npm]]

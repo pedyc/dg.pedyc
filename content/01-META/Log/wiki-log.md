@@ -1,8 +1,12 @@
 ---
 uid: 202605201737
 title: wiki-log
-aliases: [wiki-log, wiki日志]
-tags: [llm-wiki, 元数据]
+aliases:
+  - wiki-log
+  - wiki日志
+tags:
+  - llm-wiki
+  - 元数据
 date-created: 2026-05-20
 date-modified: 2026-11-06
 content-type: article

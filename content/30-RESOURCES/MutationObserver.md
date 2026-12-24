@@ -1,9 +1,13 @@
 ---
 uid: "202605091400"
 title: MutationObserver
-aliases: [T-浏览器API-MutationObserver, DOM变化监听, T-Web API-MutationObserver]
+aliases:
+  - T-浏览器API-MutationObserver
+  - DOM变化监听
+  - T-Web API-MutationObserver
 description: MutationObserver 是浏览器 API，用于监听 DOM 树的变化
-tags: [前端开发/浏览器API]
+tags:
+  - 前端开发/浏览器API
 date-created: 2026-05-09
 date-modified: 2026-05-09
 status: fleeting

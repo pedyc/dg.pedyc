@@ -3,11 +3,13 @@ title: Obsidian
 aliases: []
 author: ped_yc
 description:
-tags: [tool]
+tags:
+  - tool
 date-created: 2024-08-14
 date-modified: 2026-03-03
 status: 🌰 seed
-content-type: [tool]
+content-type:
+  - tool
 ---
 
 > [!hint] Abstract

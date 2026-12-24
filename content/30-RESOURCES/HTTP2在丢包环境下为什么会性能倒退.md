@@ -1,9 +1,15 @@
 ---
 uid: 202608251500
 title: HTTP2在丢包环境下为什么会性能倒退
-aliases: [Q-HTTP2丢包性能倒退]
+aliases:
+  - Q-HTTP2丢包性能倒退
 description: 分析HTTP/2在极端丢包环境下性能表现甚至不如HTTP/1.1这一现象背后的根本原因。
-tags: [HTTP/2, 网络协议, 性能优化, TCP, 队头阻塞]
+tags:
+  - HTTP/2
+  - 网络协议
+  - 性能优化
+  - TCP
+  - 队头阻塞
 date-created: 2026-08-25
 date-modified: 2026-10-27
 content-type: question

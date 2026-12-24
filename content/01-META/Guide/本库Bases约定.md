@@ -1,9 +1,12 @@
 ---
 uid: 20261025034500
 title: 本库Bases约定
-aliases: [Bases约定, Bases 约定]
-description: "本库 .base 文件的组织形态、三层字段结构与已知陷阱"
-tags: [META/工具]
+aliases:
+  - Bases约定
+  - Bases 约定
+description: 本库 .base 文件的组织形态、三层字段结构与已知陷阱
+tags:
+  - META/工具
 date-created: 2026-10-25
 date-modified: 2026-10-25
 content-type: article

@@ -1,9 +1,12 @@
 ---
 uid: 202603120001
 title: AutoHotKey
-aliases: [T-AutoHotKey, AHK]
+aliases:
+  - T-AutoHotKey
+  - AHK
 description: Windows 平台的自动化脚本工具，通过自定义热键和脚本实现高效工作流
-tags: [工具/自动化]
+tags:
+  - 工具/自动化
 date-created: 2026-03-12
 date-modified: 2026-03-12
 status: fleeting

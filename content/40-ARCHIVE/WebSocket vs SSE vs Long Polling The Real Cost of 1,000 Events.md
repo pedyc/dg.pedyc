@@ -1,13 +1,15 @@
 ---
 title: WebSocket vs SSE vs Long Polling The Real Cost of 1,000 Events
-author: ["[[Serdarcan Büyükdereli]]"]
+author:
+  - "[[Serdarcan Büyükdereli]]"
 description: "Compare WebSocket, SSE and long polling with real measurements: wire bytes per event, latency at a 50 ms round trip, and what HTTP/2 changes for each."
-tags: ["clippings"]
+tags:
+  - clippings
 date-created: 2026-08-16
 date-modified: 2026-08-16
 created: 2026-08-16
 published: 2026-08-12
-source: "https://theinfinity.dev/articles/websocket-vs-sse-vs-polling?via=dailydev"
+source: https://theinfinity.dev/articles/websocket-vs-sse-vs-polling?via=dailydev
 ---
 
 Delivering 1,000 events of roughly 117 bytes each costs 119,692 bytes over a WebSocket and 884,698 bytes over long polling. Same server, same event schedule, same payload. Long polling moved 7.4 times the traffic to deliver identical data.

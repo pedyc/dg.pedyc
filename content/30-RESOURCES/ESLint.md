@@ -1,9 +1,12 @@
 ---
 uid: 202605270002
 title: ESLint
-aliases: [T-ESLint, ESLint]
+aliases:
+  - T-ESLint
+  - ESLint
 description: JavaScript 静态代码分析工具，用于检测和修复代码风格、潜在错误
-tags: [前端开发/工程化]
+tags:
+  - 前端开发/工程化
 date-created: 2026-05-27
 date-modified: 2026-05-27
 status: active

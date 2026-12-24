@@ -1,9 +1,16 @@
 ---
 uid: 202608301721
 title: 为什么用rAF做动画比setTimeout更好
-aliases: [Q-为什么rAF比setTimeout更好, requestAnimationFrame优势]
+aliases:
+  - Q-为什么rAF比setTimeout更好
+  - requestAnimationFrame优势
 description: 深入解析 requestAnimationFrame (rAF) 与 setTimeout 在事件循环、屏幕刷新率同步 (VSync)、能耗及渲染时机上的本质区别与性能优势。
-tags: [JavaScript, EventLoop, 浏览器渲染, 性能优化, Web动画]
+tags:
+  - JavaScript
+  - EventLoop
+  - 浏览器渲染
+  - 性能优化
+  - Web动画
 date-created: 2026-08-30
 date-modified: 2026-08-30
 status: active

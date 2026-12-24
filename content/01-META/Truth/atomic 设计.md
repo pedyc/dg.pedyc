@@ -1,9 +1,13 @@
 ---
 uid: 202610301326
 title: atomic 设计
-aliases: [Truth/atomic 设计, atomic 规范, 原子笔记设计]
-description: "atomic 形态的唯一真值：标题先主语后可判断、正文三段（观点 + 边界 + 至多一个论据）、论据归谁、不挖空。枚举与形态分界仍在笔记类型规范"
-tags: [META/真值]
+aliases:
+  - Truth/atomic 设计
+  - atomic 规范
+  - 原子笔记设计
+description: atomic 形态的唯一真值：标题先主语后可判断、正文三段（观点 + 边界 + 至多一个论据）、论据归谁、不挖空。枚举与形态分界仍在笔记类型规范
+tags:
+  - META/真值
 date-created: 2026-10-30
 date-modified: 2026-11-10
 content-type: article

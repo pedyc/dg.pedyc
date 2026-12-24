@@ -1,7 +1,10 @@
 ---
 uid: "202608270136"
 title: TCP
-aliases: [C-TCP, TCP协议, Transmission Control Protocol]
+aliases:
+  - C-TCP
+  - TCP协议
+  - Transmission Control Protocol
 description: TCP 是一种面向连接的、可靠的、基于字节流的传输层通信协议
 tags: []
 date-created: 2026-08-26

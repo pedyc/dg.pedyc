@@ -1,11 +1,14 @@
 ---
 title: Vibe Coding Is Dead. Here’s What Replaced It
-author: ["[[Ayesha Mughal]]"]
+author:
+  - "[[Ayesha Mughal]]"
 description: Vibe Coding Is Dead. Here’s What Replaced It. Exactly one year ago, Andrej Karpathy posted a tweet.“There’s a new kind of coding I call ‘vibe coding’, where you fully give in to the vibes …
-tags: [clippings]
+tags:
+  - clippings
 date-created: 2026-04-07
 date-modified: 2026-06-01
-content-type: [article]
+content-type:
+  - article
 created: 2026-04-07
 published: 2026-03-16
 source: https://ai.plainenglish.io/vibe-coding-is-dead-heres-what-replaced-it-aa7d2889b05a

@@ -1,9 +1,13 @@
 ---
 uid: 202606151736
 title: GTD
-aliases: ["C-GTD", "Getting Things Done"]
-description: '大卫·艾伦提出的个人生产力方法论，通过建立可信赖的外部系统实现"心如止水"的工作状态'
-tags: [个人成长/时间管理, 方法论]
+aliases:
+  - C-GTD
+  - Getting Things Done
+description: 大卫·艾伦提出的个人生产力方法论，通过建立可信赖的外部系统实现"心如止水"的工作状态
+tags:
+  - 个人成长/时间管理
+  - 方法论
 date-created: 2026-06-15
 date-modified: 2026-06-15
 status: fleeting

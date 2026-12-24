@@ -2,7 +2,9 @@
 uid: 202605201735b
 title: _ingest-rules
 aliases: []
-tags: [方法论, llm-wiki]
+tags:
+  - 方法论
+  - llm-wiki
 date-created: 2026-05-20
 date-modified: 2026-11-06
 content-type: article

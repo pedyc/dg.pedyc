@@ -181,7 +181,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "90-DIARY/2026-12-24.md",
+                "file": "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-需求盘问.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -198,23 +198,11 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-12-24"
-            }
-          },
-          {
-            "id": "958bbda186a4f860",
-            "type": "leaf",
-            "state": {
-              "type": "release-notes",
-              "state": {
-                "currentVersion": "1.16.2"
-              },
-              "icon": "lucide-book-up",
-              "title": "版本说明 1.16.2"
+              "title": "Skills 主线流程-需求盘问"
             }
           }
         ],
-        "currentTab": 8
+        "currentTab": 7
       }
     ],
     "direction": "vertical"
@@ -256,6 +244,7 @@
             "state": {
               "type": "localgraph",
               "state": {
+                "file": "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-需求盘问.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -460,34 +449,35 @@
       "obsidian-local-images-plus:Local Images Plus  0.20.6\r\nLocalize attachments (plugin folder)": false
     }
   },
-  "active": "958bbda186a4f860",
+  "active": "be004cd9aee8cdea",
   "lastOpenFiles": [
-    "30-RESOURCES/Matt Pocock.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/mattpocock-skills 主线流程学习专项.md",
     "90-DIARY/2026-12-24.md",
+    "10-PROJECTS/P-Agent求职/Agent求职.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-改环境.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-合并前审查.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-实现与提交.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-切片排依赖.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-规格定稿.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-需求盘问.md",
+    "01-META/Index/判据/E51 灰链标题短名优先.md",
+    "01-META/Index/判据/E50 project 形态先问有没有可外挂的子专项.md",
+    "01-META/Log/wiki-log.md",
+    "01-META/Index/wiki-index.md",
+    "01-META/Index/本库领域索引.md",
+    "01-META/Index/知识缺口.md",
+    "01-META/Truth/project 设计.md",
+    "01-META/Truth/atomic 设计.md",
+    "01-META/Guide/Design/判据总览.md",
+    "01-META/Guide/Design/_resources/判据六层推导.excalidraw.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项",
+    "01-META/Guide/Design/判据速查.md",
+    "30-RESOURCES/Matt Pocock.md",
     "90-DIARY/2026-12-22.md",
     "90-DIARY/2026-12-20.md",
     "90-DIARY/2026-12-19.md",
     "10-PROJECTS/P-Agent求职/Memory Management.md",
     "10-PROJECTS/P-Agent求职/Agent学习专项-AgentMemory.md",
-    "10-PROJECTS/P-Agent求职/Agent求职.md",
-    "10-PROJECTS/P-Agent求职/Agent学习专项-基本概念与架构.md",
-    "01-META/Index/判据/E41 学习专项先定范围，链或排除项.md",
-    "01-META/Index/判据/E49 填进去的答案不进专项页，页上只留判据与反例位.md",
-    "01-META/Index/判据/E48 清单式专项的每项必须带依赖或代价.md",
-    "10-PROJECTS/P-Agent求职/Agent学习专项-ContextEngineering.md",
-    "10-PROJECTS/P-Agent求职/Agent学习专项-AgentLoop.md",
-    "90-DIARY/2026-12-14.md",
-    "40-ARCHIVE/WSL2配置代理.md",
-    "90-DIARY/2026-12-09.md",
-    "30-RESOURCES/系统提示词示例.md",
-    "30-RESOURCES/System Prompts.md",
-    "30-RESOURCES/提示词工程最佳实践.md",
-    "90-DIARY/2026-12-08.md",
-    "30-RESOURCES/GitHub Actions.md",
-    "30-RESOURCES/使用Claude-Code自动化CI-CD流水线.md",
-    "30-RESOURCES/Claude Code.md",
-    "30-RESOURCES/Harness.md",
-    "30-RESOURCES/Home Repo.md",
     "10-PROJECTS/P-Node.js 判定链学习专项",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",
     "99-ASSETS/报告",
@@ -497,7 +487,6 @@
     "_scripts/check_criteria.py",
     "_scripts/sync_criteria.py",
     "_scripts/criteria_lib.py",
-    "01-META/Index/判据",
     "_resources/SOP-前端高性能动画与渲染节流实施指南/981e4329bc20b14f94d3714c0a777726_MD5.webp",
     "01-META/Guide/Design/_resources/判据六层推导.excalidraw.svg",
     "10-PROJECTS/P-Agent求职/_resources/Agent Architecture.excalidraw.svg",

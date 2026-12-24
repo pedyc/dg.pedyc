@@ -13,7 +13,9 @@ date-created: 2025-08-25
 date-modified: 2026-10-02
 status: active
 content-type: concept
-related: ["[[人工智能]]", "[[Harness]]"]
+related:
+  - "[[人工智能]]"
+  - "[[Harness]]"
 ---
 
 ## 概念：Agent

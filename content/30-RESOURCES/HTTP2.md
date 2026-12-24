@@ -1,9 +1,12 @@
 ---
 uid: 202506020001
 title: HTTP2
-aliases: [C-HTTP/2, HTTP/2]
+aliases:
+  - C-HTTP/2
+  - HTTP/2
 description: HTTP/2 是 HTTP 协议的第三个主要版本，通过多路复用、头部压缩等特性大幅提升 Web 性能
-tags: [前端开发/网络协议]
+tags:
+  - 前端开发/网络协议
 date-created: 2025-06-02
 date-modified: 2026-10-27
 content-type: concept

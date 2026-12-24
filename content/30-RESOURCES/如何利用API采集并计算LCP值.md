@@ -1,9 +1,12 @@
 ---
 uid:
 title: 如何利用API采集并计算LCP值
-aliases: [Q-如何利用API采集并计算LCP值？, 计算LCP]
+aliases:
+  - Q-如何利用API采集并计算LCP值？
+  - 计算LCP
 description:
-tags: ["面试题"]
+tags:
+  - 面试题
 date-created: 2026-08-19
 date-modified: 2026-08-25
 status: fleeting

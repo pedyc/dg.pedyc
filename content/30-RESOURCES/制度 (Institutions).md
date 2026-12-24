@@ -3,12 +3,23 @@ content-type: concept
 up: "[[政治经济]]"
 title: 制度 (Institutions)
 description: 本笔记定义了制度的概念，并探讨了制度的类型、功能和重要性。
-tags: [制度, 社会科学, 规则, 组织]
+tags:
+  - 制度
+  - 社会科学
+  - 规则
+  - 组织
 date-created: 2025-04-25
 date-modified: 2025-04-25
-keywords: [制度, 正式制度, 非正式制度, 制度变迁]
+keywords:
+  - 制度
+  - 正式制度
+  - 非正式制度
+  - 制度变迁
 para: Resources
-related: ["[[组织]]", "[[社会规范]]", "[[法律]]"]
+related:
+  - "[[组织]]"
+  - "[[社会规范]]"
+  - "[[法律]]"
 ---
 
 ## 制度 (Institutions)

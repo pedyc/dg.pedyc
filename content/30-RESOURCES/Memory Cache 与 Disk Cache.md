@@ -1,9 +1,15 @@
 ---
 uid: 20261108103003
 title: Memory Cache 与 Disk Cache
-aliases: [C-Memory Cache 与 Disk Cache, 内存缓存与磁盘缓存, 浏览器缓存位置]
-description: "浏览器 HTTP 缓存的两种物理存放位置；差异在生命周期与容量，失效判定权仍归同一套响应头"
-tags: [计算机网络/HTTP, 浏览器原理, 性能优化]
+aliases:
+  - C-Memory Cache 与 Disk Cache
+  - 内存缓存与磁盘缓存
+  - 浏览器缓存位置
+description: 浏览器 HTTP 缓存的两种物理存放位置；差异在生命周期与容量，失效判定权仍归同一套响应头
+tags:
+  - 计算机网络/HTTP
+  - 浏览器原理
+  - 性能优化
 date-created: 2026-11-08
 date-modified: 2026-11-08
 content-type: concept

@@ -13,6 +13,7 @@
     python _scripts/check_criteria.py --detail E15    # 某条判据的明细
     python _scripts/check_criteria.py --only E15,E25  # 只跑某几条
     python _scripts/check_criteria.py --coverage      # 载体覆盖：哪些判据还没人查
+    python _scripts/check_criteria.py --readability   # project 可读性体检（报数，不判错）
 """
 
 import re
@@ -369,6 +370,91 @@ READ_SECTIONS = ("读什么", "学习路径")
 EXCLUDE_SUB = re.compile(r"不读|排除")
 
 
+def readability():
+    """project 的可读性体检：合规不等于读得动。
+
+    与 todo() 同型——只报数，不判错、不进 CHECKS。判据查的是「结构对不对」，
+    这里查的是「人读不读得动」，两者不重叠：一篇笔记可以把 E41–E49 全部通过，
+    同时读者打开它不知道今天该干什么。阈值随领域与形态漂移，写死会造出假合规。
+
+    四项的出处见 Truth/project 设计「可读性体检：合规不等于读得动」。
+
+    形态不靠文件名猜（猜不准：前端工程学习专项是主页型），看正文结构：
+    有「关键结果」节是主页型，有「成功标准 / 判定链」是自足型。
+    子专项的 checkbox 为 0 是设计要求——勾选上交父页，不报警。
+    """
+    if not notes:
+        load_notes()
+    project_titles = {
+        str(fm.get("title", "")).strip() or rel.rsplit("/", 1)[-1][:-3]
+        for rel, fm, *_ in notes
+        if fm.get("content-type") == "project"
+    }
+    rows = []
+    for rel, fm, body, text in notes:
+        if fm.get("content-type") != "project" or is_archive(rel):
+            continue
+        lines = [l for l in body.splitlines() if l.strip()]
+        if not lines:
+            continue
+        widths = [len(l) for l in lines]
+        boxes = sum(
+            1 for l in lines
+            if l.strip().startswith("- [ ]") or l.strip().startswith("- [x]")
+        )
+        if re.search(r"^##\s+关键结果", body, re.M):
+            form = "主页型"
+        elif re.search(r"^##\s+成功标准", body, re.M) or "判定链" in body:
+            form = "自足型"
+        else:
+            form = "未明"
+        # up 指向库内另一篇 project = 子专项：勾选上交父页，checkbox 为 0 合法
+        up = str(fm.get("up", "")).strip().strip("\"'")
+        m = re.match(r"^\[\[(.+?)\]\]$", up)
+        is_sub = bool(m and m.group(1).strip() in project_titles)
+        rows.append((
+            rel, sum(widths) // len(widths), max(widths), boxes, sum(widths),
+            form, is_sub,
+        ))
+
+    if not rows:
+        print("（无 project）")
+        return
+
+    print(f"project 可读性体检：{len(rows)} 篇")
+    print("  判据查结构对不对，这里查人读不读得动；报数不判错，见 Truth/project 设计。")
+    print("")
+    print(f"  {'形态':<8}{'平均行长':>8}{'最长行':>8}{'checkbox':>10}{'正文字数':>10}  文件")
+    print(f"  {'-' * 6:<8}{'-' * 6:>8}{'-' * 6:>8}{'-' * 8:>10}{'-' * 8:>10}")
+    for rel, avg, mx, boxes, total, form, is_sub in sorted(rows, key=lambda r: -r[1]):
+        tag = f"{form}·子" if is_sub else form
+        print(f"  {tag:<8}{avg:>10}{mx:>10}{boxes:>11}{total:>11}  {rel}")
+    print("")
+
+    flags = []
+    for rel, avg, mx, boxes, total, form, is_sub in rows:
+        why = []
+        if boxes == 0 and not is_sub:
+            why.append("零个可勾选动作，读者打开它不知道下一步做什么")
+        if avg > 70:
+            why.append(f"平均行长 {avg}，每行都在承载复合句")
+        if mx > 300:
+            why.append(f"最长行 {mx}，一格里塞了判据+验收+反例+落点")
+        if why:
+            flags.append((rel, why))
+    if flags:
+        print("  值得看一眼的：")
+        for rel, why in flags:
+            print(f"    {rel}")
+            for w in why:
+                print(f"      · {w}")
+        print("")
+        print("  四项都是体检项不是判据：缓存那篇最长行 391 却是好读的，阈值只提示、不判定。")
+        print("  子专项（形态列带「·子」）的 checkbox 为 0 不报警——勾选上交父页是设计要求。")
+    else:
+        print("  四项均在参考范围内。")
+
+
 def todo():
     """未知领域学习专项的待写清单：指定节里的灰链。
 
@@ -435,6 +521,9 @@ def main():
         return 0
     if "--todo" in args:
         todo()
+        return 0
+    if "--readability" in args:
+        readability()
         return 0
     only = None
     if "--only" in args:

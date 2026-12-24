@@ -1,9 +1,11 @@
 ---
 uid: 202604132000
 title: qiankun和ModuleFederation怎么选
-aliases: [Q-qiankun和ModuleFederation怎么选]
+aliases:
+  - Q-qiankun和ModuleFederation怎么选
 description: 在运行时隔离方案 qiankun 和依赖共享方案 Module Federation 之间如何选择
-tags: [前端工程/架构]
+tags:
+  - 前端工程/架构
 date-created: 2026-04-13
 date-modified: 2026-04-13
 status: active

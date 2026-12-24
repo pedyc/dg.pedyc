@@ -1,14 +1,15 @@
 ---
 title: Frontend Development Trends 2026 AI, Edge & TypeScript
-author: ["[[Prachi Kothiyal]]"]
-description: "Discover the key trends that will shape frontend development in 2026, from AI-first workflows and meta-frameworks to edge computing, TypeScript, and modern frontend architecture."
+author:
+  - "[[Prachi Kothiyal]]"
+description: Discover the key trends that will shape frontend development in 2026, from AI-first workflows and meta-frameworks to edge computing, TypeScript, and modern frontend architecture.
 tags:
   - clippings
 date-created: 2026-09-07
 date-modified: 2026-09-07
 created: 2026-09-07
 published: 2026-01-23
-source: "https://talent500.com/blog/frontend-development-trends-2026/"
+source: https://talent500.com/blog/frontend-development-trends-2026/
 content-type: record
 ---
 

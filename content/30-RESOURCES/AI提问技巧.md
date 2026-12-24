@@ -1,9 +1,12 @@
 ---
 uid: 202606121500
 title: AI提问技巧
-aliases: [SOP-AI提问技巧]
+aliases:
+  - SOP-AI提问技巧
 description: 提高向 AI 提问质量的标准化流程，帮助获得更精准有效的回答
-tags: [方法论, AI]
+tags:
+  - 方法论
+  - AI
 date-created: 2026-06-12
 date-modified: 2026-10-26
 status: active

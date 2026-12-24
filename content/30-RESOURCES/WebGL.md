@@ -1,14 +1,23 @@
 ---
 uid: 202505280000
 title: WebGL
-aliases: [C-WebGL, Web Graphics Library]
+aliases:
+  - C-WebGL
+  - Web Graphics Library
 description: 在浏览器中实现高性能 2D 和 3D 图形渲染的 JavaScript API，基于 OpenGL ES
-tags: [concept, 前端, 图形渲染]
+tags:
+  - concept
+  - 前端
+  - 图形渲染
 date-created: 2025-05-28
 date-modified: 2026-05-07
 status: active
 content-type: concept
-related: ["[[OpenGL]]", "[[Canvas]]", "[[着色器]]", "[[ThreeJS]]"]
+related:
+  - "[[OpenGL]]"
+  - "[[Canvas]]"
+  - "[[着色器]]"
+  - "[[ThreeJS]]"
 up: "[[前端交互]]"
 ---
 

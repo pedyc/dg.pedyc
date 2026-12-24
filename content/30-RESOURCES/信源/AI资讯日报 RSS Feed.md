@@ -1,7 +1,8 @@
 ---
 uid: 20261025111310
 title: AI资讯日报 RSS Feed
-aliases: [R-AI资讯日报 RSS Feed]
+aliases:
+  - R-AI资讯日报 RSS Feed
 description: 每日汇总 AI 领域资讯与论文条目的 RSS 聚合源，内容为二手转述
 content-type: record
 source_type: RSS

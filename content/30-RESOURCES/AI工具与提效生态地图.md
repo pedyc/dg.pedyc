@@ -1,11 +1,11 @@
 ---
-uid: '202609081206'
+uid: "202609081206"
 title: AI工具与提效生态地图
 aliases:
   - MOC-AI工具与提效生态地图
   - MOC-AI效能地图
   - MOC-AI工程生态
-description: "聚合 AI 生产力工具、提示词工程、MCP 协议、流式框架与 Agent 实践的综合索引地图"
+description: 聚合 AI 生产力工具、提示词工程、MCP 协议、流式框架与 Agent 实践的综合索引地图
 tags:
   - 人工智能
   - AI工具

@@ -1,9 +1,13 @@
 ---
 uid: 202505291000
 title: Vue
-aliases: [A-Vue, Vue.js, vue]
+aliases:
+  - A-Vue
+  - Vue.js
+  - vue
 description: 渐进式 JavaScript 框架，数据驱动与组件化
-tags: [前端开发/框架]
+tags:
+  - 前端开发/框架
 date-created: 2025-05-29
 date-modified: 2026-10-26
 content-type: area

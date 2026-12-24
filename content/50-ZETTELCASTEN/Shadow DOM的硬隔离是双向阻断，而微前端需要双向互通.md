@@ -1,9 +1,14 @@
 ---
 uid: "202608311245"
 title: Shadow DOM的硬隔离是双向阻断，而微前端需要双向互通
-aliases: [Shadow DOM在微前端中会导致弹窗丢样与事件委托失效等问题]
+aliases:
+  - Shadow DOM在微前端中会导致弹窗丢样与事件委托失效等问题
 description: 外面的样式进不来，里面的样式与事件真实目标出不去——微前端恰好两个方向都需要
-tags: [微前端, WebComponents, 样式隔离, 前端架构]
+tags:
+  - 微前端
+  - WebComponents
+  - 样式隔离
+  - 前端架构
 date-created: 2026-08-31
 date-modified: 2026-10-24
 content-type: atomic

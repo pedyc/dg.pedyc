@@ -1,9 +1,13 @@
 ---
 uid: 202506020000
 title: BFC
-aliases: [Block Formatting Context, 块格式化上下文, C-BFC]
+aliases:
+  - Block Formatting Context
+  - 块格式化上下文
+  - C-BFC
 description: BFC是CSS视觉渲染的一部分，决定了块级盒子的布局方式，可以看作独立的容器
-tags: [前端/CSS]
+tags:
+  - 前端/CSS
 date-created: 2025-06-02
 date-modified: 2026-03-24
 status: active

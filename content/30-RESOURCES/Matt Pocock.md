@@ -1,9 +1,16 @@
 ---
 uid: 20261222112500
 title: Matt Pocock
-aliases: ["R-Matt Pocock", "mattpocock", "马特·波考克"]
-description: "TypeScript 教育者，Total TypeScript 与 AI Hero 创始人，mattpocock/skills 作者，前 Vercel 开发者布道师、前 XState 核心团队成员"
-tags: [人物, TypeScript, AI编程, 开发者教育]
+aliases:
+  - R-Matt Pocock
+  - mattpocock
+  - 马特·波考克
+description: TypeScript 教育者，Total TypeScript 与 AI Hero 创始人，mattpocock/skills 作者，前 Vercel 开发者布道师、前 XState 核心团队成员
+tags:
+  - 人物
+  - TypeScript
+  - AI编程
+  - 开发者教育
 date-created: 2026-12-22
 date-modified: 2026-12-22
 content-type: record

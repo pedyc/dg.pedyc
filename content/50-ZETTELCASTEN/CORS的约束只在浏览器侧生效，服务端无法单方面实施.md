@@ -1,9 +1,11 @@
 ---
 uid: 202603240003
 title: CORS的约束只在浏览器侧生效，服务端无法单方面实施
-aliases: [CORS是浏览器允许服务端控制跨域访问的机制]
+aliases:
+  - CORS是浏览器允许服务端控制跨域访问的机制
 description: 服务端只是「声明允许谁」，真正拦下响应的是浏览器——用 curl 直接请求照样拿得到数据
-tags: [前端开发/安全]
+tags:
+  - 前端开发/安全
 date-created: 2026-03-24
 date-modified: 2026-10-24
 content-type: atomic

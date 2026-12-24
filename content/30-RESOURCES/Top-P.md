@@ -1,9 +1,14 @@
 ---
 uid: 202606281402
 title: Top-P
-aliases: ["T-Top-P", "Top P", "Nucleus Sampling", "核采样"]
+aliases:
+  - T-Top-P
+  - Top P
+  - Nucleus Sampling
+  - 核采样
 description: 从累积概率超过阈值 P 的最小 token 集合中采样的策略，动态平衡生成质量与多样性
-tags: [AI/LLM]
+tags:
+  - AI/LLM
 date-created: 2026-06-28
 date-modified: 2026-06-28
 status: fleeting

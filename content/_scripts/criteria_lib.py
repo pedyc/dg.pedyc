@@ -64,7 +64,11 @@ def parse_frontmatter(text):
     if end < 0:
         return {}
     out = {}
-    for line in text[3:end].splitlines():
+    lines = text[3:end].splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
@@ -72,11 +76,22 @@ def parse_frontmatter(text):
             continue
         key, val = m.group(1), m.group(2).strip()
         if key in LIST_FIELDS:
-            inner = val.strip("[]").strip()
-            if not inner:
-                out[key] = []
+            if val:
+                # 内联写法：applies: [project, learning_project]
+                inner = val.strip("[]").strip()
+                out[key] = [_unquote(x) for x in inner.split(",") if x.strip()] if inner else []
             else:
-                out[key] = [_unquote(x) for x in inner.split(",") if x.strip()]
+                # 块列表写法：applies: 后跟缩进的 `- item`。
+                # 库里 67 条条目全是这一种，2026-12-24 之前解析器不认它，
+                # 于是 sync_criteria.py 一跑就把 16 个模板的判据注释清空。
+                items = []
+                while i < len(lines):
+                    bm = re.match(r"^\s+-\s*(.+?)\s*$", lines[i])
+                    if not bm:
+                        break
+                    items.append(_unquote(bm.group(1)))
+                    i += 1
+                out[key] = items
         else:
             out[key] = _unquote(val)
     return out

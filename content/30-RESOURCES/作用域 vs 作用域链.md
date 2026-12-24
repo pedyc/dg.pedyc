@@ -1,16 +1,20 @@
 ---
-uid: '202605130002'
+uid: "202605130002"
 title: 作用域 vs 作用域链
-aliases: ["VS-作用域vs作用域链"]
-description: "作用域定义变量的可见范围，作用域链是变量查找的路径"
+aliases:
+  - VS-作用域vs作用域链
+description: 作用域定义变量的可见范围，作用域链是变量查找的路径
 tags: []
 date-created: 2026-05-13
 date-modified: 2026-05-13
 status: active
-comparison: [作用域, 作用域链]
+comparison:
+  - 作用域
+  - 作用域链
 content-type: comparison
 up: "[[JavaScript]]"
-related: ["[[执行栈]]"]
+related:
+  - "[[执行栈]]"
 ---
 
 ## 作用域 vs 作用域链

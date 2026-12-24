@@ -1,14 +1,25 @@
 ---
 uid: 202608091530
 title: HTML in Canvas
-aliases: [C-HTML in Canvas, html in canvas, html2canvas, 将HTML渲染到Canvas]
+aliases:
+  - C-HTML in Canvas
+  - html in canvas
+  - html2canvas
+  - 将HTML渲染到Canvas
 description: 将 HTML DOM 内容渲染到 Canvas 位图的技术方案（foreignObject / html2canvas / 手绘）
-tags: [前端, Canvas, HTML, 图形]
+tags:
+  - 前端
+  - Canvas
+  - HTML
+  - 图形
 date-created: 2026-08-09
 date-modified: 2026-08-09
 status: fleeting
 content-type: concept
-related: ["[[Canvas动画]]", "[[DOM]]", "[[前端交互]]"]
+related:
+  - "[[Canvas动画]]"
+  - "[[DOM]]"
+  - "[[前端交互]]"
 up: "[[前端交互]]"
 ---
 

@@ -1,7 +1,13 @@
 ---
 content-type: concept
 title: pre-commit Hook工作流
-tags: [workflow/git, tool/husky, tool/lint-staged, practice/linting, practice/formatting, area/frontend-engineering]
+tags:
+  - workflow/git
+  - tool/husky
+  - tool/lint-staged
+  - practice/linting
+  - practice/formatting
+  - area/frontend-engineering
 date-created: 2025-04-24
 date-modified: 2025-04-24
 ---

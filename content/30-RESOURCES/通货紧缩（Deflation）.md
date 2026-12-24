@@ -1,11 +1,16 @@
 ---
 title: 通货紧缩（Deflation）
 description: 解释了通货紧缩的定义、示例和参考资料。
-tags: [经济学, 宏观经济]
+tags:
+  - 经济学
+  - 宏观经济
 date-created: 2025-05-11
 date-modified: 2025-05-11
 content-type: term
-keywords: [通货紧缩, 物价下跌, 货币升值]
+keywords:
+  - 通货紧缩
+  - 物价下跌
+  - 货币升值
 para: resource
 zettel: permanent
 ---

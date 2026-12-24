@@ -1,9 +1,13 @@
 ---
 uid: 20261028125155
 title: JS执行机制
-aliases: [JS Execution Model, JavaScript Runtime, C-JS执行机制]
+aliases:
+  - JS Execution Model
+  - JavaScript Runtime
+  - C-JS执行机制
 description: 从源码到副作用：引擎执行与宿主调度如何交接控制权
-tags: [前端开发/JavaScript]
+tags:
+  - 前端开发/JavaScript
 date-created: 2025-12-17
 date-modified: 2026-10-28
 content-type: concept

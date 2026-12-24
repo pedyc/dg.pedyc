@@ -1,9 +1,12 @@
 ---
 uid: 20261116104611
 title: Node.js
-aliases: [A-Node.js, NodeJS]
+aliases:
+  - A-Node.js
+  - NodeJS
 description: JavaScript 的服务端与工具链运行时：事件循环、模块系统、I/O 模型与进程管理
-tags: [前端开发/Node]
+tags:
+  - 前端开发/Node
 date-created: 2026-11-16
 date-modified: 2026-11-26
 content-type: area

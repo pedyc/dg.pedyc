@@ -1,9 +1,14 @@
 ---
 uid: 202604072100
 title: 使用Claude-Code开发React组件
-aliases: [SOP-使用Claude-Code开发React组件, SOP-使用Claude Code开发React组件]
+aliases:
+  - SOP-使用Claude-Code开发React组件
+  - SOP-使用Claude Code开发React组件
 description: 使用 Claude Code 和 Agent 能力开发 React 组件的标准流程
-tags: [sop, AI/Claude, 前端]
+tags:
+  - sop
+  - AI/Claude
+  - 前端
 date-created: 2026-04-07
 date-modified: 2026-04-07
 status: active

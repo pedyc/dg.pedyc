@@ -1,8 +1,9 @@
 ---
-uid: '202605061200'
+uid: "202605061200"
 title: CDN
-aliases: ["C-CDN"]
-description: "CDN 是内容分发网络，通过全球节点缓存静态资源实现就近访问"
+aliases:
+  - C-CDN
+description: CDN 是内容分发网络，通过全球节点缓存静态资源实现就近访问
 tags: []
 date-created: 2026-05-06
 date-modified: 2026-05-06

@@ -1,9 +1,12 @@
 ---
 uid: 202411191052
 title: 自由、宇宙与猫：《SOMA》游玩有感0
-aliases: [SOMA观后感]
+aliases:
+  - SOMA观后感
 description: 探讨存在主义与虚无主义的游戏观后感（草稿版本）
-tags: [生活/思考, 游戏/观后感]
+tags:
+  - 生活/思考
+  - 游戏/观后感
 date-created: 2024-11-19
 date-modified: 2026-03-25
 status: archived

@@ -1,9 +1,13 @@
 ---
 uid: 202608180900
 title: HTML
-aliases: [C-HTML, HyperText Markup Language, 超文本标记语言]
+aliases:
+  - C-HTML
+  - HyperText Markup Language
+  - 超文本标记语言
 description: HTML 是 Web 的结构层标记语言，通过元素与标签定义网页内容的语义结构
-tags: [前端开发/HTML]
+tags:
+  - 前端开发/HTML
 date-created: 2026-08-18
 date-modified: 2026-11-26
 status: fleeting

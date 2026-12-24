@@ -1,9 +1,11 @@
 ---
 uid: 202605290003
 title: Web安全策略
-aliases: [C-Web安全策略]
+aliases:
+  - C-Web安全策略
 description: 通过 HTTP 响应头声明式配置的安全策略，保护 Web 应用免受常见攻击
-tags: [前端/安全/策略]
+tags:
+  - 前端/安全/策略
 date-created: 2026-05-29
 date-modified: 2026-05-29
 status: active

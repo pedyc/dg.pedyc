@@ -1,9 +1,12 @@
 ---
 uid: 202409231030
 title: Vue组合式API解析
-aliases: [ReprintVueCompositionAPI]
+aliases:
+  - ReprintVueCompositionAPI
 description: Vue3 组合式 API 解析，探讨函数式组件和状态逻辑复用
-tags: [前端开发/Vue, 前端开发/API]
+tags:
+  - 前端开发/Vue
+  - 前端开发/API
 date-created: 2024-09-23
 date-modified: 2024-10-08
 status: active

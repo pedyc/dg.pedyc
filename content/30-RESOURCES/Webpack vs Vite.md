@@ -1,16 +1,23 @@
 ---
 uid: 202603301800
 title: Webpack vs Vite
-aliases: [VS-Webpack vs Vite]
+aliases:
+  - VS-Webpack vs Vite
 description: Webpack 是功能强大的模块打包器，Vite 是基于 ESM 的下一代构建工具
-tags: [comparison, 前端工程化]
+tags:
+  - comparison
+  - 前端工程化
 date-created: 2026-03-30
 date-modified: 2026-08-18
 status: active
-comparison: [Webpack, Vite]
+comparison:
+  - Webpack
+  - Vite
 content-type: comparison
 up: "[[前端构建与打包]]"
-related: ["[[前端工程]]", "[[T-Rspack]]"]
+related:
+  - "[[前端工程]]"
+  - "[[T-Rspack]]"
 ---
 
 ## Webpack vs Vite

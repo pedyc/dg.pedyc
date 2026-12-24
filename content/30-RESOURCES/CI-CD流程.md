@@ -1,9 +1,15 @@
 ---
 uid: 202605191500
 title: CI-CD流程
-aliases: [SOP-CI/CD流程, CI/CD流程, CI/CD流水线]
+aliases:
+  - SOP-CI/CD流程
+  - CI/CD流程
+  - CI/CD流水线
 description: 前端项目从提交到上线的流水线搭法：触发条件、job 划分、缓存、三环境与人工确认放在哪
-tags: [sop, 前端工程化, CI/CD]
+tags:
+  - sop
+  - 前端工程化
+  - CI/CD
 date-created: 2026-05-19
 date-modified: 2026-11-04
 status: active

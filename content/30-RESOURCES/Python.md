@@ -7,7 +7,9 @@ date-created: 2025-06-14
 date-modified: 2025-06-14
 status: active
 para: area
-related: ["[[编程语言]]", "[[数据科学]]"]
+related:
+  - "[[编程语言]]"
+  - "[[数据科学]]"
 zettel: moc
 ---
 

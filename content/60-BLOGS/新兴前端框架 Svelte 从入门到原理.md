@@ -1,8 +1,12 @@
 ---
 title: 新兴前端框架 Svelte 从入门到原理
-author: ["[[字节前端字节前端的技术实践分享 |微信公众号：字节前端ByteFE]]"]
+author:
+  - "[[字节前端字节前端的技术实践分享 |微信公众号：字节前端ByteFE]]"
 description: 在这篇文章中，我们将会介绍 Svelte 框架的特性、优缺点和底层原理。 本文尽量不会涉及 Svelte 的语法，大家可以放心食用。因为 Svelte 的语法极其简单，而且官方教程学习曲线平缓https://www.sveltejs.cn/，相信…
-tags: [clippings, "前端框架", Svelte]
+tags:
+  - clippings
+  - 前端框架
+  - Svelte
 date-created: 2026-05-26
 date-modified: 2026-10-28
 content-type: article

@@ -1,6 +1,6 @@
 ---
 uid: 202610231432
-title: "Cherry's 3 Rules of Card Creation"
+title: Cherry's 3 Rules of Card Creation
 aliases:
   - R-Cherry 卡片创作三原则
 category: learning

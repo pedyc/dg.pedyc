@@ -1,10 +1,12 @@
 ---
-uid: 
+uid:
 title: 重构GTD OS
 aliases: []
-author: 
-description: 
-tags: [记录, 方法论]
+author:
+description:
+tags:
+  - 记录
+  - 方法论
 date-created: 2025-02-17
 date-modified: 2026-02-09
 status: YCTODO

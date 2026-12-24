@@ -2,7 +2,9 @@
 uid: 202605201735c
 title: _query-rules
 aliases: []
-tags: [方法论, llm-wiki]
+tags:
+  - 方法论
+  - llm-wiki
 date-created: 2026-05-20
 date-modified: 2026-07-17
 content-type: article

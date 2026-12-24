@@ -1,9 +1,14 @@
 ---
 uid: "202605091700"
 title: ResizeObserver
-aliases: [T-浏览器API-ResizeObserver, ResizeObserver, 元素尺寸监听, T-Web API-ResizeObserver]
+aliases:
+  - T-浏览器API-ResizeObserver
+  - ResizeObserver
+  - 元素尺寸监听
+  - T-Web API-ResizeObserver
 description: ResizeObserver 是浏览器 API，用于监听元素尺寸变化
-tags: [前端开发/浏览器API]
+tags:
+  - 前端开发/浏览器API
 date-created: 2026-05-09
 date-modified: 2026-05-09
 status: fleeting

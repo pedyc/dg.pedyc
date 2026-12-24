@@ -1,8 +1,11 @@
 ---
 title: atomic 设计依据
-aliases: [atomic 设计文档, atomic 规则的设计理由]
-description: "atomic 形态规则的设计档案：防哪四种失效、判据作用在哪一层、生效与否的实测口径。判据本身在 Truth/atomic 设计，此处不复述"
-tags: [META/架构]
+aliases:
+  - atomic 设计文档
+  - atomic 规则的设计理由
+description: atomic 形态规则的设计档案：防哪四种失效、判据作用在哪一层、生效与否的实测口径。判据本身在 Truth/atomic 设计，此处不复述
+tags:
+  - META/架构
 date-created: 2026-10-30
 date-modified: 2026-10-30
 content-type: article

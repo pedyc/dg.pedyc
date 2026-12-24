@@ -1,9 +1,12 @@
 ---
 uid: 202603160013
 title: Babel
-aliases: [Babel, T-Babel]
+aliases:
+  - Babel
+  - T-Babel
 description: JavaScript 编译器，用于将新版本语法转换为旧版本语法
-tags: [前端开发/工程化]
+tags:
+  - 前端开发/工程化
 date-created: 2026-03-16
 date-modified: 2026-11-24
 status: active

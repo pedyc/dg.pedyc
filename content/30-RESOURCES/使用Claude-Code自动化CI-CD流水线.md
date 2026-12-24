@@ -1,14 +1,20 @@
 ---
 uid: 202607170830
 title: 使用Claude-Code自动化CI-CD流水线
-aliases: [SOP-使用Claude-Code自动化CI-CD流水线]
+aliases:
+  - SOP-使用Claude-Code自动化CI-CD流水线
 description: 在 CI/CD 流水线中集成 Claude Code Headless 模式，实现代码审查、质量检查、自动修复的标准化流程
-tags: [sop, ci-cd, claude]
+tags:
+  - sop
+  - ci-cd
+  - claude
 date-created: 2026-07-17
 date-modified: 2026-07-17
 status: active
 content-type: sop
-up: ["[[Claude Code]]", "[[CI-CD流程]]"]
+up:
+  - "[[Claude Code]]"
+  - "[[CI-CD流程]]"
 ---
 
 ## SOP：使用 Claude Code 自动化 CI/CD 流水线

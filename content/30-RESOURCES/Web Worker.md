@@ -1,7 +1,8 @@
 ---
 uid: 202605121200
 title: Web Worker
-aliases: [T-Web-Worker]
+aliases:
+  - T-Web-Worker
 description: 浏览器后台运行的独立线程，用于处理耗时计算而不阻塞主线程
 tags: []
 date-created: 2026-05-12

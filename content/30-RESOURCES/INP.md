@@ -1,9 +1,13 @@
 ---
 uid: 202604220001
 title: INP
-aliases: [Interaction to Next Paint, 交互至下一次绘制]
+aliases:
+  - Interaction to Next Paint
+  - 交互至下一次绘制
 description: INP 衡量网页对用户交互的响应速度，是 2024 年取代 FID 的 Core Web Vitals 指标
-tags: [performance, core-web-vitals]
+tags:
+  - performance
+  - core-web-vitals
 date-created: 2026-04-22
 date-modified: 2026-05-12
 status: active

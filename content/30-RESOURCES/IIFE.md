@@ -1,9 +1,11 @@
 ---
 uid: 20250519000002
 title: IIFE
-aliases: [立即调用函数表达式]
+aliases:
+  - 立即调用函数表达式
 description: JavaScript 中立即执行的函数表达式
-tags: [前端/JavaScript]
+tags:
+  - 前端/JavaScript
 date-created: 2025-05-19
 date-modified: 2026-03-16
 status: fleeting

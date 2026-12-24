@@ -1,9 +1,15 @@
 ---
 uid: 20260713000001
 title: Angular版本演进
-aliases: [R-Angular-版本演进, Angular版本演进]
+aliases:
+  - R-Angular-版本演进
+  - Angular版本演进
 description: Angular 从 AngularJS 到 v22 的演进路线图与未来方向
-tags: [angular, frontend, roadmap, 版本历史]
+tags:
+  - angular
+  - frontend
+  - roadmap
+  - 版本历史
 date-created: 2026-07-13
 date-modified: 2026-07-13
 status: active

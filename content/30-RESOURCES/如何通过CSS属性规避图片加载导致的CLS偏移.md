@@ -1,9 +1,17 @@
 ---
 uid: "202608311039"
 title: 如何通过CSS属性规避图片加载导致的CLS偏移
-aliases: [Q-如何通过CSS属性规避图片加载导致的CLS偏移, CSS-CLS偏移, 图像布局抖动优化]
+aliases:
+  - Q-如何通过CSS属性规避图片加载导致的CLS偏移
+  - CSS-CLS偏移
+  - 图像布局抖动优化
 description: 通过 CSS aspect-ratio、HTML 尺寸映射及现代布局占位机制，在图片资源下载解码前预先计算渲染尺寸，消除页面重排引发的 CLS 视觉偏移。
-tags: [Web性能优化, CSS, CoreWebVitals, CLS, 前端工程]
+tags:
+  - Web性能优化
+  - CSS
+  - CoreWebVitals
+  - CLS
+  - 前端工程
 date-created: 2026-08-31
 date-modified: 2026-08-31
 status: active

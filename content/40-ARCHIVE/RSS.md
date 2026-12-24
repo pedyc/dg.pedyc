@@ -1,16 +1,17 @@
 ---
 uid: 202409132240
 title: RSS
-aliases: 
+aliases:
 author: ped_yc
-description: 
+description:
 tags: []
 date-created: 2024-09-12
 date-modified: 2026-02-09
-status: 
-alias: [RSS]
-topics: 
-type: 
+status:
+alias:
+  - RSS
+topics:
+type:
 ---
 
 ::up::[[知识管理概述]]

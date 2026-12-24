@@ -1,9 +1,11 @@
 ---
 uid: 202604190001
 title: React.memo
-aliases: [C-React.memo]
+aliases:
+  - C-React.memo
 description: React 提供的高阶组件，用于缓存函数组件，避免 props 未变化时的不必要的重新渲染
-tags: [前端开发/框架/React]
+tags:
+  - 前端开发/框架/React
 date-created: 2026-04-19
 date-modified: 2026-04-30
 status: active

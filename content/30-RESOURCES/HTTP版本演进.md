@@ -1,9 +1,13 @@
 ---
 uid: 20261027192756
 title: HTTP版本演进
-aliases: [R-HTTP-版本演进, HTTP/0.9, HTTP协议版本史]
+aliases:
+  - R-HTTP-版本演进
+  - HTTP/0.9
+  - HTTP协议版本史
 description: HTTP 从 0.9 到 3 的五次换版：每次都在把队头阻塞推到更细的粒度，而不是消除它；本篇是全库唯一一份版本对照矩阵
-tags: [前端开发/网络协议]
+tags:
+  - 前端开发/网络协议
 date-created: 2026-10-27
 date-modified: 2026-10-27
 content-type: roadmap

@@ -1,13 +1,15 @@
 ---
 title: Personal Knowledge Management Workflow for a Deeper Life — as a Computer Scientist
-author: ["[[Simon Späti]]"]
-description: "Genuine News About the Data Ecosystem"
-tags: ["clippings"]
+author:
+  - "[[Simon Späti]]"
+description: Genuine News About the Data Ecosystem
+tags:
+  - clippings
 date-created: 2025-12-08
 date-modified: 2026-03-06
 created: 2025-12-08
 published: 2022-04-07
-source: "https://www.ssp.sh/blog/pkm-workflow-for-a-deeper-life/?ref=dailydev"
+source: https://www.ssp.sh/blog/pkm-workflow-for-a-deeper-life/?ref=dailydev
 ---
 
 ![[985470196f3595017ebe433cd03a9dee_MD5.jpg]]

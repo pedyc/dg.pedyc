@@ -7,7 +7,6 @@ tags: []
 status: fleeting
 content-type: atomic
 up: "[[NextJS]]"
-
 noteId: 1792465707749
 date-created: 2026-10-08
 date-modified: 2026-10-27

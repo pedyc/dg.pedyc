@@ -1,13 +1,13 @@
 ---
 title: Auto Layout
-uid: 
+uid:
 aliases: []
-author: 
-description: 
+author:
+description:
 tags: []
 date-created: 2025-02-14
 date-modified: 2025-02-18
-status: 
+status:
 ---
 
 /*

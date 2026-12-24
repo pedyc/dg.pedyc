@@ -1,7 +1,12 @@
 ---
 title: PARA笔记法
-aliases: [PARA Method, PARA System, C-PARA笔记法, PARA]
-tags: [知识管理/方法论]
+aliases:
+  - PARA Method
+  - PARA System
+  - C-PARA笔记法
+  - PARA
+tags:
+  - 知识管理/方法论
 date-created: 2025-12-17
 date-modified: 2026-11-07
 content-type: concept

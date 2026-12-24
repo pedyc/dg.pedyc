@@ -1,9 +1,12 @@
 ---
 uid: 202603230008
 title: QUIC
-aliases: [T-QUIC, QUIC Protocol]
+aliases:
+  - T-QUIC
+  - QUIC Protocol
 description: QUIC是基于UDP的安全传输协议，是HTTP/3的底层协议，解决了TCP的队头阻塞和连接迁移问题
-tags: [前端开发/网络协议]
+tags:
+  - 前端开发/网络协议
 date-created: 2026-03-23
 date-modified: 2026-10-23
 status: active

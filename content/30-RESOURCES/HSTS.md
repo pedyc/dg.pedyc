@@ -1,9 +1,11 @@
 ---
 uid: 202505260001
 title: HSTS
-aliases: [T-HSTS]
+aliases:
+  - T-HSTS
 description: HTTP 严格传输安全——强制浏览器使用 HTTPS 访问站点的人工安全策略头
-tags: [前端/安全/HSTS]
+tags:
+  - 前端/安全/HSTS
 date-created: 2025-05-26
 date-modified: 2026-05-29
 status: active

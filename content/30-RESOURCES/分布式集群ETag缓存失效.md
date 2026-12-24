@@ -1,9 +1,15 @@
 ---
 uid: 202608251430
 title: 分布式集群ETag缓存失效
-aliases: [Q-分布式集群ETag缓存失效]
+aliases:
+  - Q-分布式集群ETag缓存失效
 description: 在分布式服务器集群中，分析为何未同步配置时，ETag响应头最易因物理差异导致缓存失效，并提供解决思路。
-tags: [分布式系统, 缓存, HTTP协议, 性能优化, "面试题"]
+tags:
+  - 分布式系统
+  - 缓存
+  - HTTP协议
+  - 性能优化
+  - 面试题
 date-created: 2026-08-25
 date-modified: 2026-08-25
 status: fleeting

@@ -1,9 +1,16 @@
 ---
 uid: 202608290000
 title: Git Hooks
-aliases: [C-Git-Hooks, C-Git-Hook机制, Git Hooks机制]
+aliases:
+  - C-Git-Hooks
+  - C-Git-Hook机制
+  - Git Hooks机制
 description: Git 提供的在特定事件发生时自动触发自定义脚本的生命周期拦截机制
-tags: [Git, 前端工程化, 代码质量, 概念]
+tags:
+  - Git
+  - 前端工程化
+  - 代码质量
+  - 概念
 date-created: 2026-08-29
 date-modified: 2026-08-29
 status: active

@@ -1,9 +1,14 @@
 ---
 uid: 20261108103002
 title: Last-Modified
-aliases: [T-Last-Modified, 最后修改时间, Last-Modified 响应头]
-description: "源站给出的 GMT 时间元数据，由 If-Modified-Since 回传比对；秒级精度与伪变更让它只能当 ETag 的兜底"
-tags: [计算机网络/HTTP, 计算机网络/缓存]
+aliases:
+  - T-Last-Modified
+  - 最后修改时间
+  - Last-Modified 响应头
+description: 源站给出的 GMT 时间元数据，由 If-Modified-Since 回传比对；秒级精度与伪变更让它只能当 ETag 的兜底
+tags:
+  - 计算机网络/HTTP
+  - 计算机网络/缓存
 date-created: 2026-11-08
 date-modified: 2026-11-08
 content-type: term

@@ -8,7 +8,6 @@ date-modified: 2026-10-27
 status: active
 content-type: atomic
 up: "[[Fiber]]"
-
 noteId: 1792465708630
 ---
 

@@ -2,7 +2,8 @@
 uid: 202603160003
 title: 高级类型（TypeScript）
 description: 高级类型包括联合类型、交叉类型、映射类型、条件类型等
-tags: [前端/TypeScript]
+tags:
+  - 前端/TypeScript
 date-created: 2026-03-16
 date-modified: 2026-03-18
 status: fleeting

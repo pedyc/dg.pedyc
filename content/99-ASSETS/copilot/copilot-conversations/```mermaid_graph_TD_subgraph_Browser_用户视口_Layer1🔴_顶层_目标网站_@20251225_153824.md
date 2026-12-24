@@ -1,9 +1,7 @@
 ---
 epoch: 1766648304892
-modelKey: "gemini-2.5-flash|google"
-topic: "Clickjacking Phishing Layers"
-
-
+modelKey: gemini-2.5-flash|google
+topic: Clickjacking Phishing Layers
 tags:
   - copilot-conversation
 ---

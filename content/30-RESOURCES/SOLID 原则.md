@@ -1,9 +1,13 @@
 ---
 uid: 202607281007
 title: SOLID 原则
-aliases: [C-SOLID原则, SOLID, SOLID Principles]
+aliases:
+  - C-SOLID原则
+  - SOLID
+  - SOLID Principles
 description: 面向对象设计的五个基本原则，指导开发者构建可维护、可扩展的软件系统
-tags: ["软件工程/设计原则"]
+tags:
+  - 软件工程/设计原则
 date-created: 2026-07-28
 date-modified: 2026-07-28
 status: fleeting

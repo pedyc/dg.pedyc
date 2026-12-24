@@ -3,7 +3,8 @@ uid: 20261030112539
 title: 只有ServiceWorker同时握有请求拦截与存储写入，离线策略因此只能写在它里面
 tags: []
 content-type: atomic
-up: ["[[浏览器缓存与客户端存储体系]]"]
+up:
+  - "[[浏览器缓存与客户端存储体系]]"
 date-created: 2026-10-30
 date-modified: 2026-10-30
 ---

@@ -1,7 +1,8 @@
 ---
 uid: 202605121100
 title: Speculation Rules API
-aliases: [T-Speculation-Rules-API]
+aliases:
+  - T-Speculation-Rules-API
 description: 浏览器预取/预渲染 API，通过声明式规则提前加载用户可能访问的页面
 tags: []
 date-created: 2026-05-12

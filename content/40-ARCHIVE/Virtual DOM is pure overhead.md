@@ -1,11 +1,13 @@
 ---
 title: Virtual DOM is pure overhead
-source: "https://www.svelte.cn/blog/virtual-dom-is-pure-overhead"
-author: ["Rich Harris"]
+source: https://www.svelte.cn/blog/virtual-dom-is-pure-overhead
+author:
+  - Rich Harris
 published: 2018-12-27
 created: 2026-10-28
-description: "Let’s retire the ‘virtual DOM is fast’ myth once and for all"
-tags: ["clippings"]
+description: Let’s retire the ‘virtual DOM is fast’ myth once and for all
+tags:
+  - clippings
 date-created: 2026-10-28
 date-modified: 2026-10-28
 ---

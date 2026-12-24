@@ -1,9 +1,13 @@
 ---
 uid: 202603200004
 title: ThreeJS
-aliases: [A-ThreeJS, Three.js, three.js]
+aliases:
+  - A-ThreeJS
+  - Three.js
+  - three.js
 description: 使用 Three.js 在浏览器中创建和展示 3D 图形的领域
-tags: [前端开发/图形]
+tags:
+  - 前端开发/图形
 date-created: 2026-03-20
 date-modified: 2026-11-15
 content-type: area

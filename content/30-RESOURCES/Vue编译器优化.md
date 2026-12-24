@@ -1,9 +1,12 @@
 ---
 uid: 202608021001
 title: Vue编译器优化
-aliases: [C-Vue编译器优化, Vue Compiler Optimization]
+aliases:
+  - C-Vue编译器优化
+  - Vue Compiler Optimization
 description: Vue 编译器在编译期对模板进行静态分析与优化的技术，减少运行时开销
-tags: [前端开发/框架/Vue]
+tags:
+  - 前端开发/框架/Vue
 date-created: 2026-08-02
 date-modified: 2026-08-19
 status: active

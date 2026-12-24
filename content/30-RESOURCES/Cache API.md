@@ -1,7 +1,10 @@
 ---
 uid: 20261028165340
 title: Cache API
-aliases: [T-Cache-API, CacheStorage, caches]
+aliases:
+  - T-Cache-API
+  - CacheStorage
+  - caches
 description: 唯一能把完整响应存起来、且完全由代码决定何时失效的原生存储
 tags:
   - 前端开发/浏览器

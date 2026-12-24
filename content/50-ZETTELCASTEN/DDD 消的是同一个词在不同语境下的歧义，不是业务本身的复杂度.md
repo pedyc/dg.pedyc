@@ -3,7 +3,11 @@ uid: "202609132340"
 title: DDD 消的是同一个词在不同语境下的歧义，不是业务本身的复杂度
 aliases: []
 description: DDD 降低的不是业务固有复杂度，而是同一词在不同语境下含义不同带来的歧义成本
-tags: [软件架构, 领域驱动设计, 架构设计, 复杂度治理]
+tags:
+  - 软件架构
+  - 领域驱动设计
+  - 架构设计
+  - 复杂度治理
 date-created: 2026-09-13
 date-modified: 2026-10-24
 content-type: atomic

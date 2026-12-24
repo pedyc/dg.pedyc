@@ -1,9 +1,12 @@
 ---
 uid: 202603201030
 title: 为何在setTimeout中要显式绑定this
-aliases: [Q-为何在setTimeout中要显式绑定this]
+aliases:
+  - Q-为何在setTimeout中要显式绑定this
 description: setTimeout 的回调函数 this 默认指向 window，需用 bind/箭头函数显式绑定
-tags: [topic/JavaScript, type/question]
+tags:
+  - topic/JavaScript
+  - type/question
 date-created: 2026-03-20
 date-modified: 2026-03-21
 status: active

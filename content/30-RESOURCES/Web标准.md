@@ -1,9 +1,12 @@
 ---
 uid: 202505230000
 title: Web标准
-aliases: [C-Web标准, Web Standards]
+aliases:
+  - C-Web标准
+  - Web Standards
 description: Web标准是由W3C等标准化组织制定的一系列规范，旨在提高Web内容的可访问性、互操作性和可维护性
-tags: [前端开发/浏览器]
+tags:
+  - 前端开发/浏览器
 date-created: 2025-05-23
 date-modified: 2026-03-23
 status: active

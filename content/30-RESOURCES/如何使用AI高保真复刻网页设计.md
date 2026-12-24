@@ -1,9 +1,12 @@
 ---
 uid: "202603291101"
 title: 如何使用AI高保真复刻网页设计
-aliases: ["SOP-使用AI高保真复刻网页设计"]
-description: "使用 AI 工具（Claude Code、Cursor 等）根据设计稿高保真复刻网页的标准化流程"
-tags: [AI, 前端开发/图形]
+aliases:
+  - SOP-使用AI高保真复刻网页设计
+description: 使用 AI 工具（Claude Code、Cursor 等）根据设计稿高保真复刻网页的标准化流程
+tags:
+  - AI
+  - 前端开发/图形
 date-created: 2026-03-29
 date-modified: 2026-03-30
 status: active

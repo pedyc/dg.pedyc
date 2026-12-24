@@ -1,7 +1,10 @@
 ---
 uid: 20261028165102
 title: Content-Hash
-aliases: [T-Content-Hash, 内容哈希, 文件指纹]
+aliases:
+  - T-Content-Hash
+  - 内容哈希
+  - 文件指纹
 description: 把内容摘要写进文件名，用「名字变了」代替「通知缓存过期」
 tags:
   - 前端工程化

@@ -1,7 +1,8 @@
 ---
 uid: 202605121800
 title: Web App Manifest
-aliases: [T-Web-App-Manifest]
+aliases:
+  - T-Web-App-Manifest
 description: PWA 的配置文件，定义应用元数据实现可安装性
 tags: []
 date-created: 2026-05-12

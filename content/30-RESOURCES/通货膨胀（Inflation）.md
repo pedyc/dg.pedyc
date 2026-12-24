@@ -1,13 +1,19 @@
 ---
 title: 通货膨胀（Inflation）
 description: 解释了通货膨胀的定义、示例和参考资料。
-tags: [经济学, 宏观经济]
+tags:
+  - 经济学
+  - 宏观经济
 date-created: 2025-05-11
 date-modified: 2026-03-21
 content-type: term
-keywords: [通货膨胀, 物价上涨, 货币贬值]
+keywords:
+  - 通货膨胀
+  - 物价上涨
+  - 货币贬值
 para: resource
-related: ["[[通货紧缩（Deflation）]]"]
+related:
+  - "[[通货紧缩（Deflation）]]"
 zettel: permanent
 ---
 

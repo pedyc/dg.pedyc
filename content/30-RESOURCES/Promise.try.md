@@ -1,9 +1,12 @@
 ---
 uid: 202607121910
 title: Promise.try
-aliases: ["T-Promise.try"]
-description: "ES2025 新增的 Promise 静态方法，将任意函数包装为统一 Promise 链"
-tags: ["#JavaScript/API", "#ECMAScript/ES2025"]
+aliases:
+  - T-Promise.try
+description: ES2025 新增的 Promise 静态方法，将任意函数包装为统一 Promise 链
+tags:
+  - "#JavaScript/API"
+  - "#ECMAScript/ES2025"
 status: fleeting
 content-type: term
 up: "[[ES2025]]"

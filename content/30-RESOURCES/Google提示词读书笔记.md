@@ -4,7 +4,8 @@ up: "[[提示词工程]]"
 title: Google提示词读书笔记
 date-created: 2025-08-28
 date-modified: 2025-08-28
-categories: [读书笔记]
+categories:
+  - 读书笔记
 ---
 
 ## AI 摘要

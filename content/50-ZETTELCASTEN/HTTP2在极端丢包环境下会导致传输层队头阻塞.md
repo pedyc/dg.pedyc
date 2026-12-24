@@ -3,7 +3,8 @@ uid: "202608262340"
 title: HTTP2在极端丢包环境下会导致传输层队头阻塞
 aliases: []
 description: 分帧解决了应用层排队，但 TCP 的窗口与重传是按连接算的——一个包丢了，所有流一起等
-tags: [网络协议]
+tags:
+  - 网络协议
 date-created: 2026-08-26
 date-modified: 2026-10-23
 content-type: atomic

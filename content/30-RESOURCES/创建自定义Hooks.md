@@ -1,9 +1,13 @@
 ---
 uid: 202604210000
 title: 创建自定义Hooks
-aliases: [SOP-创建自定义Hooks]
+aliases:
+  - SOP-创建自定义Hooks
 description: 创建可复用的 React 自定义 Hooks 的标准化流程
-tags: [react, hooks, frontend]
+tags:
+  - react
+  - hooks
+  - frontend
 date-created: 2026-04-21
 date-modified: 2026-06-16
 status: active

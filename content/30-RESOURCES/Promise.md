@@ -1,9 +1,11 @@
 ---
 uid: 202603201100
 title: Promise
-aliases: [C-Promise]
+aliases:
+  - C-Promise
 description: Promise 是 JavaScript 中用于处理异步操作的对象，代表一个异步操作的最终结果
-tags: ["前端/JavaScript"]
+tags:
+  - 前端/JavaScript
 date-created: 2026-03-20
 date-modified: 2026-03-20
 status: active

@@ -1,7 +1,9 @@
 ---
 uid: 202603130000
 title: Vuex vs Pinia
-aliases: [VS-Vuex vs Pinia, Vuex和Pinia的区别]
+aliases:
+  - VS-Vuex vs Pinia
+  - Vuex和Pinia的区别
 description: Vuex 和 Pinia 状态管理方案的全面对比
 tags:
   - 前端/Vue

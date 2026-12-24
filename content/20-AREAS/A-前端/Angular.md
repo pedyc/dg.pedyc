@@ -1,9 +1,12 @@
 ---
 uid: "202604201200"
 title: Angular
-aliases: [A-Angular]
+aliases:
+  - A-Angular
 description: Angular 是 Google 维护的 TypeScript 优先企业级前端框架，提供完整的前端解决方案
-tags: [angular, 前端开发/框架]
+tags:
+  - angular
+  - 前端开发/框架
 date-created: 2026-04-20
 date-modified: 2026-10-26
 content-type: area

@@ -1,9 +1,12 @@
 ---
-uid: '202605091000'
+uid: "202605091000"
 title: requestIdleCallback
-aliases: ["T-浏览器API-requestIdleCallback", "requestIdleCallback"]
-description: "requestIdleCallback 是浏览器 API，在空闲时执行低优先级任务"
-tags: [前端开发/浏览器API]
+aliases:
+  - T-浏览器API-requestIdleCallback
+  - requestIdleCallback
+description: requestIdleCallback 是浏览器 API，在空闲时执行低优先级任务
+tags:
+  - 前端开发/浏览器API
 date-created: 2025-02-25
 date-modified: 2026-05-09
 status: active

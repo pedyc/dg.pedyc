@@ -2,7 +2,8 @@
 uid: 202603160005
 title: TypeScript的类型是编译时约束
 description: 类型检查只发生在编译阶段，编译产物里没有任何类型信息
-tags: [前端/TypeScript]
+tags:
+  - 前端/TypeScript
 date-created: 2026-03-16
 date-modified: 2026-10-24
 content-type: atomic

@@ -1,9 +1,13 @@
 ---
 uid: 202607121903
 title: JSON.rawJSON
-aliases: ["T-JSON.rawJSON", "T-JSON.parse-source-access"]
-description: "ES2026 新增 JSON.parse 源文本访问机制，通过 reviver 第三参数和 JSON.rawJSON 保持原始精度"
-tags: ["JavaScript/API", "ECMAScript/ES2026"]
+aliases:
+  - T-JSON.rawJSON
+  - T-JSON.parse-source-access
+description: ES2026 新增 JSON.parse 源文本访问机制，通过 reviver 第三参数和 JSON.rawJSON 保持原始精度
+tags:
+  - JavaScript/API
+  - ECMAScript/ES2026
 date-created: 2026-07-12
 date-modified: 2026-07-12
 status: fleeting

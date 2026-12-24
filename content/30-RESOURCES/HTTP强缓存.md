@@ -1,9 +1,14 @@
 ---
 uid: 20261028105353
 title: HTTP强缓存
-aliases: [C-HTTP强缓存, 强缓存, 本地强缓存]
-description: "中文教材对「本地副本可用时直出不发请求」这段行为的命名；在 RFC 9111 里它只是复用判定（§4）通过后的结果，不是一套独立机制"
-tags: [计算机网络/HTTP, 计算机网络/缓存]
+aliases:
+  - C-HTTP强缓存
+  - 强缓存
+  - 本地强缓存
+description: 中文教材对「本地副本可用时直出不发请求」这段行为的命名；在 RFC 9111 里它只是复用判定（§4）通过后的结果，不是一套独立机制
+tags:
+  - 计算机网络/HTTP
+  - 计算机网络/缓存
 date-created: 2026-10-28
 date-modified: 2026-11-03
 content-type: concept

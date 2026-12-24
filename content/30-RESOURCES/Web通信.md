@@ -1,9 +1,12 @@
 ---
 uid: 202506070001
 title: Web通信
-aliases: [MOC-Web通信, Web通信方式]
+aliases:
+  - MOC-Web通信
+  - Web通信方式
 description: Web通信专题 MOC：聚合 HTTP 协议族、实时通信、跨域通信与客户端通信方式
-tags: [前端开发/网络]
+tags:
+  - 前端开发/网络
 date-created: 2025-06-07
 date-modified: 2026-10-27
 status: active

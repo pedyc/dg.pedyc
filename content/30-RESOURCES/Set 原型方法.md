@@ -1,9 +1,13 @@
 ---
 uid: 202607121911
 title: Set 原型方法
-aliases: ["T-Set-methods", "T-ES2025-Set方法"]
-description: "ES2025 为 Set 新增的集合操作方法：intersection、union、difference、symmetricDifference、isSubsetOf、isSupersetOf、isDisjointFrom"
-tags: ["JavaScript/API", "数据结构"]
+aliases:
+  - T-Set-methods
+  - T-ES2025-Set方法
+description: ES2025 为 Set 新增的集合操作方法：intersection、union、difference、symmetricDifference、isSubsetOf、isSupersetOf、isDisjointFrom
+tags:
+  - JavaScript/API
+  - 数据结构
 date-created: 2026-07-12
 date-modified: 2026-07-12
 status: fleeting

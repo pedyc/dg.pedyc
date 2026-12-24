@@ -1,9 +1,16 @@
 ---
 uid: "202608270526"
 title: HTTP缓存机制
-aliases: [HTTP Caching, 浏览器缓存机制, Web缓存机制]
-description: "客户端与服务端通过约定HTTP标头控制资源复用与过期验证的协同策略，旨在降低网络带宽消耗、消除无谓网络往返并加速首屏渲染。"
-tags: [计算机网络, HTTP, 性能优化, 浏览器缓存]
+aliases:
+  - HTTP Caching
+  - 浏览器缓存机制
+  - Web缓存机制
+description: 客户端与服务端通过约定HTTP标头控制资源复用与过期验证的协同策略，旨在降低网络带宽消耗、消除无谓网络往返并加速首屏渲染。
+tags:
+  - 计算机网络
+  - HTTP
+  - 性能优化
+  - 浏览器缓存
 date-created: 2026-08-27
 date-modified: 2026-11-02
 status: fleeting

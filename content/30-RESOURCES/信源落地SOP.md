@@ -1,9 +1,13 @@
 ---
 uid: "20261026110800"
 title: 信源落地SOP
-aliases: [SOP-信源落地, 信源落地]
-description: "从信源读到一条内容，到它成为可回溯的素材落地页并产出知识资产为止的标准动作"
-tags: [知识管理, 工作流]
+aliases:
+  - SOP-信源落地
+  - 信源落地
+description: 从信源读到一条内容，到它成为可回溯的素材落地页并产出知识资产为止的标准动作
+tags:
+  - 知识管理
+  - 工作流
 date-created: 2026-10-26
 date-modified: 2026-10-26
 content-type: sop

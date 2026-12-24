@@ -1,9 +1,14 @@
 ---
 uid: 202607251640
 title: Vue3 混合文件夹结构
-aliases: ["SOP-Vue3-混合文件夹结构", "Hybrid Folder Structure", "Vue Hybrid Folder Structure"]
-description: "为 Vue 3 应用搭建混合文件夹结构：根目录按技术职责划分，内部按业务领域分组"
-tags: [前端开发/Vue, 前端开发/工程化]
+aliases:
+  - SOP-Vue3-混合文件夹结构
+  - Hybrid Folder Structure
+  - Vue Hybrid Folder Structure
+description: 为 Vue 3 应用搭建混合文件夹结构：根目录按技术职责划分，内部按业务领域分组
+tags:
+  - 前端开发/Vue
+  - 前端开发/工程化
 date-created: 2026-07-25
 date-modified: 2026-08-02
 status: active

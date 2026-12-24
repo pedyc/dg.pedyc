@@ -2,7 +2,8 @@
 uid: 20260317000009
 title: reactive 与 effect 是职责二分，不是两个可替换的模块
 description: reactive 负责把对象变响应式，effect 负责收集依赖与触发更新
-tags: [前端/Vue]
+tags:
+  - 前端/Vue
 date-created: 2026-03-17
 date-modified: 2026-10-24
 content-type: atomic

@@ -1,9 +1,12 @@
 ---
 uid: 202604131100
 title: ThreeJS实现光影滤镜
-aliases: [SOP-ThreeJS实现光影滤镜]
+aliases:
+  - SOP-ThreeJS实现光影滤镜
 description: 使用 Three.js 实现光照、阴影与后处理滤镜效果的标准流程
-tags: [前端开发/图形, ThreeJS]
+tags:
+  - 前端开发/图形
+  - ThreeJS
 date-created: 2026-04-13
 date-modified: 2026-07-20
 status: active

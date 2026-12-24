@@ -1,9 +1,12 @@
 ---
 uid: 202506160000
 title: 在Vite中配置环境变量
-aliases: [SOP-在Vite中配置环境变量]
+aliases:
+  - SOP-在Vite中配置环境变量
 description: Vite 环境变量配置指南
-tags: [前端开发, Vite]
+tags:
+  - 前端开发
+  - Vite
 date-created: 2025-06-16
 date-modified: 2026-11-10
 status: active

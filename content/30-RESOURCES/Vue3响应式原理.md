@@ -1,9 +1,14 @@
 ---
 uid: 202603130000
 title: Vue3响应式原理
-aliases: [响应式原理, C-Vue3响应式原理, Vue3响应式系统]
+aliases:
+  - 响应式原理
+  - C-Vue3响应式原理
+  - Vue3响应式系统
 description: Vue3 响应式系统的核心实现原理
-tags: [前端/Vue, 前端/原理]
+tags:
+  - 前端/Vue
+  - 前端/原理
 date-created: 2026-03-13
 date-modified: 2026-10-28
 status: active

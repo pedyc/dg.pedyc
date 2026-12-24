@@ -3,7 +3,8 @@ uid: 202610201468
 title: resolve 一个 thenable 时状态仍是 pending，要等它自己兑现
 aliases: []
 description: 状态迁移只有 pending → fulfilled / rejected 两条边；离开 pending 之后，后续 resolve/reject 调用一律是空操作，不改值也不报错
-tags: [前端]
+tags:
+  - 前端
 date-created: 2026-10-20
 date-modified: 2026-10-27
 content-type: atomic

@@ -1,7 +1,8 @@
 ---
 uid: 202605182120
 title: Webpack 模块打包的本质是什么？依赖图是如何构建的？
-aliases: ["Q-Webpack模块打包的本质是什么？"]
+aliases:
+  - Q-Webpack模块打包的本质是什么？
 date-created: 2026-05-18
 date-modified: 2026-05-18
 status: active

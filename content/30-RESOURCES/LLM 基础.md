@@ -1,9 +1,14 @@
 ---
 uid: 202608181500
 title: LLM 基础
-aliases: [MOC-LLM 基础, MOC-LLM基础, LLM基础]
+aliases:
+  - MOC-LLM 基础
+  - MOC-LLM基础
+  - LLM基础
 description: LLM 基础原理专题 MOC：聚合大语言模型原理、上下文窗口、采样参数、提示词工程与检索增强
-tags: [AI, LLM]
+tags:
+  - AI
+  - LLM
 date-created: 2026-08-18
 date-modified: 2026-08-18
 status: active

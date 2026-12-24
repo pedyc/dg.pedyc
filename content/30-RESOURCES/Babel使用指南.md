@@ -1,9 +1,13 @@
 ---
 uid: 202605270001
 title: Babel使用指南
-aliases: [SOP-Babel使用指南, SOP-Babel]
+aliases:
+  - SOP-Babel使用指南
+  - SOP-Babel
 description: Babel 编译器配置与使用流程，涵盖 preset/plugin 配置、AST 转换、常见问题排查
-tags: [前端开发/工程化, SOP]
+tags:
+  - 前端开发/工程化
+  - SOP
 date-created: 2026-05-27
 date-modified: 2026-05-27
 status: active

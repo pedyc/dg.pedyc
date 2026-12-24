@@ -1,9 +1,13 @@
 ---
-uid: '202604200101'
+uid: "202604200101"
 title: RxJS
-aliases: ["C-RxJS"]
-description: "RxJS 是 JavaScript 的响应式编程库，通过 Observable 序列处理异步事件流"
-tags: [rxjs, reactive-programming, javascript]
+aliases:
+  - C-RxJS
+description: RxJS 是 JavaScript 的响应式编程库，通过 Observable 序列处理异步事件流
+tags:
+  - rxjs
+  - reactive-programming
+  - javascript
 date-created: 2026-04-20
 date-modified: 2026-08-01
 status: active

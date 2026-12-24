@@ -1,13 +1,15 @@
 ---
 title: CSS has become too POWERFUL
-author: ["[[Andreas Møller]]"]
-description: "Modern CSS is amazing. It empowers us to build incredible experiences on the web, but as CSS becomes more powerful, we are beginning to see a new weak point."
-tags: ["clippings"]
+author:
+  - "[[Andreas Møller]]"
+description: Modern CSS is amazing. It empowers us to build incredible experiences on the web, but as CSS becomes more powerful, we are beginning to see a new weak point.
+tags:
+  - clippings
 date-created: 2025-11-22
 date-modified: 2025-12-01
 created: 2025-11-22
 published: 2025-11-19
-source: "https://blog.nordcraft.com/css-has-become-too-powerful?ref=dailydev"
+source: https://blog.nordcraft.com/css-has-become-too-powerful?ref=dailydev
 ---
 
 [v.1.0.66](https://github.com/nordcraftengine/nordcraft)

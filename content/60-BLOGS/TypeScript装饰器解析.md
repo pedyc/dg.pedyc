@@ -1,9 +1,11 @@
 ---
 uid: 202409160930
 title: TypeScript装饰器解析
-aliases: [ReprintTypscriptDecorator]
+aliases:
+  - ReprintTypscriptDecorator
 description: TypeScript 装饰器完全指南，了解装饰器的使用场景和原理
-tags: [前端开发/TypeScript]
+tags:
+  - 前端开发/TypeScript
 date-created: 2024-09-16
 date-modified: 2026-03-25
 status: active

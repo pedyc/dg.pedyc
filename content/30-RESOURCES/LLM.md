@@ -14,7 +14,10 @@ date-created: 2025-04-25
 date-modified: 2026-09-27
 status: active
 content-type: concept
-related: ["[[Agent]]", "[[人工智能]]", "[[提示词工程]]"]
+related:
+  - "[[Agent]]"
+  - "[[人工智能]]"
+  - "[[提示词工程]]"
 ---
 
 ## 概念：LLM

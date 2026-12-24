@@ -1,13 +1,15 @@
 ---
 title: EP177 The Modern Software Stack
-author: ["[[ByteByteGo]]"]
-description: "In today’s world, building software means working across multiple layers, each with its own role, tools, and technologies."
-tags: ["clippings"]
+author:
+  - "[[ByteByteGo]]"
+description: In today’s world, building software means working across multiple layers, each with its own role, tools, and technologies.
+tags:
+  - clippings
 date-created: 2025-09-17
 date-modified: 2026-03-06
 created: 2025-09-17
 published: 2025-08-23
-source: "https://blog.bytebytego.com/p/ep177-the-modern-software-stack?ref=dailydev"
+source: https://blog.bytebytego.com/p/ep177-the-modern-software-stack?ref=dailydev
 ---
 
 ## ✂️ Cut your QA cycles down to minutes with QA Wolf (Sponsored)

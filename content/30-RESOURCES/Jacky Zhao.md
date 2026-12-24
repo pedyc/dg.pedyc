@@ -1,9 +1,15 @@
 ---
 uid: 202608141100
 title: Jacky Zhao
-aliases: [R-Jacky Zhao, jackyzha0]
+aliases:
+  - R-Jacky Zhao
+  - jackyzha0
 description: Quartz 静态站点生成器的作者，数字花园工具化的核心推动者，Replit 软件工程师
-tags: [人物, 开源, 数字花园, Quartz]
+tags:
+  - 人物
+  - 开源
+  - 数字花园
+  - Quartz
 date-created: 2026-08-14
 date-modified: 2026-08-14
 status: fleeting

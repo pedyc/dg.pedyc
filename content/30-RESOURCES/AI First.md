@@ -1,9 +1,14 @@
 ---
 uid: "20260827020000"
 title: AI First
-aliases: [C-AI-First, C-AI优先研发范式]
+aliases:
+  - C-AI-First
+  - C-AI优先研发范式
 description: AI 承担生成、人只留写标准与判定，瓶颈从编写移到标准
-tags: [software-engineering, ai-first, development-paradigm]
+tags:
+  - software-engineering
+  - ai-first
+  - development-paradigm
 date-created: 2026-08-27
 date-modified: 2026-11-04
 content-type: concept

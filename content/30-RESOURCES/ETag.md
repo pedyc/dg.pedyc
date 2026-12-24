@@ -1,9 +1,14 @@
 ---
 uid: 20261108103001
 title: ETag
-aliases: [T-ETag, 实体标签, Entity Tag]
-description: "源站给出的不透明内容版本标识，由 If-None-Match 回传比对；强弱验证器的差别在等价标准，不在精度"
-tags: [计算机网络/HTTP, 计算机网络/缓存]
+aliases:
+  - T-ETag
+  - 实体标签
+  - Entity Tag
+description: 源站给出的不透明内容版本标识，由 If-None-Match 回传比对；强弱验证器的差别在等价标准，不在精度
+tags:
+  - 计算机网络/HTTP
+  - 计算机网络/缓存
 date-created: 2026-11-08
 date-modified: 2026-11-08
 content-type: term

@@ -1,10 +1,13 @@
 ---
 uid:
 title: CODE知识全生命周期工作流
-aliases: [SOP-CODE知识全生命周期工作流, 知识管理工作流]
+aliases:
+  - SOP-CODE知识全生命周期工作流
+  - 知识管理工作流
 author:
 description:
-tags: [知识管理/工作流]
+tags:
+  - 知识管理/工作流
 date-created: 2025-02-20
 date-modified: 2026-06-15
 status: active

@@ -1,8 +1,10 @@
 ---
 uid: 202603111140
 title: JavaScript 引擎
-aliases: [JS Engine]
-tags: ["前端开发/Javascript"]
+aliases:
+  - JS Engine
+tags:
+  - 前端开发/Javascript
 date-created: 2025-06-15
 date-modified: 2026-11-26
 status: active

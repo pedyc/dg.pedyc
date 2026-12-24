@@ -1,9 +1,11 @@
 ---
 uid: 202603240002
 title: SameSite按站而非源判定是否附带Cookie
-aliases: [SameSite按站而非源判定是否附带Cookie]
+aliases:
+  - SameSite按站而非源判定是否附带Cookie
 description: SameSite 的判定单位是「站」（scheme + 可注册域名），比同源策略的「源」更粗，所以同站不同源之间仍会带上
-tags: [前端开发/浏览器]
+tags:
+  - 前端开发/浏览器
 date-created: 2026-03-24
 date-modified: 2026-10-27
 content-type: atomic

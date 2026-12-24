@@ -1,9 +1,13 @@
 ---
-uid: '202604200130'
+uid: "202604200130"
 title: Zustand
-aliases: ["C-Zustand"]
-description: "Zustand 是 React 轻量级状态管理库，以极简 API 和 Hooks 为中心"
-tags: [zustand, state-management, react]
+aliases:
+  - C-Zustand
+description: Zustand 是 React 轻量级状态管理库，以极简 API 和 Hooks 为中心
+tags:
+  - zustand
+  - state-management
+  - react
 date-created: 2026-04-20
 date-modified: 2026-04-20
 status: active

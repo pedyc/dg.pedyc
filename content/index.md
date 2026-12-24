@@ -1,7 +1,8 @@
 ---
 uid: 202408232037
 title: index
-aliases: [Welcome!]
+aliases:
+  - Welcome!
 author: ped_yc
 description:
 tags: []

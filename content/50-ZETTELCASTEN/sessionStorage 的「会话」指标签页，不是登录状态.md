@@ -3,7 +3,8 @@ uid: 202603230021
 title: sessionStorage 的「会话」指标签页，不是登录状态
 aliases: []
 description: sessionStorage 数据仅在当前会话有效，关闭标签页后自动清除
-tags: [前端开发/浏览器]
+tags:
+  - 前端开发/浏览器
 date-created: 2026-03-23
 date-modified: 2026-10-28
 status: active

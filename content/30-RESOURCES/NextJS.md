@@ -1,9 +1,11 @@
 ---
 uid: "202605060900"
 title: NextJS
-aliases: [C-NextJS]
+aliases:
+  - C-NextJS
 description: NextJS 是 React 生态与 Node.js 服务端能力的深度融合框架
-tags: ["前端/框架"]
+tags:
+  - 前端/框架
 date-created: 2026-04-08
 date-modified: 2026-05-06
 status: active

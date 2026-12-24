@@ -1,9 +1,7 @@
 ---
 epoch: 1765412005458
-modelKey: "gemini-2.5-flash|google"
-topic: "AI Response Failures"
-
-
+modelKey: gemini-2.5-flash|google
+topic: AI Response Failures
 tags:
   - copilot-conversation
 ---

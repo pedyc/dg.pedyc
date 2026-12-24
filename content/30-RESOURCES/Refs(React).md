@@ -1,7 +1,9 @@
 ---
 uid: "202604280001"
 title: Refs(React)
-aliases: [C-Refs(React), React Refs]
+aliases:
+  - C-Refs(React)
+  - React Refs
 description: React Refs 是一种允许组件访问 DOM 节点和 React 元素实例的机制
 tags: []
 date-created: 2026-04-28

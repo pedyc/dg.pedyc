@@ -1,9 +1,13 @@
 ---
 uid: "202605081000"
 title: Web Animations API
-aliases: [C-Web动画-Web-Animations-API, Web-Animations-API, WAAPI]
+aliases:
+  - C-Web动画-Web-Animations-API
+  - Web-Animations-API
+  - WAAPI
 description: Web Animations API 是浏览器原生的动画 API，提供命令式动画控制能力
-tags: [前端开发/动画]
+tags:
+  - 前端开发/动画
 date-created: 2026-05-08
 date-modified: 2026-05-08
 status: active

@@ -1,8 +1,10 @@
 ---
 title: 在WSL2中安装OpenClaw
-aliases: [SOP-在WSL2中安装OpenClaw]
+aliases:
+  - SOP-在WSL2中安装OpenClaw
 description: OpenClaw 官方文档 — 个人 AI 助手，任意平台 🦞
-tags: [clippings]
+tags:
+  - clippings
 date-created: 2026-03-07
 date-modified: 2026-04-09
 created: 2026-03-07

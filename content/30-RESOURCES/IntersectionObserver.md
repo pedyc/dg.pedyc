@@ -1,9 +1,13 @@
 ---
-uid: '202605091800'
+uid: "202605091800"
 title: IntersectionObserver
-aliases: ["T-浏览器API-IntersectionObserver", "IntersectionObserver", "交叉观察者"]
-description: "IntersectionObserver 是浏览器 API，用于异步监听元素与其祖先或视口交叉状态的变化"
-tags: [前端开发/浏览器API]
+aliases:
+  - T-浏览器API-IntersectionObserver
+  - IntersectionObserver
+  - 交叉观察者
+description: IntersectionObserver 是浏览器 API，用于异步监听元素与其祖先或视口交叉状态的变化
+tags:
+  - 前端开发/浏览器API
 date-created: 2026-05-09
 date-modified: 2026-05-09
 status: fleeting

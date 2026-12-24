@@ -1,9 +1,12 @@
 ---
 uid: 20261124111136
 title: TypeScript版本演进
-aliases: [R-TypeScript版本演进]
+aliases:
+  - R-TypeScript版本演进
 description: TypeScript 从 1.0 到 7.0 的演进：类型系统表达力、标准与生态对齐、编译器换核三条主线
-tags: [前端开发/TypeScript, 版本历史]
+tags:
+  - 前端开发/TypeScript
+  - 版本历史
 date-created: 2026-11-24
 date-modified: 2026-11-24
 content-type: roadmap

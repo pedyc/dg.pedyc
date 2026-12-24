@@ -1,9 +1,13 @@
 ---
 uid: 202603240007
 title: Vue2 vs Vue3 Diff算法
-aliases: [Vue2 Vue3 Diff, C-Vue2 vs Vue3 Diff]
+aliases:
+  - Vue2 Vue3 Diff
+  - C-Vue2 vs Vue3 Diff
 description: Vue3的Diff算法相比Vue2做了哪些优化
-tags: [前端/Vue, 前端/原理]
+tags:
+  - 前端/Vue
+  - 前端/原理
 date-created: 2026-03-24
 date-modified: 2026-03-24
 status: active

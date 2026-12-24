@@ -1,7 +1,9 @@
 ---
 title: 如何在WSL中配置并运行自定义systemd服务？
-aliases: [SOP-如何在WSL中配置并运行自定义systemd服务？]
-author: [AI]
+aliases:
+  - SOP-如何在WSL中配置并运行自定义systemd服务？
+author:
+  - AI
 date-created: 2026-03-07
 date-modified: 2026-04-07
 content-type: sop

@@ -1,9 +1,13 @@
 ---
 uid: "202607271420"
 title: ML求职面试指南
-aliases: ["C-ML求职面试指南", "ML面试准备"]
-description: "面向 AI/ML 研究岗（Research Scientist/Engineer）的系统性面试准备指南，涵盖技术基础、面试流程、情绪管理与谈判策略"
-tags: [AI/职业生涯, AI/面试]
+aliases:
+  - C-ML求职面试指南
+  - ML面试准备
+description: 面向 AI/ML 研究岗（Research Scientist/Engineer）的系统性面试准备指南，涵盖技术基础、面试流程、情绪管理与谈判策略
+tags:
+  - AI/职业生涯
+  - AI/面试
 date-created: 2026-07-27
 date-modified: 2026-07-27
 status: active

@@ -1,10 +1,14 @@
 ---
 uid: 202409191807
 title: 混合型PKM构建指南
-aliases: [SOP-混合型PKM构建指南, 数字花园设计理念]
+aliases:
+  - SOP-混合型PKM构建指南
+  - 数字花园设计理念
 author: ped_yc
 description:
-tags: [方法论, 关于本库]
+tags:
+  - 方法论
+  - 关于本库
 date-created: 2024-09-17
 date-modified: 2026-03-21
 status: active

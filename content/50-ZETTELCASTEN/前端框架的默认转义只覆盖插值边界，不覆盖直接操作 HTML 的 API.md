@@ -1,9 +1,11 @@
 ---
 uid: 202603230003
 title: 前端框架的默认转义只覆盖插值边界，不覆盖直接操作 HTML 的 API
-aliases: [框架的默认转义不覆盖直接操作HTML的API]
+aliases:
+  - 框架的默认转义不覆盖直接操作HTML的API
 description: React、Vue 的默认转义作用在插值边界上，一旦把字符串当 HTML 塞进 DOM，转义就绕过了
-tags: [前端开发/安全]
+tags:
+  - 前端开发/安全
 date-created: 2026-03-23
 date-modified: 2026-10-27
 content-type: atomic

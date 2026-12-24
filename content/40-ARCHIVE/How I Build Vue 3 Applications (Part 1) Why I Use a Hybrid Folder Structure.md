@@ -2,7 +2,9 @@
 title: How I Build Vue 3 Applications (Part 1) Why I Use a Hybrid Folder Structure
 author:
 description: When a Vue project starts, almost any folder structure works. With only a handful of components and... Tagged with vue, typescript, webdev, architecture.
-tags: [clippings, 前端工程/架构]
+tags:
+  - clippings
+  - 前端工程/架构
 date-created: 2026-07-25
 date-modified: 2026-07-25
 created: 2026-07-25

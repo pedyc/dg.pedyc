@@ -1,9 +1,12 @@
 ---
 uid: 202604180003
 title: useEffect依赖数组为什么不能使用对象
-aliases: [Q-useEffect依赖数组为什么不能使用对象, Q-useEffect-dependency-object]
-description: "为什么 useEffect 的依赖数组使用对象会导致 effect 不按预期执行"
-tags: [前端开发/框架/React]
+aliases:
+  - Q-useEffect依赖数组为什么不能使用对象
+  - Q-useEffect-dependency-object
+description: 为什么 useEffect 的依赖数组使用对象会导致 effect 不按预期执行
+tags:
+  - 前端开发/框架/React
 date-created: 2026-04-18
 date-modified: 2026-04-18
 status: active

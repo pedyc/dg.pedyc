@@ -1,6 +1,7 @@
 ---
 title: 为什么PEAS很重要？
-aliases: [Q-为什么PEAS很重要？]
+aliases:
+  - Q-为什么PEAS很重要？
 date-created: 2026-09-22
 date-modified: 2026-09-22
 content-type: question

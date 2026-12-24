@@ -1,9 +1,11 @@
 ---
 uid: 202605180003
 title: Vite配置流程
-aliases: [SOP-Vite配置流程]
+aliases:
+  - SOP-Vite配置流程
 description: 标准 Vite 配置流程，从初始化到生产构建
-tags: [前端/构建工具]
+tags:
+  - 前端/构建工具
 date-created: 2026-05-18
 date-modified: 2026-05-18
 status: active

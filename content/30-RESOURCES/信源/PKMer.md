@@ -3,7 +3,7 @@ uid: 202610231755
 title: PKMer
 aliases:
   - R-PKMer
-description: "中文 Obsidian 生态的第一手经验源，插件选型与踩坑经验可直接采信"
+description: 中文 Obsidian 生态的第一手经验源，插件选型与踩坑经验可直接采信
 content-type: record
 status: active
 source_type: 社区

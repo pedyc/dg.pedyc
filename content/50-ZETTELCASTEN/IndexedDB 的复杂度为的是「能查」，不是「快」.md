@@ -3,7 +3,8 @@ uid: 202603230022
 title: IndexedDB 的复杂度为的是「能查」，不是「快」
 aliases: []
 description: IndexedDB 是浏览器内置的数据库，支持存储大量结构化数据、事务和索引
-tags: [前端开发/浏览器]
+tags:
+  - 前端开发/浏览器
 date-created: 2026-03-23
 date-modified: 2026-10-28
 content-type: atomic

@@ -1,9 +1,15 @@
 ---
 uid: 20261208103917
 title: System Prompts
-aliases: [T-System Prompts, System Prompt, 系统提示词]
-description: "应用开发者在对话之外单独提供、每次请求重发、用来设定模型角色与行为规则的常设指令"
-tags: [AI, 术语, 提示词]
+aliases:
+  - T-System Prompts
+  - System Prompt
+  - 系统提示词
+description: 应用开发者在对话之外单独提供、每次请求重发、用来设定模型角色与行为规则的常设指令
+tags:
+  - AI
+  - 术语
+  - 提示词
 date-created: 2026-12-08
 date-modified: 2026-12-08
 content-type: term

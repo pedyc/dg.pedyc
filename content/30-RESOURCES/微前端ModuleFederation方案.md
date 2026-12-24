@@ -1,9 +1,11 @@
 ---
 uid: 202604131500
 title: 微前端ModuleFederation方案
-aliases: [SOP-微前端ModuleFederation方案]
+aliases:
+  - SOP-微前端ModuleFederation方案
 description: 使用 Webpack 5 Module Federation 实现微前端的标准流程
-tags: [前端工程/架构]
+tags:
+  - 前端工程/架构
 date-created: 2026-04-13
 date-modified: 2026-04-13
 status: active

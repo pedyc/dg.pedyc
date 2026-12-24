@@ -1,9 +1,11 @@
 ---
 uid: 202603240001
 title: CSRF Token的有效性取决于攻击者读不到页面
-aliases: [CSRF Token的有效性取决于攻击者读不到页面]
+aliases:
+  - CSRF Token的有效性取决于攻击者读不到页面
 description: 攻击者能借浏览器自动带上的 Cookie，但读不到页面内容，因此拿不到嵌在页面里的 Token
-tags: [前端开发/安全]
+tags:
+  - 前端开发/安全
 date-created: 2026-03-24
 date-modified: 2026-10-27
 content-type: atomic

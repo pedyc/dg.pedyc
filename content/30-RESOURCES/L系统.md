@@ -1,9 +1,17 @@
 ---
 uid: 202608111205
 title: L系统
-aliases: ["T-L系统", "L-system", "Lindenmayer System", "林登迈耶系统"]
-description: "一种并行重写系统（形式语法），由 Aristid Lindenmayer 于 1968 年提出，用于模拟植物生长和其他生物结构的递归自相似形态"
-tags: [算法, 程序化生成, 计算机图形学, 数学]
+aliases:
+  - T-L系统
+  - L-system
+  - Lindenmayer System
+  - 林登迈耶系统
+description: 一种并行重写系统（形式语法），由 Aristid Lindenmayer 于 1968 年提出，用于模拟植物生长和其他生物结构的递归自相似形态
+tags:
+  - 算法
+  - 程序化生成
+  - 计算机图形学
+  - 数学
 date-created: 2026-08-11
 date-modified: 2026-08-11
 status: active

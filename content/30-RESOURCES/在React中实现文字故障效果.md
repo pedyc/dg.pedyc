@@ -1,9 +1,13 @@
 ---
 uid: 202604101706
 title: 在React中实现文字故障效果
-aliases: [SOP-在React中实现文字故障效果, SOP-在React中实现文字故障动画]
+aliases:
+  - SOP-在React中实现文字故障效果
+  - SOP-在React中实现文字故障动画
 description: 在 React 中实现文字故障动画的标准流程（颜色分离、抖动、切片错位）
-tags: [React, 前端开发/动画]
+tags:
+  - React
+  - 前端开发/动画
 date-created: 2026-04-10
 date-modified: 2026-04-11
 status: active

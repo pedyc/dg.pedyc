@@ -1,7 +1,9 @@
 ---
 title: OpenClaw-Skills清单
-aliases: [MOC-OpenClaw-Skills清单]
-tags: ["Openclaw"]
+aliases:
+  - MOC-OpenClaw-Skills清单
+tags:
+  - Openclaw
 date-created: 2026-03-13
 date-modified: 2026-03-18
 ---

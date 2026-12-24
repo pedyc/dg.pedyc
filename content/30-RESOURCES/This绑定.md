@@ -1,8 +1,11 @@
 ---
 uid: 20250519000000
 title: This绑定
-aliases: [T-This绑定, this binding]
-tags: [前端/JavaScript]
+aliases:
+  - T-This绑定
+  - this binding
+tags:
+  - 前端/JavaScript
 date-created: 2025-05-19
 date-modified: 2026-08-02
 status: active

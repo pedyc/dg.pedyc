@@ -1,12 +1,19 @@
 ---
 uid: "20261104102000"
 title: GitHub Actions
-aliases: [C-GitHub-Actions]
+aliases:
+  - C-GitHub-Actions
 description: GitHub 内置的 CI/CD 平台；价值不在五个对象的名词表，而在「Job 隔离、runner 一次性、权限默认只读」这三条推出的实践
-tags: [Git, 前端工程化, CI/CD, 概念]
+tags:
+  - Git
+  - 前端工程化
+  - CI/CD
+  - 概念
 status: active
 content-type: concept
-up: ["[[前端交付与观测]]", "[[DevOps]]"]
+up:
+  - "[[前端交付与观测]]"
+  - "[[DevOps]]"
 date-created: 2026-09-27
 date-modified: 2026-11-04
 ---

@@ -1,9 +1,13 @@
 ---
 uid: 20261028165605
 title: IndexedDB
-aliases: [T-IndexedDB, 索引数据库]
+aliases:
+  - T-IndexedDB
+  - 索引数据库
 description: 浏览器里的异步事务型对象数据库：容量大到可以放弃清理策略，代价是复杂度全在版本与事务上
-tags: [前端开发/浏览器, 性能优化]
+tags:
+  - 前端开发/浏览器
+  - 性能优化
 content-type: term
 category: learning
 up: "[[浏览器缓存与客户端存储体系]]"

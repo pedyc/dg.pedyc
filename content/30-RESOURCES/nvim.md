@@ -1,11 +1,12 @@
 ---
 content-type: term
 up: "[[常用工具]]"
-uid: null
+uid:
 title: nvim
-aliases: ["T-nvim", ]
-author: null
-description: null
+aliases:
+  - T-nvim
+author:
+description:
 tags:
   - AREAS/效率工具
 date-created: 2025-02-23T00:00:00.000Z

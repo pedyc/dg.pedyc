@@ -1,9 +1,15 @@
 ---
 uid: "202608270906"
 title: TCP拥塞控制
-aliases: [TCP Congestion Control, 拥塞控制]
-description: "TCP协议通过动态探测网络可用带宽并调节发送窗口，防止过量数据涌入网络导致中间路由器缓冲区溢出与网络瘫痪的分布式传输调节机制。"
-tags: [计算机网络, 传输层, TCP, 性能优化]
+aliases:
+  - TCP Congestion Control
+  - 拥塞控制
+description: TCP协议通过动态探测网络可用带宽并调节发送窗口，防止过量数据涌入网络导致中间路由器缓冲区溢出与网络瘫痪的分布式传输调节机制。
+tags:
+  - 计算机网络
+  - 传输层
+  - TCP
+  - 性能优化
 date-created: 2026-08-27
 date-modified: 2026-08-27
 status: fleeting

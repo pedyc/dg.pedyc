@@ -1,9 +1,11 @@
 ---
 uid: 202506150002
 title: Web通信方式
-aliases: [C-Web通信方式]
+aliases:
+  - C-Web通信方式
 description: Web通信方式包括HTTP请求、跨域通信、实时通信等多种方式
-tags: [前端开发/网络]
+tags:
+  - 前端开发/网络
 date-created: 2025-06-15
 date-modified: 2026-03-23
 status: active

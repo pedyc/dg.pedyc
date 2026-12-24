@@ -181,10 +181,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "30-RESOURCES/Matt Pocock.md",
+                "file": "90-DIARY/2026-12-24.md",
                 "mode": "source",
                 "source": false,
-                "backlinks": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
                 "backlinkOpts": {
                   "collapseAll": false,
                   "extraContext": false,
@@ -196,11 +198,23 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Matt Pocock"
+              "title": "2026-12-24"
+            }
+          },
+          {
+            "id": "958bbda186a4f860",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.16.2"
+              },
+              "icon": "lucide-book-up",
+              "title": "版本说明 1.16.2"
             }
           }
         ],
-        "currentTab": 7
+        "currentTab": 8
       }
     ],
     "direction": "vertical"
@@ -242,7 +256,6 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "30-RESOURCES/Matt Pocock.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -447,10 +460,11 @@
       "obsidian-local-images-plus:Local Images Plus  0.20.6\r\nLocalize attachments (plugin folder)": false
     }
   },
-  "active": "be004cd9aee8cdea",
+  "active": "958bbda186a4f860",
   "lastOpenFiles": [
-    "90-DIARY/2026-12-22.md",
     "30-RESOURCES/Matt Pocock.md",
+    "90-DIARY/2026-12-24.md",
+    "90-DIARY/2026-12-22.md",
     "90-DIARY/2026-12-20.md",
     "90-DIARY/2026-12-19.md",
     "10-PROJECTS/P-Agent求职/Memory Management.md",
@@ -474,7 +488,6 @@
     "30-RESOURCES/Claude Code.md",
     "30-RESOURCES/Harness.md",
     "30-RESOURCES/Home Repo.md",
-    "90-DIARY/2026-12-07.md",
     "10-PROJECTS/P-Node.js 判定链学习专项",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",
     "99-ASSETS/报告",

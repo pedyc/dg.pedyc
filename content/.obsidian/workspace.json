@@ -181,7 +181,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-需求盘问.md",
+                "file": "90-DIARY/2026-12-28.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -198,7 +198,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Skills 主线流程-需求盘问"
+              "title": "2026-12-28"
             }
           }
         ],
@@ -244,7 +244,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-需求盘问.md",
+                "file": "30-RESOURCES/Skills 最佳实践(Claude Code).md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -451,7 +451,10 @@
   },
   "active": "be004cd9aee8cdea",
   "lastOpenFiles": [
+    "90-DIARY/2026-12-28.md",
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/mattpocock-skills 主线流程学习专项.md",
+    "90-DIARY/2026-12-25.md",
+    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-需求盘问.md",
     "90-DIARY/2026-12-24.md",
     "10-PROJECTS/P-Agent求职/Agent求职.md",
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-改环境.md",
@@ -459,7 +462,6 @@
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-实现与提交.md",
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-切片排依赖.md",
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-规格定稿.md",
-    "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-需求盘问.md",
     "01-META/Index/判据/E51 灰链标题短名优先.md",
     "01-META/Index/判据/E50 project 形态先问有没有可外挂的子专项.md",
     "01-META/Log/wiki-log.md",
@@ -476,8 +478,6 @@
     "90-DIARY/2026-12-22.md",
     "90-DIARY/2026-12-20.md",
     "90-DIARY/2026-12-19.md",
-    "10-PROJECTS/P-Agent求职/Memory Management.md",
-    "10-PROJECTS/P-Agent求职/Agent学习专项-AgentMemory.md",
     "10-PROJECTS/P-Node.js 判定链学习专项",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",
     "99-ASSETS/报告",

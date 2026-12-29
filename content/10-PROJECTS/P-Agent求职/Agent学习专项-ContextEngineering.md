@@ -1,7 +1,7 @@
 ---
 title: Agent学习专项-ContextEngineering
 date-created: 2026-10-02
-date-modified: 2026-10-03
+date-modified: 2026-12-28
 up: "[[Agent求职]]"
 content-type: record
 ---
@@ -19,6 +19,8 @@ content-type: record
 - [x] 能够画出 Agent Context 的基本组成与构建流程 ✅ 2026-10-03
 	![[Agent Context.excalidraw]]
 - [x] 能够解释 Context、Memory、Tool Definition、Instruction、Tool Result 之间的关系 ✅ 2026-10-03
+
+
 
 > Context：LLM当前能看到什么；
 > Memory：过去可能有价值的信息；

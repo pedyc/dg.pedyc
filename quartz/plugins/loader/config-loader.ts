@@ -31,6 +31,7 @@ import {
   getPluginEntryPoint,
   toFileUrl,
   isLocalSource,
+  linkPeerDependencies,
 } from "./gitLoader"
 import { loadComponentsFromPackage } from "./componentLoader"
 import { attributeComponentExport, shortPluginName } from "../../components/attribution"
@@ -41,9 +42,25 @@ import {
   parseCapabilities,
   CapabilityPlugin,
 } from "./capabilities"
-import { absorbingBuiltin, BuiltinPlan, instantiateBuiltins, planBuiltins } from "../builtins"
+import {
+  absorbingBuiltin,
+  BuiltinPlan,
+  instantiateBuiltins,
+  PlannedBuiltin,
+  planBuiltins,
+} from "../builtins"
 import { registerPluginOrigin, reportError, warn } from "../../util/diagnostics"
 import { firstPluginFrame } from "../../util/trace"
+import { currentLockfilePath } from "../../cli/lockfile-path.js"
+import {
+  ensureNpmPlugin,
+  isHostDependency,
+  isPinnedNpmPluginInstalled,
+  npmPackageName,
+  npmPluginDir,
+  readNpmLockEntry,
+  removeNpmPlugin,
+} from "../../cli/npm-plugins.js"
 import {
   checkQuartzRequirement,
   describeDeprecation,
@@ -55,6 +72,9 @@ import {
 import { collectPluginConfigWarnings, printPluginConfigWarnings } from "./option-validation"
 import { componentRegistry, RegisteredComponent } from "../../components/registry"
 import { frameRegistry } from "../../components/frames/registry"
+import { OrderItem, constraintList, normalizePluginName, orderPlugins } from "./plugin-order"
+import { resolveExtends } from "./config-extends"
+import { setSlugOptions } from "../../util/path"
 import { getCondition, getAllConditionNames } from "./conditions"
 import {
   LAYOUT_SLOTS,
@@ -77,23 +97,27 @@ const DEFAULT_CONFIG_YAML_PATH = path.join(process.cwd(), "quartz.config.default
 const LEGACY_PLUGINS_JSON_PATH = path.join(process.cwd(), "quartz.plugins.json")
 const LEGACY_DEFAULT_PLUGINS_JSON_PATH = path.join(process.cwd(), "quartz.plugins.default.json")
 
-function resolveConfigPath(): string {
+/** @internal Exported for testing only. Honors QUARTZ_CONFIG_PATH, else falls back to cwd. */
+export function resolveConfigPath(): string {
+  if (process.env.QUARTZ_CONFIG_PATH) return path.resolve(process.env.QUARTZ_CONFIG_PATH)
   if (fs.existsSync(CONFIG_YAML_PATH)) return CONFIG_YAML_PATH
   if (fs.existsSync(LEGACY_PLUGINS_JSON_PATH)) return LEGACY_PLUGINS_JSON_PATH
   if (fs.existsSync(DEFAULT_CONFIG_YAML_PATH)) return DEFAULT_CONFIG_YAML_PATH
   if (fs.existsSync(LEGACY_DEFAULT_PLUGINS_JSON_PATH)) return LEGACY_DEFAULT_PLUGINS_JSON_PATH
   return CONFIG_YAML_PATH
 }
-function readPluginsJson(): QuartzPluginsJson | null {
+async function readPluginsJson(): Promise<QuartzPluginsJson | null> {
   const configPath = resolveConfigPath()
   if (!fs.existsSync(configPath)) {
     return null
   }
   const raw = fs.readFileSync(configPath, "utf-8")
-  if (configPath.endsWith(".yaml") || configPath.endsWith(".yml")) {
-    return YAML.parse(raw) as QuartzPluginsJson
-  }
-  return JSON.parse(raw) as QuartzPluginsJson
+  const data =
+    configPath.endsWith(".yaml") || configPath.endsWith(".yml") ? YAML.parse(raw) : JSON.parse(raw)
+  // `extends:` (#2440): merge onto the base config; a config without it is used as written
+  return data && typeof data === "object" && "extends" in data
+    ? resolveExtends(data, configPath)
+    : (data as QuartzPluginsJson)
 }
 
 function extractPluginName(source: PluginSource): string {
@@ -146,9 +170,26 @@ interface DependencyValidationResult {
   warnings: string[]
 }
 
-function validateDependencies(
+/** The pipeline stages a plugin's `order` decides its place in (a component has none). */
+const ORDERED_STAGES = ["transformer", "filter", "emitter", "pageType"] as const
+
+/**
+ * Whether `order` decides between the two plugins: they run in a stage they share (all
+ * transformers run before any filter or emitter, whatever their order). Without a category on
+ * either side the stage is unknown, and they are compared.
+ */
+function sameStage(a: PluginManifest, b: PluginManifest | undefined): boolean {
+  if (!a.category || !b?.category) return true
+  const stagesOfB = [b.category].flat()
+  return [a.category]
+    .flat()
+    .some((c) => stagesOfB.includes(c) && (ORDERED_STAGES as readonly string[]).includes(c))
+}
+
+export function validateDependencies(
   entries: PluginJsonEntry[],
   manifests: Map<string, PluginManifest>,
+  builtins: PlannedBuiltin[] = [],
 ): DependencyValidationResult {
   const errors: string[] = []
   const warnings: string[] = []
@@ -172,6 +213,31 @@ function validateDependencies(
       const depEntry = sourceToEntry.get(dep)
       const depName = extractPluginName(dep)
 
+      // A plugin that is built into core now (crawl-links → configuration.links, …) has no entry
+      // to find: its entries are absorbed before this check. The built-in satisfies it.
+      const builtin = depEntry
+        ? undefined
+        : builtins.find((b) => b.spec === absorbingBuiltin({ source: dep } as PluginJsonEntry))
+      if (builtin) {
+        if (!builtin.enabled) {
+          warnings.push(
+            `Plugin "${pluginName}" depends on "${depName}", which is built into Quartz now as ` +
+              `configuration.${builtin.spec.configKey} and is disabled. "${pluginName}" may not function correctly.`,
+          )
+        } else if (
+          pluginOrder < builtin.order &&
+          [manifest.category].flat().includes(builtin.spec.category)
+        ) {
+          // order only decides between plugins of the same stage (a transformer after links)
+          errors.push(
+            `Plugin "${pluginName}" (order: ${pluginOrder}) depends on "${depName}" (built in as ` +
+              `configuration.${builtin.spec.configKey}, order: ${builtin.order}), but "${pluginName}" is ` +
+              `configured to run first. Increase "${pluginName}"'s order above ${builtin.order}.`,
+          )
+        }
+        continue
+      }
+
       if (!depEntry) {
         errors.push(
           `Plugin "${pluginName}" requires "${depName}". Run: npx quartz plugin add ${dep}`,
@@ -183,12 +249,14 @@ function validateDependencies(
         warnings.push(
           `Plugin "${pluginName}" depends on "${depName}" which is disabled. "${pluginName}" may not function correctly.`,
         )
+        // it doesn't run, so its order doesn't matter (and its manifest isn't loaded)
+        continue
       }
 
       const depManifest = manifests.get(dep)
       const depOrder = depEntry.order ?? depManifest?.defaultOrder ?? 50
 
-      if (pluginOrder < depOrder) {
+      if (pluginOrder < depOrder && sameStage(manifest, depManifest)) {
         errors.push(
           `Plugin "${pluginName}" (order: ${pluginOrder}) depends on "${depName}" (order: ${depOrder}), ` +
             `but "${pluginName}" is configured to run first. Either increase "${pluginName}"'s order above ${depOrder} ` +
@@ -246,9 +314,20 @@ function validateDependencies(
  * so their init(options) and entry-module side effects never ran.)
  */
 async function importPluginModule(spec: ReturnType<typeof parsePluginSource>) {
-  return spec.npmPackage
+  return spec.npmPackage && !isPinnedNpm(spec)
     ? await import(spec.name)
     : await import(toFileUrl(getPluginEntryPoint(spec.name)))
+}
+
+const PLUGINS_DIR = path.join(process.cwd(), ".quartz", "plugins")
+
+/**
+ * An npm plugin pinned in quartz.lock.json and installed in .quartz/plugins/@scope/name, because
+ * package.json doesn't list it (see cli/npm-plugins.js). One that package.json lists loads from
+ * node_modules.
+ */
+function isPinnedNpm(spec: ReturnType<typeof parsePluginSource>): boolean {
+  return !!spec.npmPackage && isPinnedNpmPluginInstalled(npmPackageName(spec.name), PLUGINS_DIR)
 }
 
 async function resolvePluginManifest(source: PluginSource): Promise<PluginManifest | null> {
@@ -264,7 +343,7 @@ async function readManifestFromPackageJson(source: PluginSource): Promise<Plugin
   try {
     const gitSpec = parsePluginSource(source)
     let pkgPath: string
-    if (gitSpec.npmPackage) {
+    if (gitSpec.npmPackage && !isPinnedNpm(gitSpec)) {
       pkgPath = fileURLToPath(import.meta.resolve(`${gitSpec.name}/package.json`))
     } else {
       const pluginDir = path.join(process.cwd(), ".quartz", "plugins", gitSpec.name)
@@ -293,7 +372,8 @@ async function readManifestFromPackageJson(source: PluginSource): Promise<Plugin
       defaultOrder: q.defaultOrder,
       defaultEnabled: q.defaultEnabled,
       defaultOptions: q.defaultOptions,
-      configSchema: q.configSchema,
+      // first-party plugins (and Quartz Syncer) call it optionSchema
+      configSchema: q.configSchema ?? q.optionSchema,
       components: q.components,
       frames: q.frames,
     }
@@ -323,11 +403,12 @@ async function getManifest(source: PluginSource): Promise<PluginManifest | null>
 export async function loadQuartzConfig(
   configOverrides?: Partial<GlobalConfiguration>,
 ): Promise<QuartzConfig> {
-  const json = readPluginsJson()
+  const json = await readPluginsJson()
 
   if (!json) {
     // Fallback: import old-style config directly
     const oldConfig = await import("../../../quartz")
+    setSlugOptions(oldConfig.default?.configuration?.slugs)
     return oldConfig.default
   }
 
@@ -335,6 +416,8 @@ export async function loadQuartzConfig(
     ...(json.configuration as unknown as GlobalConfiguration),
     ...configOverrides,
   }
+  // before anything computes a slug (this runs in the main thread and in every worker)
+  setSlugOptions(configuration.slugs)
 
   // Entries of official plugins that are now built into core (crawl-links, remove-draft,
   // content-index) are handled by the built-ins below and never installed or loaded.
@@ -377,6 +460,19 @@ export async function loadQuartzConfig(
     try {
       const gitSpec = parsePluginSource(entry.source)
       if (gitSpec.npmPackage) {
+        // npm plugins package.json doesn't list: installed at the version quartz.lock.json pins
+        // (the latest when it pins none), as a missing Git plugin is cloned below
+        const name = npmPackageName(gitSpec.name)
+        if (isHostDependency(name)) {
+          // package.json wins: a copy left from when it was pinned would shadow its components
+          removeNpmPlugin(name, PLUGINS_DIR)
+          continue
+        }
+        const installed = ensureNpmPlugin(name, {
+          lockEntry: readNpmLockEntry(name, currentLockfilePath()),
+          pluginsDir: PLUGINS_DIR,
+        })
+        if (installed) linkPeerDependencies(npmPluginDir(name, PLUGINS_DIR))
         continue
       }
       const result = await installPlugin(gitSpec, { verbose: false })
@@ -459,6 +555,8 @@ export async function loadQuartzConfig(
     nameOf: (entry) => extractPluginName(entry.source),
     manifestFor: (entry) => manifests.get(sourceKey(entry.source)) ?? getManifest(entry.source),
     configuration,
+    // set by `quartz build --offline` (cli/handlers.js) before the build loads its configuration
+    offline: process.env.QUARTZ_OFFLINE_BUILD === "1",
     builtins: builtinCapabilityPlugins(builtinPlan),
   })
   printCapabilityWarnings(capabilityReport)
@@ -473,7 +571,9 @@ export async function loadQuartzConfig(
   )
 
   // Validate dependencies
-  const validation = validateDependencies(enabledEntries, manifests)
+  // all entries: a dependency that is configured but disabled is a warning, not "missing"
+  // (validateDependencies skips disabled plugins itself)
+  const validation = validateDependencies(pluginEntries, manifests, builtinPlan.builtins)
   for (const warning of validation.warnings) {
     console.warn(styleText("yellow", `⚠`) + ` ${warning}`)
   }
@@ -617,7 +717,7 @@ export async function loadQuartzConfig(
     items: { entry: PluginJsonEntry; manifest: PluginManifest | undefined }[],
     expectedCategory: ProcessingCategory,
   ) => {
-    const instances: { order: number; instance: any }[] = []
+    const instances: OrderItem<any>[] = []
     for (const { entry, manifest } of items) {
       try {
         const spec = parsePluginSource(entry.source)
@@ -641,7 +741,8 @@ export async function loadQuartzConfig(
         }
         const pluginOverrides = componentRegistry.getOptionOverrides(spec.name)
         const options = { ...manifest?.defaultOptions, ...entry.options, ...pluginOverrides }
-        const instance = factory(Object.keys(options).length > 0 ? options : undefined)
+        // Factories may be async (e.g. a plugin that fetches remote data before the build).
+        const instance = await factory(Object.keys(options).length > 0 ? options : undefined)
         if (!instance || typeof instance !== "object") {
           pluginLoadFailed(
             entry,
@@ -675,7 +776,19 @@ export async function loadQuartzConfig(
           issues: manifest?.issues,
           quartzVersion: manifest?.quartzVersion,
         })
-        instances.push({ order: entry.order ?? manifest?.defaultOrder ?? 50, instance })
+        const label = extractPluginName(entry.source)
+        instances.push({
+          order: entry.order ?? manifest?.defaultOrder ?? 50,
+          instance,
+          label,
+          names: [
+            label,
+            manifest?.name,
+            typeof instance.name === "string" ? instance.name : "",
+          ].filter((n): n is string => typeof n === "string" && n !== ""),
+          before: constraintList(entry.before, "before", label),
+          after: constraintList(entry.after, "after", label),
+        })
       } catch (err) {
         pluginLoadFailed(entry, manifest, "was skipped: it failed to initialise", err)
       }
@@ -689,19 +802,38 @@ export async function loadQuartzConfig(
     builtinPlugins.ComponentResources(),
     builtinPlugins.Assets(),
     builtinPlugins.Static(),
+    builtinPlugins.SlugRedirects(),
   ]
   const builtinPageTypes = [builtinPlugins.PageTypes.NotFoundPageType()]
 
   // Built-in processing steps take their place in plugin order (frontmatter at 0, links at 60 …);
-  // on equal order a built-in runs before plugins (stable sort, built-ins listed first).
+  // on equal order a built-in runs before plugins (stable sort, built-ins listed first), unless
+  // `before`/`after` on an entry say otherwise (see plugin-order.ts).
+  const knownPluginNames = new Set(
+    [
+      ...json.plugins.map((e) => extractPluginName(e.source)),
+      ...builtinPlan.builtins.flatMap((b) => [b.spec.configKey, ...b.spec.absorbs]),
+      "Frontmatter",
+      "Links",
+      "Drafts",
+      "ContentIndex",
+      "Fonts",
+    ].map(normalizePluginName),
+  )
   const withBuiltins = <T>(
-    builtins: { order: number; instance: unknown }[],
-    instances: { order: number; instance: T }[],
+    builtins: { order: number; instance: unknown; names?: string[] }[],
+    instances: OrderItem<T>[],
   ): T[] =>
-    [...builtins, ...instances]
-      .map((item, index) => ({ ...item, index }))
-      .sort((a, b) => a.order - b.order || a.index - b.index)
-      .map((item) => item.instance as T)
+    orderPlugins(
+      [
+        ...builtins.map(({ order, instance, names }) => {
+          const name = (instance as { name: string }).name
+          return { order, instance: instance as T, label: name, names: names ?? [name] }
+        }),
+        ...instances,
+      ],
+      knownPluginNames,
+    )
 
   const plugins: PluginTypes = {
     transformers: withBuiltins(
@@ -720,7 +852,7 @@ export async function loadQuartzConfig(
       ),
     ],
     pageTypes: [
-      ...(await instantiate(pageTypes, "pageType")).map((item) => item.instance),
+      ...orderPlugins(await instantiate(pageTypes, "pageType"), knownPluginNames),
       ...builtinPageTypes,
     ],
   }
@@ -807,7 +939,11 @@ function validateCategory(
       return "shouldPublish" in instance
     case "transformer":
       return (
-        "textTransform" in instance || "markdownPlugins" in instance || "htmlPlugins" in instance
+        "textTransform" in instance ||
+        "markdownPlugins" in instance ||
+        "htmlPlugins" in instance ||
+        "virtualPageHtmlPlugins" in instance ||
+        "renderTransforms" in instance
       )
   }
 }
@@ -860,7 +996,7 @@ function findFactory(
   return null
 }
 
-function detectCategoryFromModule(module: unknown): ProcessingCategory | null {
+export function detectCategoryFromModule(module: unknown): ProcessingCategory | null {
   if (!module || typeof module !== "object") return null
   const mod = module as Record<string, unknown>
 
@@ -878,6 +1014,12 @@ function detectCategoryFromModule(module: unknown): ProcessingCategory | null {
   if (typeof factory === "function") {
     try {
       const instance = factory()
+      // An async factory can't be inspected without running it; such plugins must declare
+      // their category in the manifest. Swallow its rejection so discovery has no side effects.
+      if (instance instanceof Promise) {
+        instance.catch(() => {})
+        return null
+      }
       if (instance && typeof instance === "object") {
         if ("match" in instance && "body" in instance && "layout" in instance) return "pageType"
         if ("emit" in instance) return "emitter"
@@ -885,7 +1027,9 @@ function detectCategoryFromModule(module: unknown): ProcessingCategory | null {
         if (
           "textTransform" in instance ||
           "markdownPlugins" in instance ||
-          "htmlPlugins" in instance
+          "htmlPlugins" in instance ||
+          "virtualPageHtmlPlugins" in instance ||
+          "renderTransforms" in instance
         )
           return "transformer"
       }
@@ -1123,7 +1267,7 @@ export function buildQuartzLayout(
  * the renderer's layout is updated in place with the overrides applied.
  */
 export async function loadQuartzLayout(layoutOverrides?: LayoutOverrides): Promise<QuartzLayout> {
-  const json = readPluginsJson()
+  const json = await readPluginsJson()
 
   if (!json) {
     // Fallback: import old-style layout directly
@@ -1260,7 +1404,7 @@ export function buildLayoutForEntries(
 
     if (placedPlugins.has(name)) {
       diag.warn(
-        `plugin "${name}" is listed more than once in quartz.config.yaml — its component is rendered once per entry.`,
+        `plugin "${name}" is listed more than once in quartz.config.yaml: each entry renders its own instance of its component.`,
       )
     }
     placedPlugins.add(name)

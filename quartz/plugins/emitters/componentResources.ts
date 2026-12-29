@@ -7,6 +7,8 @@ import { emitStaticAssets } from "./staticAssets"
 import spaRouterScript from "../../components/scripts/spa.inline"
 // @ts-ignore
 import popoverScript from "../../components/scripts/popover.inline"
+// @ts-ignore
+import prefetchScript from "../../components/scripts/prefetch.inline"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -23,6 +25,9 @@ import {
 import { Features, transform } from "lightningcss"
 import { transform as transpile } from "esbuild"
 import { write } from "./helpers"
+import { componentStylesheet } from "../../util/componentCss"
+import { collectIcons, iconSpriteSvg } from "../../util/icons"
+import { isOffline, offlineLinksScript } from "../../util/offline"
 
 /**
  * Content hash for cache-busting file names (`postscript-<hash>.js`). Not a password or security
@@ -37,6 +42,10 @@ type ComponentResources = {
   beforeDOMLoaded: string[]
   afterDOMLoaded: string[]
   componentCssStrings: Set<string>
+  /** Icon name → drawing, from every component's `icons` (util/icons.ts). */
+  icons: Map<string, string>
+  /** Component CSS → the component that brought it, to name it in warnings. */
+  cssOwners: Map<string, string>
 }
 
 function getComponentResources(ctx: BuildCtx): ComponentResources {
@@ -59,9 +68,13 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
     afterDOMLoaded: new Set<string>(),
   }
 
+  const cssOwners = new Map<string, string>()
   for (const component of allComponents) {
     const { css, beforeDOMLoaded, afterDOMLoaded } = component
-    for (const c of normalizeResource(css)) componentResources.css.add(c)
+    for (const c of normalizeResource(css)) {
+      componentResources.css.add(c)
+      if (!cssOwners.has(c)) cssOwners.set(c, component.displayName ?? component.name ?? "")
+    }
     for (const b of normalizeResource(beforeDOMLoaded)) componentResources.beforeDOMLoaded.add(b)
     for (const a of normalizeResource(afterDOMLoaded)) componentResources.afterDOMLoaded.add(a)
   }
@@ -71,16 +84,20 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
     beforeDOMLoaded: [...componentResources.beforeDOMLoaded],
     afterDOMLoaded: [...componentResources.afterDOMLoaded],
     componentCssStrings: new Set(componentResources.css),
+    cssOwners,
+    icons: collectIcons(allComponents),
   }
 }
 
-async function joinScripts(scripts: string[]): Promise<string> {
+async function joinScripts(scripts: string[], classic = false): Promise<string> {
   // wrap with iife to prevent scope collision
   const script = scripts.map((script) => `(function () {${script}})();`).join("\n")
 
-  // minify with esbuild
+  // minify with esbuild; `classic`: for a classic script, where module-only syntax such as
+  // `import.meta` (e.g. in a library's Node code path) is a syntax error
   const res = await transpile(script, {
     minify: true,
+    ...(classic ? { format: "iife" as const } : {}),
   })
 
   return res.code
@@ -89,8 +106,12 @@ async function joinScripts(scripts: string[]): Promise<string> {
 function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentResources) {
   const cfg = ctx.cfg.configuration
 
+  // offline builds (util/offline.ts) have no SPA navigation, popovers or prefetching: all
+  // three fetch pages, which a browser blocks for a site opened from disk
+  const offline = isOffline(ctx.argv)
+
   // popovers
-  if (cfg.enablePopovers) {
+  if (cfg.enablePopovers && !offline) {
     componentResources.afterDOMLoaded.push(popoverScript)
     componentResources.css.push(popoverStyle)
   }
@@ -98,7 +119,8 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
   // Config values are written into the generated scripts as JSON string literals (`<` escaped),
   // never spliced into code or nested string templates (#2571).
   const js = (value: unknown) => JSON.stringify(String(value)).replace(/</g, "\\u003c")
-  const analytics = cfg.analytics
+  // no analytics on a site opened from disk (util/offline.ts)
+  const analytics = offline ? undefined : cfg.analytics
 
   if (analytics?.provider === "google") {
     componentResources.afterDOMLoaded.push(`
@@ -197,15 +219,12 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     `)
   } else if (analytics?.provider === "tinylytics") {
     componentResources.afterDOMLoaded.push(`
+      // Counts the first page when it loads and each later page itself (it watches
+      // history.pushState and Back/Forward), so no nav listener here.
       const tinylyticsScript = document.createElement('script');
-      tinylyticsScript.src = 'https://tinylytics.app/embed/' + encodeURIComponent(${js(analytics.siteId)}) + '.js?spa';
+      tinylyticsScript.src = 'https://tinylytics.app/js/script.js';
+      tinylyticsScript.setAttribute('data-site', ${js(analytics.siteId)});
       tinylyticsScript.defer = true;
-      tinylyticsScript.onload = () => {
-        window.tinylytics.triggerUpdate();
-        document.addEventListener('nav', () => {
-          window.tinylytics.triggerUpdate();
-        });
-      };
 
       document.head.appendChild(tinylyticsScript);
     `)
@@ -227,15 +246,15 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     componentResources.afterDOMLoaded.push(`
       const _paq = window._paq = window._paq || [];
 
-      // Track SPA navigation
+      // Every page view, the first one included: both routers dispatch a nav when the page
+      // loads, so a trackPageView here as well counted the first page twice.
       // https://developer.matomo.org/guides/spa-tracking
       document.addEventListener("nav", () => {
-        _paq.push(['setCustomUrl', location.pathname]);
+        _paq.push(['setCustomUrl', location.href]);
         _paq.push(['setDocumentTitle', document.title]);
         _paq.push(['trackPageView']);
       });
 
-      _paq.push(['trackPageView']);
       _paq.push(['enableLinkTracking']);
       (function() {
         const u = "//" + ${js(analytics.host)} + "/";
@@ -270,7 +289,19 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     `)
   }
 
-  if (cfg.enableSPA) {
+  // Prefetching (before the router or the no-SPA shim: both dispatch the first `nav`). Its
+  // settings lead the same script, since the other scripts load in parallel.
+  // (`prefetch: false` in YAML means off as well)
+  const prefetch = (cfg.prefetch as unknown) === false ? "off" : (cfg.prefetch ?? "viewport")
+  if (prefetch !== "off" && !offline) {
+    componentResources.afterDOMLoaded.push(
+      `window.__quartzPrefetchMode = ${js(prefetch)};\n` +
+        `window.__quartzSpa = ${cfg.enableSPA ? "true" : "false"};\n` +
+        prefetchScript,
+    )
+  }
+
+  if (cfg.enableSPA && !offline) {
     componentResources.afterDOMLoaded.push(spaRouterScript)
   } else {
     componentResources.afterDOMLoaded.push(`
@@ -279,6 +310,8 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
       const event = new CustomEvent("nav", { detail: { url: document.body.dataset.slug } })
       document.dispatchEvent(event)
     `)
+    // links to pages' .html files, also those scripts create
+    if (offline) componentResources.afterDOMLoaded.push(offlineLinksScript)
   }
 }
 
@@ -292,8 +325,10 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
       // component specific scripts and styles
       const componentResources = getComponentResources(ctx)
       let googleFontsStyleSheet = ""
-      if (cfg.theme.fontOrigin === "local") {
-        // let the user do it themselves in css
+      // the Fonts plugin (configuration.fonts, on by default) loads the fonts itself
+      const fontsPluginOn = ctx.cfg.plugins.emitters.some((e) => e.name === "Fonts")
+      if (cfg.theme.fontOrigin === "local" || fontsPluginOn) {
+        // nothing to load here: the user provides the fonts in css, or the Fonts plugin loads them
       } else if (cfg.theme.fontOrigin === "googleFonts" && !cfg.theme.cdnCaching) {
         // when cdnCaching is true, we link to google fonts in Head.tsx
         const theme = ctx.cfg.configuration.theme
@@ -361,9 +396,10 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
       const prescript = await joinScripts(componentResources.beforeDOMLoaded)
 
       let postscript: string
-      if (!useHashing) {
-        // Serve mode: monolithic IIFE bundle for fast rebuilds
-        postscript = await joinScripts(componentResources.afterDOMLoaded)
+      if (!useHashing || isOffline(ctx.argv)) {
+        // Serve mode: monolithic IIFE bundle for fast rebuilds. Offline builds too: a browser
+        // doesn't load module scripts (the orchestrator) from disk
+        postscript = await joinScripts(componentResources.afterDOMLoaded, isOffline(ctx.argv))
       } else {
         // Production: emit each afterDOMLoaded script as an individual cached file,
         // then generate an orchestrator that imports them with correct ordering.
@@ -416,23 +452,22 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
         include: Features.MediaQueries,
       }).code.toString()
 
+      // All component styles go into one stylesheet, in their order, in one
+      // `quartz-base` layer: a file per component meant ~20 render-blocking
+      // requests per page, many for a few hundred bytes.
       const cssStringToFilename = new Map<string, string>()
-      for (const cssString of componentResources.componentCssStrings) {
-        if (cssStringToFilename.has(cssString)) continue
-
-        const wrapped = `@layer quartz-base {\n${cssString}\n}`
-        const minified = transform({
-          filename: "component.css",
-          code: Buffer.from(wrapped),
-          minify: true,
-          targets: lightningTargets,
-          include: Features.MediaQueries,
-        }).code.toString()
+      const componentCss = [...componentResources.componentCssStrings]
+      if (componentCss.length > 0) {
+        const minified = componentStylesheet(
+          componentCss,
+          (c) => componentResources.cssOwners.get(c),
+          lightningTargets,
+        )
 
         const hash = hashContent(minified)
         const slug = `component-${hash}`
         const filename = `${slug}.css`
-        cssStringToFilename.set(cssString, filename)
+        for (const cssString of componentCss) cssStringToFilename.set(cssString, filename)
 
         yield write({
           ctx,
@@ -479,6 +514,8 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
 
       for (const jsResource of resources.js) {
         if (jsResource.contentType !== "inline") continue
+        // a module script loaded from a file doesn't run on a site opened from disk; inline, it does
+        if (isOffline(ctx.argv) && jsResource.moduleType === "module") continue
 
         const minified = await joinScripts([jsResource.script])
         const hash = hashContent(minified)
@@ -512,6 +549,16 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
         "index.css": `${cssSlug}.css`,
         "prescript.js": `${prescriptSlug}.js`,
         "postscript.js": `${postscriptSlug}.js`,
+      }
+
+      // the components' icons, in one file every page uses (util/icons.ts)
+      ctx.iconSprite = undefined
+      // offline, the icons stay inline: the page needs nothing else, and the gain is in transfer
+      if (componentResources.icons.size > 0 && !isOffline(ctx.argv)) {
+        const sprite = iconSpriteSvg(componentResources.icons)
+        const spriteSlug = useHashing ? `static/icons-${hashContent(sprite)}` : "static/icons"
+        ctx.iconSprite = { file: `${spriteSlug}.svg`, names: [...componentResources.icons.keys()] }
+        yield write({ ctx, slug: spriteSlug as FullSlug, ext: ".svg", content: sprite })
       }
 
       yield write({

@@ -29,8 +29,8 @@ These correspond to following parts of the page:
 | Layout                          | Preview                             |
 | ------------------------------- | ----------------------------------- |
 | Desktop (width > 1200px)        | ![[quartz-layout-desktop.png\|800]] |
-| Tablet (800px < width < 1200px) | ![[quartz-layout-tablet.png\|800]]  |
-| Mobile (width < 800px)          | ![[quartz-layout-mobile.png\|800]]  |
+| Tablet (800px < width ≤ 1200px) | ![[quartz-layout-tablet.png\|800]]  |
+| Mobile (width ≤ 800px)          | ![[quartz-layout-mobile.png\|800]]  |
 
 > [!note]
 > There are two additional layout fields that are _not_ shown in the above diagram.
@@ -42,47 +42,47 @@ Layout components are configured in the `layout` section of `quartz.config.yaml`
 
 ```yaml title="quartz.config.yaml"
 plugins:
-  - source: github:quartz-community/explorer
+  - source: "@quartz-community/explorer"
     enabled: true
     layout:
       position: left
       priority: 50
-  - source: github:quartz-community/graph
+  - source: "@quartz-community/graph"
     enabled: true
     layout:
       position: right
       priority: 10
-  - source: github:quartz-community/search
+  - source: "@quartz-community/search"
     enabled: true
     layout:
       position: left
       priority: 20
-  - source: github:quartz-community/backlinks
+  - source: "@quartz-community/backlinks"
     enabled: true
     layout:
       position: right
       priority: 30
-  - source: github:quartz-community/article-title
+  - source: "@quartz-community/article-title"
     enabled: true
     layout:
       position: beforeBody
       priority: 10
-  - source: github:quartz-community/content-meta
+  - source: "@quartz-community/content-meta"
     enabled: true
     layout:
       position: beforeBody
       priority: 20
-  - source: github:quartz-community/tag-list
+  - source: "@quartz-community/tag-list"
     enabled: true
     layout:
       position: beforeBody
       priority: 30
-  - source: github:quartz-community/darkmode
+  - source: "@quartz-community/darkmode"
     enabled: true
     layout:
       position: header
       priority: 10
-  - source: github:quartz-community/footer
+  - source: "@quartz-community/footer"
     enabled: true
     options:
       links:
@@ -102,13 +102,13 @@ layout:
     folder:
       exclude:
         - reader-mode
-      positions:
-        right: []
+        - graph
+        - backlinks
     tag:
       exclude:
         - reader-mode
-      positions:
-        right: []
+        - graph
+        - backlinks
     "404":
       positions:
         beforeBody: []
@@ -122,7 +122,7 @@ Plugins can specify a `condition` in their layout block to control when they app
 
 ```yaml title="quartz.config.yaml"
 plugins:
-  - source: github:quartz-community/breadcrumbs
+  - source: "@quartz-community/breadcrumbs"
     enabled: true
     layout:
       position: beforeBody
@@ -132,12 +132,15 @@ plugins:
 
 Available conditions:
 
-| Condition       | Effect                                                                   |
-| --------------- | ------------------------------------------------------------------------ |
-| `not-index`     | Hidden on the root index page, shown everywhere else                     |
-| `has-tags`      | Only shown on pages that have tags in frontmatter                        |
-| `has-backlinks` | Only shown on pages that another (listed) page links to                  |
-| `has-toc`       | Only shown on pages with a table of contents (needs `table-of-contents`) |
+| Condition         | Effect                                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `is-index`        | Only shown on the root index page (the home page)                                                                    |
+| `not-index`       | Hidden on the root index page, shown everywhere else                                                                 |
+| `is-folder-index` | Only shown on folder index pages (`folder/index.md` or a generated one), not on tag pages (`tags/` and `tags/<tag>`) |
+| `has-tags`        | Only shown on pages that have tags in frontmatter                                                                    |
+| `has-backlinks`   | Only shown on pages that another (listed) page links to                                                              |
+| `has-toc`         | Only shown on pages with a table of contents (needs `table-of-contents`)                                             |
+| `not-<condition>` | Negates any condition, built-in or registered: `not-has-tags`, `not-has-toc`                                         |
 
 Plugins can register additional conditions. An unknown condition name prints a warning at build time and the component is always shown.
 
@@ -165,8 +168,61 @@ Components with equal priority keep the order in which they appear in `quartz.co
 | `exclude`   | Plugins to leave out on this page type. Use the plugin name (`reader-mode`); the full source (`@quartz-community/reader-mode`, `github:…/reader-mode`) works too. |
 | `positions` | Clear slots: `right: []` removes everything from the right sidebar. Only empty lists are supported.                                                               |
 | `template`  | The [[#Page Frames\|page frame]] to use, e.g. `full-width` or `minimal`.                                                                                          |
+| `sidebars`  | [[#Sidebar modes\|Sidebar modes]] for this page type (`left`/`right`: `fit`, `scroll` or `static`), merged over `layout.sidebars`.                                |
 
 Slots that a page type does not change follow the defaults.
+
+### Several instances of a component
+
+To place a component more than once, for example two [[RecentNotes|Recent Notes]] lists with different titles in different places, list its plugin once per instance, each entry with its own `options` and `layout`:
+
+```yaml title="quartz.config.yaml"
+plugins:
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    options:
+      title: Recent posts
+      limit: 3
+    layout:
+      position: left
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+    options:
+      title: Recently updated
+      limit: 5
+    layout:
+      position: right
+```
+
+This works in a full config and in one that uses `extends`. The build mentions each plugin listed more than once, so an accidental duplicate doesn't go unnoticed.
+
+Options that take a function (such as Recent Notes' `filter`) can't be written in YAML, and a TS override applies to every instance of the plugin. For instances with their own functions, create them in `quartz.ts` and add them to the layout there:
+
+```ts title="quartz.ts"
+import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
+import * as ExternalPlugin from "./.quartz/plugins"
+
+const recentPosts = ExternalPlugin.RecentNotes({
+  title: "Recent posts",
+  filter: (f) => f.slug?.startsWith("blog/") ?? false,
+})
+const recentProjects = ExternalPlugin.RecentNotes({
+  title: "Recent projects",
+  filter: (f) => (f.frontmatter?.tags as string[] | undefined)?.includes("project") ?? false,
+})
+
+const config = await loadQuartzConfig()
+export default config
+const base = await loadQuartzLayout()
+export const layout = await loadQuartzLayout({
+  defaults: {
+    left: [...(base.defaults.left ?? []), recentPosts],
+    right: [...(base.defaults.right ?? []), recentProjects],
+  },
+})
+```
+
+Keep the plugin disabled in `quartz.config.yaml` then, or its own entry adds another list. If `.quartz/plugins` doesn't exist yet, run `npm run install-plugins` once.
 
 ### Checking your layout
 
@@ -215,7 +271,7 @@ export const layout = await loadQuartzLayout({
 3. `defaults` in `quartz.ts`
 4. the layout built from each plugin's `layout` block
 
-Community component plugins are installed via `npx quartz plugin add github:quartz-community/<name>`. See [[layout-components]] for built-in layout utilities (Flex, MobileOnly, DesktopOnly, etc.).
+Component plugins are installed via `npx quartz plugin add @quartz-community/<name>` (or a `github:org/repo` source). See [[layout-components]] for built-in layout utilities (Flex, MobileOnly, DesktopOnly, etc.).
 
 You can also checkout the guide on [[creating components]] if you're interested in further customizing the behaviour of Quartz.
 
@@ -296,9 +352,9 @@ Quartz has different layouts depending on the width the screen viewing the websi
 
 The breakpoints for layouts can be configured in `variables.scss`.
 
-- `mobile`: screen width below this size will use mobile layout.
-- `desktop`: screen width above this size will use desktop layout.
-- Screen width between `mobile` and `desktop` width will use the tablet layout.
+- `mobile`: screens up to this width (inclusive) use the mobile layout.
+- `desktop`: screens wider than this use the desktop layout.
+- Screens wider than `mobile`, up to `desktop` (inclusive), use the tablet layout.
 
 ```scss
 $breakpoints: (

@@ -10,8 +10,10 @@
  * Overrides are registered under the key the config loader looks them up by: the npm package name
  * for npm plugins, the directory name for Git/local plugins (#2565).
  */
+import { listPluginDirNames } from "./npm-plugins.js"
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { styleText } from "node:util"
 import { isIdentifier, jsString } from "./subprocess.js"
 
@@ -119,24 +121,27 @@ export function collectPluginExports({ pluginsDir, npmPackages = [], verbose = f
     if (overridable.length > 0 || passthrough.length > 0 || types.length > 0) entries.set(key, info)
   }
 
-  const dirs = fs.existsSync(pluginsDir)
-    ? fs.readdirSync(pluginsDir).filter((n) => fs.statSync(path.join(pluginsDir, n)).isDirectory())
-    : []
-  for (const name of dirs) {
-    const distIndex = path.join(pluginsDir, name, "dist", "index.d.ts")
+  // `name` for Git and local plugins, `@scope/name` for npm plugins pinned in quartz.lock.json
+  const fromDirs = new Set()
+  for (const name of listPluginDirNames(pluginsDir)) {
+    const distIndex = path.join(pluginsDir, ...name.split("/"), "dist", "index.d.ts")
     if (!fs.existsSync(distIndex)) {
       if (verbose)
         console.log(styleText("yellow", `⚠`), `Skipping ${name}: no dist/index.d.ts found`)
       continue
     }
-    add(name, { ...classify(distIndex), importPath: `./${name}`, registryKey: name })
+    fromDirs.add(name)
+    // a pinned npm plugin keeps its package name as the registry key, as from node_modules
+    const key = name.startsWith("@") ? name.replace(/^@/, "").replace(/\//g, "__") : name
+    add(key, { ...classify(distIndex), importPath: `./${name}`, registryKey: name })
   }
 
   for (const pkg of npmPackages) {
+    if (fromDirs.has(pkg)) continue
     let distIndex
     try {
-      const pkgJson = new URL(import.meta.resolve(`${pkg}/package.json`)).pathname
-      distIndex = path.join(path.dirname(decodeURIComponent(pkgJson)), "dist", "index.d.ts")
+      const pkgJson = fileURLToPath(import.meta.resolve(`${pkg}/package.json`))
+      distIndex = path.join(path.dirname(pkgJson), "dist", "index.d.ts")
     } catch {
       if (verbose) console.log(styleText("yellow", `⚠`), `Skipping npm package ${pkg}: not found`)
       continue

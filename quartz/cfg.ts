@@ -1,3 +1,4 @@
+import type { FontSpecification } from "./util/theme"
 import { QuartzComponent } from "./components/types"
 import { ValidLocale } from "./i18n"
 import { PluginSpecifier } from "./plugins/loader/types"
@@ -68,6 +69,12 @@ export interface GlobalConfiguration {
   enableSPA: boolean
   /** Whether to display Wikipedia-style popovers when hovering over links */
   enablePopovers: boolean
+  /**
+   * Fetch pages before their links are followed, so they open at once (works with and without
+   * SPA routing). `viewport` (default): links on screen, while the browser is idle, and links
+   * pointed at. `hover`: only links pointed at, focused or touched. `off`: never.
+   */
+  prefetch?: "viewport" | "hover" | "off"
   /** Analytics mode */
   analytics: Analytics
   /** Glob patterns to not search */
@@ -94,12 +101,24 @@ export interface GlobalConfiguration {
   drafts?: DraftsConfig | boolean
   /** Built-in content index: `static/contentIndex.json`, sitemap and RSS. */
   contentIndex?: ContentIndexConfig | boolean
+  /** Built-in font loading (Google Fonts, self-hosted or local) and per-heading fonts. */
+  fonts?: FontsConfig | boolean
   /**
    * Controls which assets are copied to public/
    * - "all": Copy all non-markdown files (backwards compatible, default)
    * - "referenced": Only copy assets referenced by published pages
    */
   publishAssets?: "all" | "referenced"
+  /** How file paths become URLs. */
+  slugs?: SlugsConfig
+}
+
+export interface SlugsConfig {
+  /**
+   * Strip accents and other diacritics from generated slugs (`české/čeština.md` →
+   * `ceske/cestina`), aliases and permalinks; links are resolved the same way. Off by default.
+   */
+  stripDiacritics?: boolean
 }
 
 /** Shared by every built-in: `enabled: false` turns it off (e.g. to replace it with a plugin). */
@@ -127,13 +146,41 @@ export interface LinksConfig extends BuiltinToggle {
   lazyLoad?: boolean
   /** Add an icon after external links. Default `true`. */
   externalLinkIcon?: boolean
-  /** Add a `broken` class to internal links whose target does not exist. Default `false`. */
+  /** Add a `broken` class to internal links whose target does not exist, as Obsidian marks unresolved links. Default `true`. */
   disableBrokenWikilinks?: boolean
 }
 
 export interface DraftsConfig extends BuiltinToggle {
   /** Publish pages marked `draft: true` anyway. Default `false`. */
   publish?: boolean
+}
+
+export type { FontSpecification }
+
+export interface FontsConfig extends BuiltinToggle {
+  /** Override `theme.typography.title`. */
+  title?: FontSpecification
+  /** Override `theme.typography.body`. */
+  body?: FontSpecification
+  /** Override `theme.typography.header`. */
+  header?: FontSpecification
+  /** Override `theme.typography.code`. */
+  code?: FontSpecification
+  /** Font for interface elements (Obsidian's `--font-interface`). */
+  interface?: FontSpecification
+  h1?: FontSpecification
+  h2?: FontSpecification
+  h3?: FontSpecification
+  h4?: FontSpecification
+  h5?: FontSpecification
+  h6?: FontSpecification
+  /** Use fonts registered by a theme plugin (e.g. @quartz-themes/core). Default `true`. */
+  useThemeFonts?: boolean
+  /**
+   * Where fonts load from. Unset, it follows `theme`: `fontOrigin: "local"` → `"local"`,
+   * `cdnCaching: false` → `"selfHosted"`, else `"googleFonts"`.
+   */
+  fontOrigin?: "googleFonts" | "local" | "selfHosted"
 }
 
 export interface ContentIndexConfig extends BuiltinToggle {

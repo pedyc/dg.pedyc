@@ -74,10 +74,10 @@ For full programmatic control, use the `Component.Flex()` wrapper in `quartz.ts`
 Component.Flex({
   components: [
     {
-      Component: Plugin.Search(),
+      Component: ExternalPlugin.Search(),
       grow: true, // Search will grow to fill available space
     },
-    { Component: Plugin.Darkmode() }, // Darkmode keeps its natural size
+    { Component: ExternalPlugin.Darkmode() }, // Darkmode keeps its natural size
   ],
   direction: "row",
   gap: "1rem",
@@ -133,8 +133,8 @@ Available `display` values:
 | Value          | Description                                                                 |
 | -------------- | --------------------------------------------------------------------------- |
 | `all`          | Visible on all screen sizes (default)                                       |
-| `mobile-only`  | Only visible below the `mobile` breakpoint (800px by default)               |
-| `desktop-only` | Hidden below the `mobile` breakpoint (visible on tablet and desktop widths) |
+| `mobile-only`  | Only visible up to the `mobile` breakpoint (800px by default)               |
+| `desktop-only` | Hidden up to the `mobile` breakpoint (visible on tablet and desktop widths) |
 
 Any other value is ignored with a build warning.
 
@@ -147,7 +147,7 @@ Component.MobileOnly(Component.Spacer())
 ```
 
 ```ts title="quartz.ts (override)"
-Component.DesktopOnly(Plugin.TableOfContents())
+Component.DesktopOnly(ExternalPlugin.TableOfContents())
 ```
 
 ## `ConditionalRender` Component
@@ -170,12 +170,17 @@ plugins:
 
 Available built-in conditions:
 
-| Condition       | Description                                           |
-| --------------- | ----------------------------------------------------- |
-| `not-index`     | Only render when the page is not the root `index.md`  |
-| `has-tags`      | Only render when the page has tags in its frontmatter |
-| `has-backlinks` | Only render when the page has backlinks               |
-| `has-toc`       | Only render when the page has a table of contents     |
+| Condition         | Description                                                                 |
+| ----------------- | --------------------------------------------------------------------------- |
+| `is-index`        | Only render on the root `index.md` (the home page)                          |
+| `not-index`       | Only render when the page is not the root `index.md`                        |
+| `is-folder-index` | Only render on a folder's index page (`folder/index.md` or a generated one) |
+| `has-tags`        | Only render when the page has tags in its frontmatter                       |
+| `has-backlinks`   | Only render when the page has backlinks                                     |
+| `has-toc`         | Only render when the page has a table of contents                           |
+| `not-<condition>` | Negates any other condition, e.g. `not-has-tags`, `not-has-backlinks`       |
+
+The `not-` prefix also works for conditions registered by plugins or in `quartz.ts`. To change the layout of a whole page type (folder pages, tag pages, …) rather than single pages, use `layout.byPageType` (see [[layout#Per-page-type overrides]]).
 
 ### TS Override
 
@@ -184,7 +189,7 @@ For custom conditions that aren't covered by the built-in presets, import the in
 ```ts title="quartz.ts (override)"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import * as Component from "./quartz/components"
-import { Search } from "./.quartz/plugins/search"
+import * as ExternalPlugin from "./.quartz/plugins"
 
 const config = await loadQuartzConfig()
 export default config
@@ -192,7 +197,7 @@ export const layout = await loadQuartzLayout({
   defaults: {
     left: [
       Component.ConditionalRender({
-        component: Search(),
+        component: ExternalPlugin.Search(),
         condition: (props) => props.fileData.slug?.startsWith("notes/") ?? false,
       }),
     ],
@@ -200,7 +205,7 @@ export const layout = await loadQuartzLayout({
 })
 ```
 
-The wrapped plugin must be installed and enabled in `quartz.config.yaml`. A TypeScript layout override replaces the selected slot, so include any other components you want to keep in that slot alongside the conditional component.
+`./.quartz/plugins` is the generated index of all installed plugins, npm and Git alike (importing a single plugin from `./.quartz/plugins/<name>` only works for plugins installed from Git). The wrapped plugin must be installed and enabled in `quartz.config.yaml`. A TypeScript layout override replaces the selected slot, so include any other components you want to keep in that slot alongside the conditional component.
 
 ```typescript
 type ConditionalRenderConfig = {
@@ -210,4 +215,4 @@ type ConditionalRenderConfig = {
 ```
 
 > [!tip]
-> You can also register custom conditions for use in YAML by calling `registerCondition()` in a plugin's initialization code. See [[making plugins]] for more details.
+> You can also register custom conditions for use in YAML: call `registerCondition(name, (props) => boolean)` from `./quartz/plugins/loader/conditions` at the top of `quartz.ts`, before `loadQuartzConfig()`, then use `condition: <name>` in a layout block.

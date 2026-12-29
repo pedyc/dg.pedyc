@@ -76,6 +76,11 @@ export const SyncArgv = {
 
 export const BuildArgv = {
   ...CommonArgv,
+  config: {
+    string: true,
+    alias: ["C"],
+    describe: "path to the config file (default: ./quartz.config.yaml)",
+  },
   output: {
     string: true,
     alias: ["o"],
@@ -91,6 +96,12 @@ export const BuildArgv = {
     boolean: true,
     default: false,
     describe: "watch for changes and rebuild automatically",
+  },
+  offline: {
+    boolean: true,
+    default: false,
+    describe:
+      "build a site that works opened from disk (file://), without a server: links to .html files, no SPA navigation, popovers or prefetching",
   },
   baseDir: {
     string: true,

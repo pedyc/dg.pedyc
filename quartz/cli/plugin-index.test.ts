@@ -46,6 +46,20 @@ function fakeSite() {
 }
 
 describe("plugin index", () => {
+  // npm plugins are found through import.meta.resolve, which returns a file: URL. Its pathname
+  // is not a path on Windows (`/C:/…`), so every npm plugin was skipped there (#2616).
+  test("npm plugins are found through their package.json", () => {
+    const pluginsDir = fs.mkdtempSync(path.join(os.tmpdir(), "quartz-plugin-index-npm-"))
+    const entry = collectPluginExports({
+      pluginsDir,
+      npmPackages: ["@quartz-community/explorer"],
+    }).get("quartz-community__explorer")
+    assert.ok(entry, "@quartz-community/explorer was skipped")
+    assert.ok(entry.overridable.includes("Explorer"))
+    assert.strictEqual(entry.importPath, "@quartz-community/explorer")
+    fs.rmSync(pluginsDir, { recursive: true, force: true })
+  })
+
   test("component constructors re-exported from a sub-module are wrapped (#2565)", () => {
     const { root, pluginsDir } = fakeSite()
     const entry = collectPluginExports({ pluginsDir }).get("my-widget")!
@@ -89,6 +103,24 @@ describe("plugin index", () => {
     assert.deepStrictEqual(componentRegistry.getOptionOverrides("my-widget"), { label: "hi" })
     assert.strictEqual(index.helper(2), 4)
     fs.rmSync(root, { recursive: true, force: true })
+  })
+
+  test("npm plugins pinned in quartz.lock.json are read from .quartz/plugins/@scope/name", () => {
+    const pluginsDir = fs.mkdtempSync(path.join(os.tmpdir(), "quartz-plugin-index-pinned-"))
+    const dist = path.join(pluginsDir, "@me", "widget", "dist")
+    fs.mkdirSync(dist, { recursive: true })
+    fs.writeFileSync(
+      path.join(dist, "index.d.ts"),
+      `import { QuartzComponent } from '@quartz-community/types';\ndeclare const Widget: () => QuartzComponent;\nexport { Widget };\n`,
+    )
+    // also listed by the config as an npm package: read once, from the directory
+    const entries = collectPluginExports({ pluginsDir, npmPackages: ["@me/widget"] })
+    assert.deepStrictEqual([...entries.keys()], ["me__widget"])
+    const entry = entries.get("me__widget")!
+    assert.strictEqual(entry.importPath, "./@me/widget")
+    assert.strictEqual(entry.registryKey, "@me/widget")
+    assert.ok(entry.overridable.includes("Widget"))
+    fs.rmSync(pluginsDir, { recursive: true, force: true })
   })
 
   test("npm plugins register under their package name", () => {

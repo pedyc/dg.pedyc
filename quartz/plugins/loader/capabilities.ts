@@ -87,16 +87,38 @@ export interface CapabilityReport {
  * Capabilities Quartz core itself always provides (independent of plugins).
  * Kept deliberately small: only things core code sets or renders unconditionally.
  */
-export function coreCapabilities(configuration?: { enableSPA?: boolean }): CapabilityList {
+export function coreCapabilities(
+  configuration?: {
+    enableSPA?: boolean
+    enablePopovers?: boolean
+    prefetch?: string | boolean
+  },
+  options: { offline?: boolean } = {},
+): CapabilityList {
+  // An offline build (`quartz build --offline`, util/offline.ts) turns off SPA navigation,
+  // popovers and prefetching, whatever the configuration says.
+  const offline = options.offline === true
+  const spa = configuration?.enableSPA !== false && !offline
+  const popovers = configuration?.enablePopovers !== false && !offline
+  const prefetch =
+    configuration?.prefetch !== "off" && configuration?.prefetch !== false && !offline
   return {
     // quartz/processors/parse.ts
     data: ["slug", "filePath", "relativePath"],
     // renderPage.tsx / frames
     dom: ["#quartz-body", ".page", ".center", "article", ".popover-hint", ".sidebar"],
-    // renderPage.tsx (fetchData), componentResources.ts (spaNavigate/addCleanup, SPA or not)
-    globals: ["fetchData", "addCleanup", "spaNavigate"],
-    // componentResources.ts dispatches "nav" in both modes; spa.inline.ts adds "prenav"
-    events: configuration?.enableSPA === false ? ["nav"] : ["nav", "prenav"],
+    // renderPage.tsx (fetchData, quartzStaticUrl), componentResources.ts (spaNavigate/addCleanup,
+    // SPA or not; quartzPrefetch unless prefetching is off)
+    globals: [
+      "fetchData",
+      "addCleanup",
+      "spaNavigate",
+      "quartzStaticUrl",
+      ...(prefetch ? ["quartzPrefetch"] : []),
+    ],
+    // componentResources.ts dispatches "nav" in both modes; spa.inline.ts adds "prenav",
+    // popover.inline.ts "popover"
+    events: ["nav", ...(spa ? ["prenav"] : []), ...(popovers ? ["popover"] : [])],
   }
 }
 
@@ -303,7 +325,9 @@ export async function validatePluginCapabilities<E extends { enabled: boolean }>
   manifestFor: (
     entry: E,
   ) => Promise<ManifestLike | null | undefined> | ManifestLike | null | undefined
-  configuration?: { enableSPA?: boolean }
+  configuration?: { enableSPA?: boolean; enablePopovers?: boolean; prefetch?: string | boolean }
+  /** An offline build (`quartz build --offline`): no SPA navigation, popovers or prefetching. */
+  offline?: boolean
   /** Built-in processing steps (see plugins/builtins): enabled ones provide, others are suggested. */
   builtins?: { enabled: CapabilityPlugin[]; available: CapabilityPlugin[] }
 }): Promise<CapabilityReport> {
@@ -328,7 +352,7 @@ export async function validatePluginCapabilities<E extends { enabled: boolean }>
     ...(args.builtins?.enabled ?? []),
     ...(await Promise.all(args.entries.filter((e) => e.enabled).map(toPlugin))),
   ]
-  const core = coreCapabilities(args.configuration)
+  const core = coreCapabilities(args.configuration, { offline: args.offline })
   const first = checkCapabilities(enabled, { core })
   if (first.missing.length === 0) return first
 

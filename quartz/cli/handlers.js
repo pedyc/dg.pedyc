@@ -18,6 +18,8 @@ import { Mutex } from "async-mutex"
 import { CreateArgv } from "./args.js"
 import { describeQuartzCheckout } from "./compat.js"
 import { git } from "./subprocess.js"
+import { prestartWorkerPool } from "./build-threads.js"
+import { availableParallelism } from "os"
 import { globby } from "globby"
 import {
   exitIfCancel,
@@ -39,6 +41,7 @@ import {
   readPluginsJson,
   writePluginsJson,
   updateGlobalConfig,
+  extendedConfigFiles,
   LOCKFILE_PATH,
 } from "./plugin-data.js"
 import {
@@ -330,8 +333,29 @@ export async function handleBuild(argv) {
     process.exit(1)
   }
 
+  if (argv.offline && argv.serve) {
+    console.error(
+      "--offline builds a site to open from disk, and --serve serves one over HTTP: use one of them",
+    )
+    process.exit(1)
+  }
+  // the configuration loads with the build, before it sees argv: the capability check reads this
+  // (offline builds have no SPA navigation, popovers or prefetching)
+  if (argv.offline) process.env.QUARTZ_OFFLINE_BUILD = "1"
+
   if (argv.serve) {
     argv.watch = true
+  }
+
+  // Let `--config <path>` override the default ./quartz.config.yaml. Passed down
+  // via env so it reaches the esbuild-bundled build code and worker threads.
+  if (argv.config) {
+    const resolved = path.resolve(argv.config)
+    if (!fs.existsSync(resolved)) {
+      console.error(`Config file not found: ${resolved}`)
+      process.exit(1)
+    }
+    process.env.QUARTZ_CONFIG_PATH = resolved
   }
 
   // " Quartz v5.1.0 " for a release checkout, plus `git describe` (e.g. v5.1.0-3-g1a2b3c4-dirty) otherwise
@@ -423,6 +447,12 @@ export async function handleBuild(argv) {
       await cleanupBuild()
     }
 
+    // the first build's worker threads start loading the config and plugins now, alongside the
+    // main thread (the build claims them; on failure it starts its own)
+    const prestart = cleanupBuild
+      ? undefined
+      : prestartWorkerPool(argv.directory, argv.concurrency, availableParallelism()).catch(() => {})
+
     const result = await ctx.rebuild().catch((err) => {
       console.error(
         `${styleText("red", "Failed to build Quartz.")} Check for syntax errors in your configuration or plugins.`,
@@ -450,6 +480,7 @@ export async function handleBuild(argv) {
     const { default: buildQuartz } = await import(`../../${cacheFile}?update=${randomUUID()}`)
     // ^ this import is relative, so base "cacheFile" path can't be used
 
+    await prestart
     cleanupBuild = await buildQuartz(argv, buildMutex, clientRefresh)
     clientRefresh()
   }
@@ -607,11 +638,18 @@ export async function handleBuild(argv) {
       "quartz.config.yaml",
       "quartz.config.default.yaml",
     ])
-    chokidar
-      .watch(paths, { ignoreInitial: true })
-      .on("add", () => build(clientRefresh))
-      .on("change", () => build(clientRefresh))
-      .on("unlink", () => build(clientRefresh))
+    const extraWatch = process.env.QUARTZ_CONFIG_PATH ? [process.env.QUARTZ_CONFIG_PATH] : []
+    // local files the config extends (and the files they extend); looked up again after each
+    // change, so a newly added base is watched too
+    const watcher = chokidar.watch([...paths, ...extraWatch, ...(await extendedConfigFiles())], {
+      ignoreInitial: true,
+    })
+    const rebuild = async () => {
+      await build(clientRefresh)
+      const bases = await extendedConfigFiles()
+      if (bases.length > 0) watcher.add(bases)
+    }
+    watcher.on("add", rebuild).on("change", rebuild).on("unlink", rebuild)
 
     console.log(styleText("gray", "hint: exit with ctrl+c"))
   }
@@ -760,6 +798,14 @@ export async function handleRestore(argv) {
   await popContentFolder(contentFolder)
 }
 
+async function isSymlink(fp) {
+  try {
+    return (await fs.promises.lstat(fp)).isSymbolicLink()
+  } catch {
+    return false
+  }
+}
+
 /**
  * Handles `npx quartz sync`
  * @param {*} argv arguments for `sync`
@@ -799,7 +845,12 @@ export async function handleSync(argv) {
     }
   }
 
-  await stashContentFolder(contentFolder)
+  // A content folder that links elsewhere (an Obsidian vault) is set aside while pulling and put
+  // back afterwards: the pull writes the committed notes in its place. A real folder stays, so
+  // the notes the pull brings in (from another computer) are kept; `git pull --autostash` keeps
+  // uncommitted changes.
+  const setAside = await isSymlink(contentFolder)
+  if (setAside) await stashContentFolder(contentFolder)
 
   if (argv.pull) {
     console.log(
@@ -812,12 +863,12 @@ export async function handleSync(argv) {
         styleText("red", "An error occurred while pulling updates from your repository.") +
           "\nCheck your network connection and git credentials.",
       )
-      await popContentFolder(contentFolder)
+      if (setAside) await popContentFolder(contentFolder)
       return
     }
   }
 
-  await popContentFolder(contentFolder)
+  if (setAside) await popContentFolder(contentFolder)
   if (argv.push) {
     console.log("Pushing your changes")
     const currentBranch = execSync("git rev-parse --abbrev-ref HEAD").toString().trim()

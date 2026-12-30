@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">洞穴寓言</title>
+  <desc id="desc">抽象几何图：洞穴弧线内，火光将器物投成墙上的影子，囚徒面向墙；阶梯通向洞外的太阳，虚线折返回洞穴。</desc>
+  <rect width="960" height="540" fill="#111317"/>
+  <rect x="20" y="20" width="920" height="500" fill="none" stroke="#262B33" stroke-width="1"/>
+
+  <path d="M 110 470 L 110 250 C 110 150, 240 105, 380 105 C 470 105, 535 145, 565 205" fill="none" stroke="#5B6472" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="110" y1="470" x2="470" y2="470" stroke="#3B414C" stroke-width="1"/>
+  <line x1="110" y1="250" x2="110" y2="470" stroke="#8891A0" stroke-width="1.5"/>
+
+  <polygon points="430,430 110,300 110,430" fill="#E29A4B" fill-opacity="0.07"/>
+  <line x1="430" y1="430" x2="110" y2="300" stroke="#E29A4B" stroke-opacity="0.38" stroke-width="1"/>
+  <line x1="430" y1="430" x2="110" y2="430" stroke="#E29A4B" stroke-opacity="0.38" stroke-width="1"/>
+
+  <path d="M 305 366 L 321 392 L 289 392 Z" fill="none" stroke="#D9C9B0" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 110 306 L 172 366 L 110 426 Z" fill="none" stroke="#8C95A6" stroke-width="1.2" stroke-dasharray="4 6" stroke-linejoin="round"/>
+
+  <circle cx="430" cy="430" r="6" fill="#E29A4B"/>
+  <circle cx="430" cy="430" r="20" fill="none" stroke="#E29A4B" stroke-opacity="0.32" stroke-width="1"/>
+
+  <line x1="188" y1="452" x2="322" y2="452" stroke="#5B6472" stroke-width="1"/>
+  <circle cx="215" cy="452" r="6" fill="#111317" stroke="#A8B1C2" stroke-width="1.2"/>
+  <circle cx="255" cy="452" r="6" fill="#111317" stroke="#A8B1C2" stroke-width="1.2"/>
+  <circle cx="295" cy="452" r="6" fill="#111317" stroke="#A8B1C2" stroke-width="1.2"/>
+
+  <polyline points="470,400 520,340 520,270 595,230 595,165 742,120" fill="none" stroke="#E8DFC8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="800" cy="115" r="38" fill="none" stroke="#F2D99B" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="800" cy="115" r="24" fill="none" stroke="#F2D99B" stroke-opacity="0.6" stroke-width="1"/>
+  <circle cx="800" cy="115" r="11" fill="#F2D99B"/>
+  <g stroke="#F2D99B" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7">
+    <line x1="800" y1="58" x2="800" y2="48"/>
+    <line x1="800" y1="172" x2="800" y2="182"/>
+    <line x1="743" y1="115" x2="733" y2="115"/>
+    <line x1="857" y1="115" x2="867" y2="115"/>
+    <line x1="760" y1="75" x2="753" y2="68"/>
+    <line x1="840" y1="155" x2="847" y2="162"/>
+    <line x1="840" y1="75" x2="847" y2="68"/>
+    <line x1="760" y1="155" x2="753" y2="162"/>
+  </g>
+
+  <path d="M 760 150 C 710 215, 655 265, 612 328" fill="none" stroke="#8C95A6" stroke-width="1.2" stroke-dasharray="5 7"/>
+  <circle cx="612" cy="328" r="6" fill="#111317" stroke="#8C95A6" stroke-width="1.2"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#9AA3B2" letter-spacing="2">
+    <text x="128" y="288">影</text>
+    <text x="430" y="466" text-anchor="middle">火</text>
+    <text x="800" y="204" text-anchor="middle">日</text>
+    <text x="626" y="336">返</text>
+  </g>
+  <text x="890" y="490" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5B6472" letter-spacing="1">洞穴寓言 · 柏拉图</text>
+</svg>

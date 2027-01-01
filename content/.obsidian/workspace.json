@@ -181,7 +181,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "30-RESOURCES/选择.md",
+                "file": "90-DIARY/2027-01-01.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -198,7 +198,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "选择"
+              "title": "2027-01-01"
             }
           }
         ],
@@ -244,7 +244,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "30-RESOURCES/选择.md",
+                "file": "90-DIARY/2027-01-01.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -451,6 +451,11 @@
   },
   "active": "be004cd9aee8cdea",
   "lastOpenFiles": [
+    "30-RESOURCES/洞穴寓言.md",
+    "90-DIARY/2027-01-01.md",
+    "_resources/洞穴寓言.svg",
+    "90-DIARY/2026-12-30.md",
+    "30-RESOURCES/选择.md",
     "10-PROJECTS/P-Agent求职/Agent学习专项-ContextEngineering.md",
     "10-PROJECTS/P-Agent求职/Context过长会怎样？.md",
     "10-PROJECTS/P-Agent求职/_resources/Agent Context.excalidraw.md",
@@ -473,10 +478,6 @@
     "01-META/Index/wiki-index.md",
     "01-META/Index/本库领域索引.md",
     "01-META/Index/知识缺口.md",
-    "01-META/Truth/project 设计.md",
-    "01-META/Truth/atomic 设计.md",
-    "01-META/Guide/Design/判据总览.md",
-    "01-META/Guide/Design/_resources/判据六层推导.excalidraw.md",
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项",
     "10-PROJECTS/P-Node.js 判定链学习专项",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",
@@ -496,7 +497,6 @@
     "_resources/efadd15e30f38de83b0311944b88285c_MD5.webp",
     "_resources/a4b7518b58eb757c7e384002f4dead88_MD5.webp",
     "_resources/7fde8598642ea009262a0a3270e06490_MD5.webp",
-    "_resources/f5dd21dceb51d6e5b6911e9f19145296_MD5.webp",
     "10-PROJECTS/PROJECTS.canvas",
     "10-PROJECTS/P-Agent求职/Context Engineering.canvas",
     "未命名.canvas",

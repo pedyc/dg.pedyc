@@ -181,7 +181,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "90-DIARY/2027-01-01.md",
+                "file": "90-DIARY/2027-01-02.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -198,7 +198,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2027-01-01"
+              "title": "2027-01-02"
             }
           }
         ],
@@ -244,7 +244,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "90-DIARY/2027-01-01.md",
+                "file": "90-DIARY/2027-01-02.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -451,8 +451,13 @@
   },
   "active": "be004cd9aee8cdea",
   "lastOpenFiles": [
-    "30-RESOURCES/洞穴寓言.md",
+    "30-RESOURCES/怎样设计周回顾.md",
+    "90-DIARY/2026-W53.md",
+    "90-DIARY/2027-01-02.md",
     "90-DIARY/2027-01-01.md",
+    "90-DIARY/2026-W36.md",
+    "90-DIARY/2026-08-22.md",
+    "30-RESOURCES/洞穴寓言.md",
     "_resources/洞穴寓言.svg",
     "90-DIARY/2026-12-30.md",
     "30-RESOURCES/选择.md",
@@ -473,11 +478,6 @@
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-切片排依赖.md",
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项/Skills 主线流程-规格定稿.md",
     "01-META/Index/判据/E51 灰链标题短名优先.md",
-    "01-META/Index/判据/E50 project 形态先问有没有可外挂的子专项.md",
-    "01-META/Log/wiki-log.md",
-    "01-META/Index/wiki-index.md",
-    "01-META/Index/本库领域索引.md",
-    "01-META/Index/知识缺口.md",
     "10-PROJECTS/P-mattpocock-skills 主线流程学习专项",
     "10-PROJECTS/P-Node.js 判定链学习专项",
     "99-ASSETS/报告/2026前端就业形势与技术趋势深度研究报告.html",

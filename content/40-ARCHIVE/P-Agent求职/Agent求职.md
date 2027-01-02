@@ -5,7 +5,7 @@ aliases:
   - P-Agent求职
 description: 前端工程师掌握 AI 能力的系统学习路径：提示词工程、Harness 工程、LLM 集成
 date-created: 2026-05-16
-date-modified: 2026-12-14
+date-modified: 2027-01-02
 area:
   - "[[人工智能]]"
   - "[[个人成长]]"
@@ -14,6 +14,9 @@ content-type: project
 expire: 2026-12-31
 urgency: 5
 ---
+
+> [!warning] 已归档（2027-01-02）
+> `expire` 为 2026-12-31，到期未完成。按 [[project 设计]] 的两个合法动作选择了**归档**（另一个是续期）：项目文件移入 `40-ARCHIVE/`，可复用知识逐篇判定后移入 `30-RESOURCES/`，复盘补在文末。要重启请重新立项，不要就地复活。
 
 ## 目标
 
@@ -92,3 +95,15 @@ urgency: 5
 | 2026-05-16 | 用「Project → KR → 专项 → 行动与产出」四层组织，KR 是专项的容器 | 有效，四个专项已按此推进到 2026-10-04 |
 | 2026-11-10 | 删 KR 权重（40 / 35 / 25）与独立「成功标准」七条：三个 KR 都要做完，权重不驱动任何选择；七条与 KR 同层重复 | 待验证 |
 | 2026-11-10 | KR2 / KR3 的专项补上 checkbox，但不拆成子 project：它们没有独立 `expire`，完成由本页勾选表达（见 [[project 设计]]） | 待验证 |
+
+## 复盘（2027-01-02 归档时补）
+
+> 归档结论：**到期未完成，关掉。** `expire` 2026-12-31。主页 KR 勾选 4/30（KR1 4/13、KR2 0/9、KR3 0/8）；子专项 AgentMemory 三条成功标准结果列全空。
+
+**日历上发生了什么**：项目 2026-05-16 立项。KR1 的四个基础专项集中在 2026-09-23～10-04 完成（基本概念与架构、AgentLoop、LLM 与 ToolCalling、Context Engineering）；此后 KR1 的 Memory / Planning / RAG / MCP / MultiAgent / Evaluation / Reliability / Observability / Harness 九项未启动。2026-10-03～10-09 产出了一批 Context / ToolCalling 的概念、问题与 SOP（已成篇者已移入 `30-RESOURCES/`）。2026-12-14 新建 AgentMemory 专项并改到 12-28，但成功标准仍全部未口述。求职侧仅留一份字节一面题单（2026-10-08）；`投递记录` 看板始终为空。
+
+**卡在哪**：目标写明「不以学完专项为开工条件」，实际 KR2（可展示项目）与 KR3（真实投递）到到期都没有一条勾选，全部工作停在 KR1 的阅读与整理侧。KR1 剩余九项与 KR2 / KR3 的十七项都没有成为下一步动作。
+
+**出仓**：39 篇概念 / 问题 / SOP / 题单 / 调研按单篇判据移入 `30-RESOURCES/`；本目录只保留项目主页、学习过程记录与两篇已无内容的残稿（`DSH-Agent-Loop`、`什么是“Lost in the Middle”现象？`）。
+
+**若重启**：从 KR2 的一个可展示最小项目与 KR3 的一次投递重新立项，不要接着 KR1 的清单继续读。

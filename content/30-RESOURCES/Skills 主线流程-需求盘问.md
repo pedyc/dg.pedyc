@@ -5,7 +5,7 @@ aliases: [主线流程-盘问]
 description: 主线第一段：把需求问成设计树，边问边把术语与决策落成文件
 tags: [AI编程, 学习专项, Skills]
 content-type: record
-up: "[[mattpocock-skills 主线流程学习专项]]"
+up: "[[AI Agent 与工具]]"
 url: https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md
 date-created: 2026-12-24
 date-modified: 2026-12-24

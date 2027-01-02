@@ -17,8 +17,11 @@ expire: 2026-12-17
 content-type: project
 up: "[[Node.js]]"
 date-created: 2026-11-26
-date-modified: 2026-11-27
+date-modified: 2027-01-02
 ---
+
+> [!warning] 已归档（2027-01-02）
+> `expire` 为 2026-12-17，到期未完成。按 [[project 设计]] 的两个合法动作选择了**归档**（另一个是续期）：项目文件移入 `40-ARCHIVE/`，可复用知识逐篇判定后移入 `30-RESOURCES/`，复盘补在文末。要重启请重新立项，不要就地复活。
 
 ## 目标
 
@@ -145,3 +148,13 @@ date-modified: 2026-11-27
 	- [Node.js API 文档](https://nodejs.org/api/) — G2 的第二个锚点，各模块行为的权威口径
 	- [The Node.js Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) — 六阶段的官方说法
 	- [Backpressuring in Streams](https://nodejs.org/en/learn/modules/backpressuring-in-streams) — 背压的官方解释
+
+## 复盘（2027-01-02 归档时补）
+
+> 归档结论：**到期未完成，关掉。** `expire` 2026-12-17。2026-11-26 立项、11-27 重写后未再改动；三行成功标准「结果」列全空，没有任何一次口述，也没有产出落成笔记。
+
+**实际产出**：六环判定链（收包到齐 → 分发入业务 → 落到处理代码 → 异步结果或错误回来 → 响应写出 → 收尾放手）与六组带判断缺口的读物清单；清单多数指向库内已有笔记，新增缺口是灰链。
+
+**卡在哪**：约三周时间盒内只完成「划范围」与「列清单」；三关口述与三条预设落点（atomic / SOP）均未启动。
+
+**若重启**：选一段真实 Node 服务代码，用第三关「指出它会卡在哪一环」做入口，再回填读物；不要先补全读物清单。

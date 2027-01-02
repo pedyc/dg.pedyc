@@ -9,7 +9,7 @@ tags:
   - 学习专项
   - Skills
 content-type: record
-up: "[[mattpocock-skills 主线流程学习专项]]"
+up: "[[AI Agent 与工具]]"
 url: https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md
 date-created: 2026-12-24
 date-modified: 2026-12-24
